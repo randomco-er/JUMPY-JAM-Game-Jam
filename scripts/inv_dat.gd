@@ -1,9 +1,7 @@
 extends Node
 
 @export var MAX_INVENTORY_SIZE = 8
-@export var inventory: Dictionary = {
-
-}
+@export var inventory: Dictionary = {}
 
 func get_total_items() -> int:
 	var total: int = 0
@@ -31,4 +29,4 @@ func remove_item(item_id: StringName, amount: int = 1) -> bool:
 	if inventory[item_id] <= 0:
 		inventory.erase(item_id)
 		
-	return true	
+	return true

@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cq1y0xo6b2duu" path="res://scenes/player.tscn" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://oysy5dxhc8gn" path="res://scenes/terrain.tscn" id="2_lnu2h"]
 
-[node name="game" type="Node2D" unique_id=874594812]
+[node name="Main" type="Node2D" unique_id=874594812]
 
 [node name="player" parent="." unique_id=48403491 instance=ExtResource("1_yqjtg")]
 
