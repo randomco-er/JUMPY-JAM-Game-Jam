@@ -21,3 +21,5 @@ shape = SubResource("RectangleShape2D_g2brh")
 
 [node name="InvDAT" type="Node" parent="." unique_id=1101441296]
 script = ExtResource("2_g2els")
+[node name="Camera2D" type="Camera2D" parent="." unique_id=593651903]
+offset = Vector2(0, -50)
