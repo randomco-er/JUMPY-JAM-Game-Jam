@@ -203,6 +203,7 @@ space={
 )]
 }
 inventory_toggle={
+sprint={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
@@ -216,6 +217,7 @@ inventory_toggle={
 "pressed": false,
 "keycode": 0,
 "physical_keycode": 4194306,
+"physical_keycode": 4194325,
 "key_label": 0,
 "unicode": 0,
 "location": 0,
