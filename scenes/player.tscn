@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cq1y0xo6b2duu"]
 
 [ext_resource type="Texture2D" uid="uid://dvt0hdtj5ivqn" path="res://art/icon.svg" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://df8ljwaefms1f" path="res://scripts/inv_dat.gd" id="2_g2els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2brh"]
 size = Vector2(128, 127)
@@ -13,3 +14,6 @@ texture = ExtResource("1_3vyb7")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=475511792]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_g2brh")
+
+[node name="InvDAT" type="Node" parent="." unique_id=1101441296]
+script = ExtResource("2_g2els")
