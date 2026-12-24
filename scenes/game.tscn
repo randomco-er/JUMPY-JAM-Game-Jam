@@ -7,4 +7,4 @@
 
 [node name="player" parent="." unique_id=48403491 instance=ExtResource("1_yqjtg")]
 
-[node name="StaticBody2D" parent="player" unique_id=1027939498 instance=ExtResource("2_lnu2h")]
+[node name="StaticBody2D" parent="." unique_id=1027939498 instance=ExtResource("2_lnu2h")]
