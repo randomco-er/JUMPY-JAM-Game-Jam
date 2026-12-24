@@ -11,6 +11,7 @@ var gravity = 980.0
 var jump_velocity = -600.0
 var sprint = 2
 var stamina = player["Stamina"]
+var temp_stamina = 0
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -28,13 +29,21 @@ func _physics_process(delta: float) -> void:
 		direction += 1.0
 		
 		
-	if Input.is_action_pressed('sprint') and stamina > 30 and direction != 0.0:
-		stamina -=1
-		direction *= sprint
-		print(stamina)
+	if Input.is_action_pressed('sprint'):
+		if stamina > 30 and direction != 0.0:
+			if Input.is_action_pressed('space'):
+				temp_stamina += 1
+				direction *= sprint
+			else:
+				stamina -= 1
+				direction *= sprint
 	else:
-		if stamina < 100 and direction == 0.0:
-			stamina +=1
-			print(stamina)
+		if stamina < 100 and direction == 0.0 and is_on_floor():
+			stamina -= temp_stamina
+			temp_stamina = 0
+			stamina +=0.5
+			if stamina <0:
+				stamina = 0
 	velocity.x = speed * direction 
+	print(stamina)
 	move_and_slide()
