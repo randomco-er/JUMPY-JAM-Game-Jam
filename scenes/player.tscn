@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cq1y0xo6b2duu"]
 
 [ext_resource type="Texture2D" uid="uid://dvt0hdtj5ivqn" path="res://art/icon.svg" id="1_3vyb7"]
-[ext_resource type="Script" uid="uid://bhrngq3gcenen" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://bhrngq3gcenen" path="res://scripts/playerHandler.gd" id="1_g2els"]
+[ext_resource type="Resource" uid="uid://mvq5kataiv1b" path="res://items/stick.tres" id="2_dqkch"]
+[ext_resource type="Script" uid="uid://df8ljwaefms1f" path="res://scripts/invDAT.gd" id="2_g2els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2brh"]
 size = Vector2(128, 127)
@@ -16,5 +18,7 @@ texture = ExtResource("1_3vyb7")
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_g2brh")
 
+[node name="InvDAT" type="Node" parent="." unique_id=1101441296]
+script = ExtResource("2_g2els")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=593651903]
 offset = Vector2(0, -50)
