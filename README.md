@@ -1,3 +1,7 @@
 # Our Entry to the 2026 JUMPY JAM Game Jam!
 title says it all
-dont copy this there is no license for a reason
+## License
+
+Copyright (c) 2026 Zonglei Sun. All Rights Reserved. 
+
+See the [LICENSE](LICENSE.md) file for details.
