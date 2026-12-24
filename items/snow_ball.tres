@@ -1,9 +1,10 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b3evfdg1jb12v"]
 
-[ext_resource type="Script" uid="uid://c5pplmp1yhyfg" path="res://scripts/ItemData.gd" id="1_nclln"]
+[ext_resource type="Texture2D" uid="uid://6d8despv88s2" path="res://art/items/snow_ball.png" id="1_8xvw1"]
+[ext_resource type="Script" uid="uid://depqnyukkgqhv" path="res://scripts/ItemData.gd" id="1_nclln"]
 
 [resource]
 script = ExtResource("1_nclln")
 id = &"snow_ball"
 display_name = "Snow Ball"
-metadata/_custom_type_script = "uid://c5pplmp1yhyfg"
+icon = ExtResource("1_8xvw1")

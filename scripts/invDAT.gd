@@ -1,12 +1,12 @@
 extends Node
 
 @export var MAX_INVENTORY_SIZE = 8
-@export var inventory: Dictionary = {}
+@export var inventory: Dictionary[StringName, Dictionary] = {}
 
 func get_total_items() -> int:
 	var total: int = 0
-	for amount in inventory.values():
-		total += amount
+	for item in inventory.values():
+		total += item.amount
 	return total
 	
 func add_item(item: ItemData, amount: int = 1) -> bool:
@@ -16,17 +16,21 @@ func add_item(item: ItemData, amount: int = 1) -> bool:
 	if get_total_items() + amount > MAX_INVENTORY_SIZE:
 		return false
 		
-	var id: StringName = item.id
-	inventory[id] = inventory.get(id, 0) + amount
+	var item_id: StringName = item.id
+	inventory[item_id] = inventory.get(item_id, {"amount": 0, "itemData": item})
+	inventory[item_id]["amount"] += amount
+	
+	Events.invChange.emit(inventory)
 	return true
 	
 func remove_item(item_id: StringName, amount: int = 1) -> bool:
-	if amount == 0 or inventory.get(item_id, 0) < amount:
+	if amount == 0 or inventory.get(item_id, {"amount": 0})["amount"] < amount:
 		return false
 		
-	inventory[item_id] -= amount
+	inventory[item_id]["amount"] -= amount
+	Events.invChange.emit(inventory)
 	
-	if inventory[item_id] <= 0:
+	if inventory[item_id]["amount"] <= 0:
 		inventory.erase(item_id)
 		
 	return true

@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://b4dihb3l7u84o"]
 
+[ext_resource type="PackedScene" uid="uid://cvkyohorplfxk" path="res://scenes/inventory.tscn" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cq1y0xo6b2duu" path="res://scenes/player.tscn" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://oysy5dxhc8gn" path="res://scenes/terrain.tscn" id="2_lnu2h"]
+[ext_resource type="Script" uid="uid://dp72rjnsluboo" path="res://scripts/player.gd" id="3_lbhrr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
 size = Vector2(85.5, 630)
@@ -11,8 +13,13 @@ size = Vector2(846, 69)
 
 [node name="game" type="Node2D" unique_id=874594812]
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=715308977]
+
+[node name="Inventory" parent="CanvasLayer" unique_id=23899331 instance=ExtResource("1_lnu2h")]
+
 [node name="player" parent="." unique_id=48403491 instance=ExtResource("1_yqjtg")]
 position = Vector2(35, 45)
+script = ExtResource("3_lbhrr")
 
 [node name="floor" parent="." unique_id=1027939498 instance=ExtResource("2_lnu2h")]
 

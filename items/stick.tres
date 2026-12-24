@@ -1,9 +1,10 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://mvq5kataiv1b"]
 
-[ext_resource type="Script" uid="uid://c5pplmp1yhyfg" path="res://scripts/ItemData.gd" id="1_7mv65"]
+[ext_resource type="Script" uid="uid://depqnyukkgqhv" path="res://scripts/ItemData.gd" id="1_7mv65"]
+[ext_resource type="Texture2D" uid="uid://csn54w0k060km" path="res://art/items/stick.png" id="1_30qhw"]
 
 [resource]
 script = ExtResource("1_7mv65")
 id = &"stick"
 display_name = "Stick"
-metadata/_custom_type_script = "uid://c5pplmp1yhyfg"
+icon = ExtResource("1_30qhw")
