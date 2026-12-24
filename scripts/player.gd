@@ -17,14 +17,19 @@ func _physics_process(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("space") and is_on_floor():
 		velocity.y = jump_velocity
+	if Input.is_action_just_released("space") and velocity.y < 0:
+		velocity.y = 0
 		
 	var direction = 0.0
+	#var stamina = player["Stamina"]
 	if Input.is_action_pressed("left"):
 		direction -= 1.0
 	if Input.is_action_pressed("right"):
 		direction += 1.0
 	if Input.is_action_pressed('sprint'):
+		#stamina -= 1
 		direction *= sprint
+	print(direction)
 		
 	velocity.x = speed * direction 
 	move_and_slide()
