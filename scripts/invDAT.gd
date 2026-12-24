@@ -13,7 +13,7 @@ func add_item(item: ItemData, amount: int = 1) -> bool:
 	if item == null or amount <= 0:
 		return false
 		
-	if get_total_items() > MAX_INVENTORY_SIZE:
+	if get_total_items() + amount > MAX_INVENTORY_SIZE:
 		return false
 		
 	var id: StringName = item.id
