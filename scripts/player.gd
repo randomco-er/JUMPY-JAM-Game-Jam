@@ -32,16 +32,18 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed('sprint'):
 		if stamina > 30 and direction != 0.0:
 			if Input.is_action_pressed('space'):
-				temp_stamina += 1
+				temp_stamina += 0.5
 				direction *= sprint
+				if temp_stamina > stamina:
+					direction /=2
 			else:
-				stamina -= 1
+				stamina -= 0.5
 				direction *= sprint
 	else:
 		if stamina < 100 and direction == 0.0 and is_on_floor():
 			stamina -= temp_stamina
 			temp_stamina = 0
-			stamina +=0.5
+			stamina +=0.25
 			if stamina <0:
 				stamina = 0
 	velocity.x = speed * direction 
