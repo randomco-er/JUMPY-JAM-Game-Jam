@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://cq1y0xo6b2duu"]
 
 [ext_resource type="Texture2D" uid="uid://dvt0hdtj5ivqn" path="res://art/icon.svg" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://bhrngq3gcenen" path="res://scenes/player.gd" id="1_g2els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2brh"]
 size = Vector2(128, 127)
 
 [node name="player" type="CharacterBody2D" unique_id=48403491]
+script = ExtResource("1_g2els")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1503306750]
 texture = ExtResource("1_3vyb7")
