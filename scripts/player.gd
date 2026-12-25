@@ -21,6 +21,7 @@ var walk_speed: float = player["Walk Speed"]
 var sprint_speed: float = player["Sprint Speed"]
 var jump_velocity: float = player["Jump Speed"]
 var stamina: float = player["Stamina"]
+var display_stamina: float = 100.0
 var current_speed: float = 400.0
 var ledge_jump = false
 
@@ -52,7 +53,8 @@ func _physics_process(delta: float) -> void:
 		
 		# method of preventing stamina from going below 0
 		stamina = max(0.0, stamina - STAMINA_DRAIN * delta)
-		stamina_changed.emit(stamina) # emit after stamina change
+		display_stamina = stamina
+		stamina_changed.emit(display_stamina) # emit after stamina change
 	else:
 		if is_on_floor():
 			current_speed = walk_speed # same as sprint_speed, just walk speed attribute
@@ -61,7 +63,9 @@ func _physics_process(delta: float) -> void:
 			if not Input.is_action_pressed("sprint") and stamina < MAX_STAMINA:
 				# clamping to max stamina if it goes over
 				stamina = min(MAX_STAMINA, stamina + STAMINA_DRAIN * delta)
-				stamina_changed.emit(stamina) # emit after stamina change
+				
+		display_stamina = min(MAX_STAMINA, stamina + STAMINA_DRAIN * delta)
+		stamina_changed.emit(display_stamina) # emit after stamina change
 				
 	# tracking if recently left floor
 	var was_on_floor = is_on_floor()
