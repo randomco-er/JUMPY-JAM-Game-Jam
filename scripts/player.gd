@@ -14,7 +14,7 @@ const STAMINA_DRAIN: float = 10.0
 	"Stamina": 100,
 	"Walk Speed": 400.0,
 	"Sprint Speed": 800.0,
-	"Jump Speed": -600.0,
+	"Jump Speed": -400.0,
 }
 @export var foo: ItemData
 
@@ -24,7 +24,7 @@ var sprint_speed: float = player["Sprint Speed"]
 var jump_velocity: float = player["Jump Speed"]
 var stamina: float = player["Stamina"]
 var current_speed: float = 400.0
-var ledge_grab = false
+
 var just_landed: bool = false
 
 # godot built-ins
@@ -46,7 +46,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 		
 	# if releasing prematurely, cut vertical velocity to allow for falling quicker
-	if Input.is_action_just_released("space") and velocity.y < 0.0:
+	if Input.is_action_just_released("space") and velocity.y < 0.0 :
 		velocity.y = 0.0
 		
 	# left and right input mapping, default is arrow keys
@@ -54,9 +54,6 @@ func _physics_process(delta: float) -> void:
 		direction -= 1.0
 	if Input.is_action_pressed("right"):
 		direction += 1.0
-		
-	if not is_on_floor():
-		check_ledge_grab()
 		
 	# validates if moving, holding sprint, and still have stamina left
 	if Input.is_action_pressed("sprint") and direction != 0.0 and stamina > 0.0:
@@ -81,24 +78,14 @@ func _physics_process(delta: float) -> void:
 	# horizontal movement
 	velocity.x = current_speed * direction 
 	move_and_slide()
-<<<<<<< HEAD
-	
-func check_ledge_grab():
-	print(velocity.y)
-	if $WallCheck.is_colliding() and not $FloorCheck.is_colliding() and velocity.y == 0:
-		ledge_grab = true
-		velocity.y = jump_velocity
-	else:
-		ledge_grab = false
-	
-=======
-
 	if was_on_floor and not is_on_floor():
 		$CoyoteTimer.start()
+	
+	
+
 
 func can_jump():
 	if is_on_floor() or not $"CoyoteTimer".is_stopped():
 		return true
 	
 	return false
->>>>>>> origin/ledge-grab

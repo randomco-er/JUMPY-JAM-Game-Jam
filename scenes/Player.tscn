@@ -47,4 +47,3 @@ target_position = Vector2(0, 88)
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=1150223203]
 wait_time = 0.2
 one_shot = true
-
