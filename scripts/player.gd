@@ -40,13 +40,6 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
-	# using is_action_pressed() instead of is_action_just_pressed() so you can hold space
-	if Input.is_action_pressed("space") and can_jump() and ledge_jump == false:
-		velocity.y = jump_velocity
-		
-	# if releasing prematurely, cut vertical velocity to allow for falling quicker
-	if Input.is_action_just_released("space") and velocity.y < 0.0 and ledge_jump == false:
-		velocity.y = 0.0
 		
 	# left and right input mapping, default is arrow keys
 	if Input.is_action_pressed("left"):
@@ -95,10 +88,17 @@ func _physics_process(delta: float) -> void:
 				$PushbackTimer.start() # temporarily givs the script control of the player's velocity
 	
 		#remove below if you want to control jump height via timing of space key
+	
+
+	# using is_action_pressed() instead of is_action_just_pressed() so you can hold space
+	if Input.is_action_pressed("space") and can_jump() and ledge_jump == false:
+		velocity.y = jump_velocity
+		
+	# if releasing prematurely, cut vertical velocity to allow for falling quicker
+	if Input.is_action_just_released("space") and velocity.y < 0.0 and ledge_jump == false:
+		velocity.y = 0.0
 	if is_on_floor():
 		ledge_jump = false
-		
-
 		
 	# horizontal movement
 	if $PushbackTimer.is_stopped() or $LedgeTimer.is_stopped(): # if the pushback is done, we hand back control to the user
