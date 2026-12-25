@@ -74,5 +74,6 @@ text = "Stamina: 100"
 resize_font_to_fit = true
 
 [node name="Inventory" parent="UserInterface" unique_id=23899331 instance=ExtResource("2_vcsgt")]
+visible = false
 
 [connection signal="stamina_changed" from="Player" to="." method="_on_player_stamina_changed"]

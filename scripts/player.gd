@@ -3,9 +3,11 @@ extends CharacterBody2D
 # signals
 signal stamina_changed(stamina: float)
 
+# constants
 const MAX_STAMINA = 100
 const STAMINA_DRAIN = 10
 
+# exported vars
 @export var player = {
 	"Player": "cheeto",
 	"Health": 100,
@@ -16,41 +18,59 @@ const STAMINA_DRAIN = 10
 }
 @export var foo: ItemData
 
+# variables
 var walk_speed = player["Walk Speed"]
 var sprint_speed = player["Sprint Speed"]
 var jump_velocity = player["Jump Speed"]
 var stamina = player["Stamina"]
 var current_speed = 400.0
 
+# godot built-ins
 func _ready():
+	# give the user 5 "foo" on start; debug reasons
 	$"InventoryData".add_item(foo, 5)
 	
 func _physics_process(delta: float) -> void:
+	# local var declaraion
+	# -1 for left, 1 for right
+	var direction = 0.0
+	
+	# apply gravity if in air, otherwise gravity would build up
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		
+	# using is_action_pressed() instead of is_action_just_pressed() so you can hold space
 	if Input.is_action_pressed("space") and is_on_floor():
 		velocity.y = jump_velocity
+		
+	# if releasing prematurely, cut vertical velocity to allow for falling quicker
 	if Input.is_action_just_released("space") and velocity.y < 0:
 		velocity.y = 0
 		
-	var direction = 0.0
+	# left and right input mapping, default is arrow keys
 	if Input.is_action_pressed("left"):
 		direction -= 1.0
 	if Input.is_action_pressed("right"):
 		direction += 1.0
 		
+	# validates if moving, holding sprint, and still have stamina left
 	if Input.is_action_pressed("sprint") and direction != 0.0 and stamina > 0.0:
-		current_speed = sprint_speed
-		stamina = max(0.0, stamina - STAMINA_DRAIN * delta)
-		stamina_changed.emit(stamina)
-	else:
-		current_speed = walk_speed
+		# changing current speed; don't use walk_speed player attribute because we don't want that to change
+		current_speed = sprint_speed # sprint speed; not constant because alias for player attribute
 		
+		# method of preventing stamina from going below 0
+		stamina = max(0.0, stamina - STAMINA_DRAIN * delta)
+		stamina_changed.emit(stamina) # emit after stamina change
+	else:
+		current_speed = walk_speed # same as sprint_speed, just walk speed attribute
+		
+		# stamina regain
 		if not Input.is_action_pressed("sprint") and stamina < MAX_STAMINA:
+			# clamping to max stamina if it goes over
 			stamina = min(MAX_STAMINA, stamina + STAMINA_DRAIN * delta)
-			stamina_changed.emit(stamina)
+			stamina_changed.emit(stamina) # emit after stamina change
 			
+	# horizontal movement
 	velocity.x = current_speed * direction 
 	move_and_slide()
 		

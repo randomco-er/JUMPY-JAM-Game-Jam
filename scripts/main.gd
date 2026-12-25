@@ -3,57 +3,76 @@ extends Node2D
 # constants
 const item_template: PackedScene = preload("res://scenes/InventoryItem.tscn")
 
+# onready vars
 @onready var inventory_ui = $"UserInterface/Inventory"
 @onready var inventory_home = inventory_ui.position
-@onready var container = $"UserInterface/Inventory/BackdropContainer/MarginContainer/VBoxContainer/Inventory"
-@onready var counter = $"UserInterface/Inventory/BackdropContainer/MarginContainer/VBoxContainer/MaximumCount"
+@onready var item_container = $"UserInterface/Inventory/BackdropContainer/MarginContainer/VBoxContainer/Inventory"
+@onready var total_counter = $"UserInterface/Inventory/BackdropContainer/MarginContainer/VBoxContainer/MaximumCount"
 
+# variables
 var inventory_open = false
 var inventory_tween: Tween
 
+# godot built ins
 func _ready() -> void:
+	# connecting inventory data outside of current scene (no ui option?)
 	$"Player/InventoryData".invChange.connect(_on_inventory_change)
+	
+	# initialize inventory on start, bypassing race conditions
 	_on_inventory_change($"Player/InventoryData".inventory, $"Player/InventoryData".get_total_items())
 	
 func _process(_delta: float) -> void:
+	# inventory toggle mapping default set to tab
 	if Input.is_action_just_pressed("inventory_toggle"):
 		toggle_inventory()
 	
 func _on_inventory_change(inventory: Dictionary, total: int) -> void:
-	clear_inventory()
+	# redraw inventory every update; (could be optimized?)
 	
-	if not inventory.values():
-		counter.text = "0/8"
+	clear_inventory() # destroy all children in item_countainer
+	
+	# if inventory empty, ignore checks
+	if not inventory:
+		total_counter.text = "0/8"
 		return
 	
+	# fetch all item_id's
 	for item in inventory.values():
-		var item_data: ItemData = item.itemData
-		var template = item_template.instantiate()
-		container.add_child(template)
-		template.setup(item_data, item.amount)
-		counter.text = str(total) + "/8"
+		var item_data: ItemData = item.itemData # custom ItemData payload, held in item_data.gd
+		var template = item_template.instantiate() # create from ui element template for itemData
+		item_container.add_child(template) # parent instantiated template under item container
+		template.setup(item_data, item.amount) # template setup, see inventory_item.gd
+		total_counter.text = str(total) + "/8" # update full inventory text
 	
+# links to stamina changed signal, see player.gd
 func _on_player_stamina_changed(stamina: int) -> void:
 	$"UserInterface/StaminaLabel".text = "Stamina: " + str(stamina)
 	
-func toggle_inventory():
-	inventory_open = not inventory_open
+func clear_inventory() -> void:
+	# get all children in the item_container and delete on next safe frame
+	for child in item_container.get_children():
+		child.queue_free()
 	
+func toggle_inventory():
+	inventory_open = not inventory_open # toggle inventory_open setting
+	
+	# kill tween (animation) if toggled during movement to feel more responsive
 	if inventory_tween and inventory_tween.is_running():
 		inventory_tween.kill()
 		
+	# create animation
 	inventory_tween = create_tween()
-	inventory_tween.set_trans(Tween.TRANS_QUAD)
-	inventory_tween.set_ease(Tween.EASE_IN_OUT)
+	inventory_tween.set_trans(Tween.TRANS_QUAD) # set movement function
+	inventory_tween.set_ease(Tween.EASE_IN_OUT) # set easing biases
 
 	if inventory_open:
+		# tween into open position and assign visibility
 		inventory_ui.visible = true
 		inventory_tween.tween_property(inventory_ui, "position", inventory_home, 0.25)
 	else:
+		# tween into closed position (offscreen) and assign visibility
 		var offscreen = inventory_home + Vector2(inventory_ui.size.x, 0)
 		inventory_tween.tween_property(inventory_ui, "position", offscreen, 0.25)
+		
+		# callback to only hide visibility when animation ends (so you can see it tween)
 		inventory_tween.tween_callback(func(): inventory_ui.visible = false)
-
-func clear_inventory() -> void:
-	for child in container.get_children():
-		child.queue_free()

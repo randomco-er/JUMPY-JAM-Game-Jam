@@ -1,38 +1,51 @@
 extends Node
 
+# signals
 signal invChange(inventory: Dictionary, total: int)
 
-@export var MAX_INVENTORY_SIZE = 8
+# export vars
+@export var max_inventory_size: int = 8
 @export var inventory: Dictionary[StringName, Dictionary] = {}
 
+# accumulate total items in inventory dict
 func get_total_items() -> int:
 	var total: int = 0
 	for item in inventory.values():
 		total += item.amount
 	return total
-	
-func add_item(item: ItemData, amount: int = 1) -> bool:
-	if item == null or amount <= 0:
+
+# recieves direct ItemData payload
+func add_item(item: ItemData, amount: int = 1) -> bool: # amount defaults 1 because you can't add 0 (useless)
+	if item == null or amount <= 0: # if payload is null or nonvalid amount
 		return false
 		
-	if get_total_items() + amount > MAX_INVENTORY_SIZE:
+	# accomidate max inventory size
+	# change later to include remainders instead of just rejecting
+	if get_total_items() + amount > max_inventory_size:
 		return false
 		
+	# stringames are faster strings for unique names, ids should always be unique
 	var item_id: StringName = item.id
-	inventory[item_id] = inventory.get(item_id, {"amount": 0, "itemData": item})
-	inventory[item_id]["amount"] += amount
 	
+	# initialize item data in inventory if not exist already
+	inventory[item_id] = inventory.get(item_id, {"amount": 0, "itemData": item})
+	inventory[item_id]["amount"] += amount # increment amounts based on intake
+	
+	# emits inventory change, see main.gd
 	invChange.emit(inventory, get_total_items())
 	return true
 	
+# takes item_ids instead of complete itemData payloads to have less ram usage (negligible)
 func remove_item(item_id: StringName, amount: int = 1) -> bool:
-	if amount == 0 or inventory.get(item_id, {"amount": 0})["amount"] < amount:
+	# rejects if given amount is invalid (less than or equal to 0)
+	if amount <= 0 or inventory.get(item_id, {"amount": 0})["amount"] < amount:
 		return false
 		
-	inventory[item_id]["amount"] -= amount
+	inventory[item_id]["amount"] -= amount # decrement amount
 	
+	# if the item has 0, remove from inventory dict (less ram usage)
 	if inventory[item_id]["amount"] <= 0:
 		inventory.erase(item_id)
 		
-	invChange.emit(inventory, get_total_items())
+	invChange.emit(inventory, get_total_items()) # emit inventory change, see main.gd
 	return true
