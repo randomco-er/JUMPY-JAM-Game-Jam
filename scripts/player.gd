@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	# using is_action_pressed() instead of is_action_just_pressed() so you can hold space
-	if Input.is_action_pressed("space") and can_jump():
+	if Input.is_action_pressed("space") and can_jump() and ledge_jump == false:
 		velocity.y = jump_velocity
 		
 	# if releasing prematurely, cut vertical velocity to allow for falling quicker
@@ -78,15 +78,16 @@ func _physics_process(delta: float) -> void:
 	if was_on_floor and not is_on_floor():
 		$CoyoteTimer.start()
 	
-	
+	#ledge jump mechanic
 	if $WallCheck.is_colliding() and not $FloorCheck.is_colliding() and stamina > 0:
 		#print("hanging on ledge")
 		ledge_jump = true
 		await get_tree().create_timer(0.1).timeout
-		
 		if Input.is_action_pressed("space"):
+			print("jumpin")
+			velocity.y = current_speed * -3
 			stamina = max(0.0, stamina - STAMINA_DRAIN * 3 * delta)
-			velocity.y = current_speed * -1
+			
 		else:
 			ledge_jump = false
 		
