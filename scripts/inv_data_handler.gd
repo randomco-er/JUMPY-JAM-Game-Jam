@@ -7,6 +7,13 @@ signal invChange(inventory: Dictionary, total: int)
 @export var max_inventory_size: int = 8
 @export var inventory: Dictionary[StringName, Dictionary] = {}
 
+#inventory = {
+#	"item_id": {
+#		"amount": 0,
+#		"itemData": ItemData (rn either stick.tres oor snow_ball.tres)
+#	}
+#}
+
 # accumulate total items in inventory dict
 func get_total_items() -> int:
 	var total: int = 0

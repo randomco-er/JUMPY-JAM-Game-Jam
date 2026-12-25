@@ -25,6 +25,7 @@ var jump_velocity: float = player["Jump Speed"]
 var stamina: float = player["Stamina"]
 var current_speed: float = 400.0
 var ledge_grab = false
+var just_landed: bool = false
 
 # godot built-ins
 func _ready() -> void:
@@ -41,7 +42,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 		
 	# using is_action_pressed() instead of is_action_just_pressed() so you can hold space
-	if Input.is_action_pressed("space") and is_on_floor():
+	if Input.is_action_pressed("space") and can_jump():
 		velocity.y = jump_velocity
 		
 	# if releasing prematurely, cut vertical velocity to allow for falling quicker
@@ -74,9 +75,13 @@ func _physics_process(delta: float) -> void:
 			stamina = min(MAX_STAMINA, stamina + STAMINA_DRAIN * delta)
 			stamina_changed.emit(stamina) # emit after stamina change
 			
+	# tracking if recently left floor
+	var was_on_floor = is_on_floor()
+			
 	# horizontal movement
 	velocity.x = current_speed * direction 
 	move_and_slide()
+<<<<<<< HEAD
 	
 func check_ledge_grab():
 	print(velocity.y)
@@ -86,3 +91,14 @@ func check_ledge_grab():
 	else:
 		ledge_grab = false
 	
+=======
+
+	if was_on_floor and not is_on_floor():
+		$CoyoteTimer.start()
+
+func can_jump():
+	if is_on_floor() or not $"CoyoteTimer".is_stopped():
+		return true
+	
+	return false
+>>>>>>> origin/ledge-grab
