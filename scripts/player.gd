@@ -12,12 +12,16 @@ signal stamina_changed(stamina: float)
 
 var sprint_speed = 800.0
 var walk_speed = 400.0
+var stamina_drain = 10
+var max_stamina = 100
 var speed = 400.0
 var gravity = 980.0
 var jump_velocity = -600.0
 var sprint = 2
 var stamina = player["Stamina"]
 var temp_stamina = 0
+
+
 var inventory_open = false
 var inventory_tween: Tween
 
@@ -70,6 +74,6 @@ func _physics_process(delta: float) -> void:
 			stamina_changed.emit(stamina)
 			
 	velocity.x = speed * direction 
-	#print(stamina)
+	print(stamina)
 	move_and_slide()
 		
