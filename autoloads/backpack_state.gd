@@ -2,6 +2,13 @@ extends Node
 
 # signals
 signal invChange(inventory: Dictionary)
+signal itemTossed(item_id: StringName)
+
+# const
+const item_ref = {
+	"Stick": preload("res://items/stick.tres"),
+	"Snow Ball": preload("res://items/snow_ball.tres"),
+}
 
 # export vars
 @export var max_inventory_size: int = 8

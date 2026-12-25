@@ -2,14 +2,17 @@ extends Control
 
 # onready vars
 @onready var inventory_home: Vector2 = position
-@onready var item_container: Container = $"BackdropContainer/MarginContainer/VBoxContainer/Inventory"
+@onready var item_container: Container = $"BackdropContainer/MarginContainer/Inventory"
 
 # variables
-var inventory_open: bool = false
+var inventory_open: bool = true
 var inventory_tween: Tween
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	visible = false
+	toggle_inventory()
+	
 	# connecting inventory data outside of current scene (no ui option?)
 	BackpackState.invChange.connect(_on_inventory_changed)
 	# initialize inventory on start, bypassing race conditions
@@ -42,16 +45,15 @@ func toggle_inventory() -> void:
 	inventory_tween.set_ease(Tween.EASE_IN_OUT) # set easing biases
 
 	if inventory_open:
-		# tween into open position and assign visibility
 		visible = true
+		
+		# tween into open position and assign visibility
 		inventory_tween.tween_property(self, "position", inventory_home, 0.25)
 	else:
 		# tween into closed position (offscreen) and assign visibility
-		var offscreen: Vector2 = inventory_home + Vector2(size.x, 0)
+		var offscreen: Vector2 = inventory_home + Vector2(position.x, size.y)
 		inventory_tween.tween_property(self, "position", offscreen, 0.25)
-		
-		# callback to only hide visibility when animation ends (so you can see it tween)
-		inventory_tween.tween_callback(func() -> void: visible = false)
+		inventory_tween.tween_callback(func(): visible = false)
 		
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory_toggle"):

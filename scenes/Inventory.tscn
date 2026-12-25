@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bpjausuruomr1"]
 
 [ext_resource type="Script" uid="uid://b24u7h5mmhwde" path="res://scripts/inventory_handler.gd" id="1_kh8if"]
+[ext_resource type="Script" uid="uid://bt8a3usphsrso" path="res://scripts/inventory_drop.gd" id="2_elp5n"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qw0r6"]
 bg_color = Color(0.17399609, 0.20690757, 0.33855483, 1)
@@ -24,16 +25,28 @@ grow_vertical = 2
 script = ExtResource("1_kh8if")
 metadata/_edit_group_ = true
 
+[node name="Control" type="Control" parent="." unique_id=1516225328]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_elp5n")
+
 [node name="BackdropContainer" type="PanelContainer" parent="." unique_id=599901248]
-custom_minimum_size = Vector2(250, 300)
+custom_minimum_size = Vector2(550, 400)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.7
-anchor_top = 0.2
-anchor_right = 1.0
-anchor_bottom = 0.8
-offset_right = -15.0
-grow_horizontal = 0
+anchor_left = 0.26000002
+anchor_top = 0.216
+anchor_right = 0.73800004
+anchor_bottom = 0.83300006
+offset_left = 0.47998047
+offset_top = 0.03199768
+offset_right = -0.17602539
+offset_bottom = 0.21594238
+grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qw0r6")
 
@@ -44,11 +57,11 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="VBoxContainer" type="VBoxContainer" parent="BackdropContainer/MarginContainer" unique_id=1228373425]
+[node name="Inventory" type="GridContainer" parent="BackdropContainer/MarginContainer" unique_id=784443538]
 layout_mode = 2
-theme_override_constants/separation = 7
-
-[node name="Inventory" type="GridContainer" parent="BackdropContainer/MarginContainer/VBoxContainer" unique_id=784443538]
-layout_mode = 2
-size_flags_vertical = 3
+size_flags_horizontal = 17
+size_flags_vertical = 19
+mouse_filter = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
 columns = 4
