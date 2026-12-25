@@ -5,14 +5,19 @@ extends CharacterBody2D
 	"Health": 100,
 	"Stamina": 100
 }
-@onready var INVENTORY_UI = get_node("../CanvasLayer/Inventory")
+@onready var INVENTORY_UI = get_node("../UserInterface/Inventory")
 
+signal stamina_changed(stamina: float)
+
+var sprint_speed = 800.0
+var walk_speed = 400.0
 var speed = 400.0
 var gravity = 980.0
 var jump_velocity = -600.0
-var sprint = 2
-var stamina = player["Stamina"]
-var temp_stamina = 0
+
+var max_stamina = 100
+var stamina = 100
+var stamina_drain = 10
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -32,24 +37,18 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("right"):
 		direction += 1.0
 		
-		
-	if Input.is_action_pressed('sprint'):
-		if stamina > 30 and direction != 0.0:
-			if Input.is_action_pressed('space'):
-				temp_stamina += 0.5
-				direction *= sprint
-				if temp_stamina > stamina:
-					direction /=2
-			else:
-				stamina -= 0.5
-				direction *= sprint
+	
+	if Input.is_action_pressed("sprint") and direction != 0.0 and stamina > 0.0:
+		speed = sprint_speed
+		stamina = max(0.0, stamina - stamina_drain * delta)
+		stamina_changed.emit(stamina)
 	else:
-		if stamina < 100 and direction == 0.0 and is_on_floor():
-			stamina -= temp_stamina
-			temp_stamina = 0
-			stamina +=0.25
-			if stamina <0:
-				stamina = 0
+		speed = walk_speed
+		
+		if not Input.is_action_pressed("sprint") and stamina < max_stamina:
+			stamina = min(max_stamina, stamina + stamina_drain * delta)
+			stamina_changed.emit(stamina)
+			
 	velocity.x = speed * direction 
-	print(stamina)
 	move_and_slide()
+		
