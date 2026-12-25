@@ -78,22 +78,21 @@ func _physics_process(delta: float) -> void:
 	
 	#ledge jump mechanic
 	if $WallCheck.is_colliding() and not $FloorCheck.is_colliding():
-		
 		if stamina > 0:
 			#print("hanging on ledge")
 			ledge_jump = true
 			ledge_jump_func()
 			stamina = max(0.0, stamina - STAMINA_DRAIN * 3 * delta)
 			stamina_changed.emit(stamina)
-		elif $PushbackTimer.is_stopped():
+		elif $PushbackTimer.is_stopped(): # user has control of the player
 			if $LeftCheck.is_colliding():
 				velocity.y = -150.0
 				velocity.x = 500.0 # push right (away from left wall)
-				$PushbackTimer.start()
+				$PushbackTimer.start() # temporarily givs the script control of the player's velocity
 			elif $RightCheck.is_colliding():
 				velocity.y = -150.0
 				velocity.x = -500.0 # push left (away from right wall)
-				$PushbackTimer.start()
+				$PushbackTimer.start() # temporarily givs the script control of the player's velocity
 	
 		#remove below if you want to control jump height via timing of space key
 	if is_on_floor():
@@ -102,7 +101,7 @@ func _physics_process(delta: float) -> void:
 
 		
 	# horizontal movement
-	if $PushbackTimer.is_stopped():
+	if $PushbackTimer.is_stopped() or $LedgeTimer.is_stopped(): # if the pushback is done, we hand back control to the user
 		velocity.x = current_speed * direction
 		
 	move_and_slide()	 
@@ -111,9 +110,12 @@ func _physics_process(delta: float) -> void:
 		$CoyoteTimer.start()
 
 func ledge_jump_func():
-	if Input.is_action_just_pressed("space") and ledge_jump and stamina >0 :
+	print('called func')
+	if Input.is_action_just_pressed("space") and $LedgeTimer.is_stopped() and stamina >0 :
 			#print("jumpin")
 			velocity.y = current_speed * -3
+			$LedgeTimer.start()
+	print('end func')
 			
 func can_jump():
 	if is_on_floor() or not $"CoyoteTimer".is_stopped():
