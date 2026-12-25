@@ -7,12 +7,13 @@ signal invChange(inventory: Dictionary, total: int)
 @export var max_inventory_size: int = 8
 @export var inventory: Dictionary[StringName, Dictionary] = {}
 
-#inventory = {
-#	"item_id": {
-#		"amount": 0,
-#		"itemData": ItemData (rn either stick.tres oor snow_ball.tres)
-#	}
-#}
+func _ready() -> void:
+	get_node("../../").toss_item.connect(_on_item_tossed)
+
+func _on_item_tossed(item):
+	var container = item.get_node("MarginContainer/HBoxContainer/")
+	var item_name = container.get_node("Name").text
+	remove_item(item_name, 1)
 
 # accumulate total items in inventory dict
 func get_total_items() -> int:

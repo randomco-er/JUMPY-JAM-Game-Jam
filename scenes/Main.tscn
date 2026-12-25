@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://1fuyhdkpon86"]
 
 [ext_resource type="Script" uid="uid://b5unhta204e3v" path="res://scripts/main.gd" id="1_vcsgt"]
-[ext_resource type="PackedScene" uid="uid://b1rogiwbn7btr" path="res://scenes/BaseItem.tscn" id="2_c01mt"]
 [ext_resource type="PackedScene" uid="uid://bpjausuruomr1" path="res://scenes/Inventory.tscn" id="2_vcsgt"]
-[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="3_rarhs"]
+[ext_resource type="PackedScene" uid="uid://cv5vaev8wv44d" path="res://scenes/Player.tscn" id="3_rarhs"]
 [ext_resource type="Resource" uid="uid://b3evfdg1jb12v" path="res://items/snow_ball.tres" id="3_vcsgt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
@@ -21,10 +20,6 @@ script = ExtResource("1_vcsgt")
 [node name="Player" parent="." unique_id=48403491 instance=ExtResource("3_rarhs")]
 collision_mask = 2
 foo = ExtResource("3_vcsgt")
-
-[node name="Item" parent="." unique_id=1241604342 instance=ExtResource("2_c01mt")]
-position = Vector2(0, 184)
-item_data = ExtResource("3_vcsgt")
 
 [node name="Structures" type="Node" parent="." unique_id=1463737952]
 
