@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cv5vaev8wv44d"]
 
 [ext_resource type="Texture2D" uid="uid://dvt0hdtj5ivqn" path="res://art/icon.svg" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://dp72rjnsluboo" path="res://scripts/player.gd" id="1_g2els"]
@@ -14,36 +14,36 @@ size = Vector2(144, 0)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qu4a1"]
 size = Vector2(135, 30)
 
-[node name="Player" type="CharacterBody2D" groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1086700576 groups=["Player"]]
 script = ExtResource("1_g2els")
 foo = ExtResource("2_qhqgy")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2005128486]
 offset = Vector2(0, -50)
 zoom = Vector2(0.5, 0.5)
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1518122707]
 texture = ExtResource("1_3vyb7")
 
-[node name="Collider" type="CollisionShape2D" parent="."]
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=2036212753]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_goh83")
 
-[node name="InventoryData" type="Node" parent="."]
+[node name="InventoryData" type="Node" parent="." unique_id=722220703]
 script = ExtResource("2_g2els")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1552709392]
 position = Vector2(0, -72)
 shape = SubResource("RectangleShape2D_mdl7e")
 
-[node name="WallCheck" type="ShapeCast2D" parent="."]
+[node name="WallCheck" type="ShapeCast2D" parent="." unique_id=1259934036]
 position = Vector2(1, -57)
 shape = SubResource("RectangleShape2D_qu4a1")
 target_position = Vector2(-1, 105)
 
-[node name="FloorCheck" type="RayCast2D" parent="."]
+[node name="FloorCheck" type="RayCast2D" parent="." unique_id=758616132]
 target_position = Vector2(0, 88)
 
-[node name="CoyoteTimer" type="Timer" parent="."]
-wait_time = 0.2
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=1833868428]
+wait_time = 0.1
 one_shot = true
