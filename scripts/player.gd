@@ -79,17 +79,21 @@ func _physics_process(delta: float) -> void:
 		$CoyoteTimer.start()
 	
 	#ledge jump mechanic
+	'''if Input.is_action_pressed("space"):
+		print($WallCheck.is_colliding(), " collision with wall")
+		print(not $FloorCheck.is_colliding(), " not touching floor")
+		print(stamina > 0, " enough stamina")
+	'''
 	if $WallCheck.is_colliding() and not $FloorCheck.is_colliding() and stamina > 0:
-		#print("hanging on ledge")
+		print("hanging on ledge")
 		ledge_jump = true
-		await get_tree().create_timer(0.1).timeout
+		#await get_tree().create_timer(0.1).timeout
 		if Input.is_action_pressed("space"):
 			print("jumpin")
 			velocity.y = current_speed * -3
 			stamina = max(0.0, stamina - STAMINA_DRAIN * 3 * delta)
-			
-		else:
-			ledge_jump = false
+	if is_on_floor():
+		ledge_jump = false
 		
 
 		
