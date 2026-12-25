@@ -24,11 +24,11 @@ func get_total_items() -> int:
 # recieves direct ItemData payload
 func add_item(item: ItemData, amount: int = 1): # amount defaults 1 because you can't add 0 (useless)
 	if item == null or amount <= 0: # if payload is null or nonvalid amount
-		return false
-	if get_total_items() == max_inventory_size:
-		return false
+		return amount
+	if get_total_items() >= max_inventory_size:
+		return amount
 		
-	# stringames are faster strings for unique names, ids should always be unique
+	# stringnames are faster strings for unique names, ids should always be unique
 	var item_name: StringName = item.name
 	var remaining_space: int = max_inventory_size - get_total_items()
 		
@@ -44,7 +44,7 @@ func add_item(item: ItemData, amount: int = 1): # amount defaults 1 because you 
 	
 	# emits inventory change, see main.gd
 	invChange.emit(inventory, get_total_items())
-	return true
+	return 0
 	
 # takes item_ids instead of complete itemData payloads to have less ram usage (negligible)
 func remove_item(item_name: StringName, amount: int = 1) -> bool:

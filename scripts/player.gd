@@ -86,15 +86,15 @@ func _physics_process(delta: float) -> void:
 	
 	
 	if $WallCheck.is_colliding() and not $FloorCheck.is_colliding():
-		print("hanging on ledge")
+		#print("hanging on ledge")
 		ledge_jump = true
 		if Input.is_action_pressed("space"):
-			print("takeoff!")
+			#print("takeoff!")
 			velocity.y = jump_velocity*2
 			ledge_jump = false
 			
 		else:
-			print('did not work')
+			#print('did not work')
 			ledge_jump = false
 		
 
