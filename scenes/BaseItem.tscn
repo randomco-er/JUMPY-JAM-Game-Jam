@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b1rogiwbn7btr"]
+
+[ext_resource type="Script" uid="uid://cp3mtuqv12lyq" path="res://scripts/base_item.gd" id="1_goh83"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n8ee4"]
+size = Vector2(80, 80)
+
+[node name="Item" type="RigidBody2D" unique_id=2001060923]
+collision_layer = 4
+collision_mask = 6
+script = ExtResource("1_goh83")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=247104211]
+shape = SubResource("RectangleShape2D_n8ee4")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1612805225]
+scale = Vector2(0.3, 0.3)
+
+[node name="Detection" type="Area2D" parent="." unique_id=620054661]
+
+[node name="DetectionArea" type="CollisionShape2D" parent="Detection" unique_id=1260183627]
+shape = SubResource("RectangleShape2D_n8ee4")
+
+[connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]
+[connection signal="body_exited" from="Detection" to="." method="_on_detection_body_exited"]

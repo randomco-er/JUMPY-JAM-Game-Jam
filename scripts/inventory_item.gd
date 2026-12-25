@@ -5,8 +5,9 @@ extends PanelContainer
 @onready var name_label: Label = $MarginContainer/HBoxContainer/Name
 @onready var amount_label: Label = $MarginContainer/HBoxContainer/Amount
 
+
 # custom class setup func
 func setup(item_data: ItemData, amount: int) -> void:
 	icon_rect.texture = item_data.icon
-	name_label.text = item_data.display_name
+	name_label.text = item_data.name
 	amount_label.text = str(amount)

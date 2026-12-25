@@ -15,11 +15,21 @@ var inventory_tween: Tween
 
 # godot built ins
 func _ready() -> void:
-	# connecting inventory data outside of current scene via code
+	
+	# connecting inventory data outside of current scene (no ui option?)
 	$"Player/InventoryData".invChange.connect(_on_inventory_change)
 	
 	# initialize inventory on start, bypassing race conditions
 	_on_inventory_change($"Player/InventoryData".inventory, $"Player/InventoryData".get_total_items())
+	
+	# instantiate items
+	for i in range(5):
+		const base_item: PackedScene = preload("res://scenes/BaseItem.tscn")
+		var stick_item = base_item.instantiate()
+		stick_item.item_data = preload("res://items/stick.tres")
+		stick_item.quantity = i
+		stick_item.position = Vector2(500 + i*300, 100)
+		add_child(stick_item)
 	
 func _process(_delta: float) -> void:
 	# inventory toggle mapping default set to tab

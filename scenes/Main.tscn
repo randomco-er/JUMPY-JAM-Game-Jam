@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://1fuyhdkpon86"]
 
 [ext_resource type="Script" uid="uid://b5unhta204e3v" path="res://scripts/main.gd" id="1_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://b1rogiwbn7btr" path="res://scenes/BaseItem.tscn" id="2_c01mt"]
 [ext_resource type="PackedScene" uid="uid://bpjausuruomr1" path="res://scenes/Inventory.tscn" id="2_vcsgt"]
-[ext_resource type="PackedScene" uid="uid://cq1y0xo6b2duu" path="res://scenes/Player.tscn" id="3_rarhs"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="3_rarhs"]
 [ext_resource type="Resource" uid="uid://b3evfdg1jb12v" path="res://items/snow_ball.tres" id="3_vcsgt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
@@ -18,11 +19,18 @@ size = Vector2(2580, 61)
 script = ExtResource("1_vcsgt")
 
 [node name="Player" parent="." unique_id=48403491 instance=ExtResource("3_rarhs")]
+collision_mask = 2
 foo = ExtResource("3_vcsgt")
+
+[node name="Item" parent="." unique_id=1241604342 instance=ExtResource("2_c01mt")]
+position = Vector2(0, 184)
+item_data = ExtResource("3_vcsgt")
 
 [node name="Structures" type="Node" parent="." unique_id=1463737952]
 
 [node name="Platform" type="StaticBody2D" parent="Structures" unique_id=1224649487]
+collision_layer = 2
+collision_mask = 5
 metadata/_edit_group_ = true
 
 [node name="ColorRect" type="ColorRect" parent="Structures/Platform" unique_id=2113361914]
@@ -36,6 +44,8 @@ position = Vector2(1014, 415.5)
 shape = SubResource("RectangleShape2D_lnu2h")
 
 [node name="Wall" type="StaticBody2D" parent="Structures" unique_id=959211937]
+collision_layer = 2
+collision_mask = 5
 metadata/_edit_group_ = true
 
 [node name="ColorRect" type="ColorRect" parent="Structures/Wall" unique_id=448338657]
@@ -50,6 +60,8 @@ shape = SubResource("RectangleShape2D_yqjtg")
 
 [node name="Ground" type="StaticBody2D" parent="Structures" unique_id=2018289919]
 position = Vector2(0, -26)
+collision_layer = 2
+collision_mask = 5
 metadata/_edit_group_ = true
 
 [node name="ColorRect" type="ColorRect" parent="Structures/Ground" unique_id=1768049415]

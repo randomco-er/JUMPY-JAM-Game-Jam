@@ -5,6 +5,5 @@
 
 [resource]
 script = ExtResource("1_nclln")
-id = &"snow_ball"
-display_name = "Snow Ball"
+name = &"Snow Ball"
 icon = ExtResource("1_8xvw1")

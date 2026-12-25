@@ -1,12 +1,12 @@
-[gd_scene format=3 uid="uid://cq1y0xo6b2duu"]
+[gd_scene format=3]
 
 [ext_resource type="Texture2D" uid="uid://dvt0hdtj5ivqn" path="res://art/icon.svg" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://dp72rjnsluboo" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Script" uid="uid://bmvbcg8ysj67w" path="res://scripts/inv_data_handler.gd" id="2_g2els"]
 [ext_resource type="Resource" uid="uid://mvq5kataiv1b" path="res://items/stick.tres" id="2_qhqgy"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2brh"]
-size = Vector2(128, 127)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_goh83"]
+size = Vector2(128, 128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mdl7e"]
 size = Vector2(144, 0)
@@ -14,36 +14,36 @@ size = Vector2(144, 0)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qu4a1"]
 size = Vector2(135, 30)
 
-[node name="Player" type="CharacterBody2D" unique_id=48403491]
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
 script = ExtResource("1_g2els")
 foo = ExtResource("2_qhqgy")
 
-[node name="Camera" type="Camera2D" parent="." unique_id=593651903]
+[node name="Camera2D" type="Camera2D" parent="."]
 offset = Vector2(0, -50)
 zoom = Vector2(0.5, 0.5)
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1503306750]
+[node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("1_3vyb7")
 
-[node name="Collider" type="CollisionShape2D" parent="." unique_id=475511792]
+[node name="Collider" type="CollisionShape2D" parent="."]
 position = Vector2(0, -0.5)
-shape = SubResource("RectangleShape2D_g2brh")
+shape = SubResource("RectangleShape2D_goh83")
 
-[node name="InventoryData" type="Node" parent="." unique_id=1448598016]
+[node name="InventoryData" type="Node" parent="."]
 script = ExtResource("2_g2els")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1611149238]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
 position = Vector2(0, -72)
 shape = SubResource("RectangleShape2D_mdl7e")
 
-[node name="WallCheck" type="ShapeCast2D" parent="." unique_id=1044902894]
+[node name="WallCheck" type="ShapeCast2D" parent="."]
 position = Vector2(1, -57)
 shape = SubResource("RectangleShape2D_qu4a1")
 target_position = Vector2(-1, 105)
 
-[node name="FloorCheck" type="RayCast2D" parent="." unique_id=1876303577]
+[node name="FloorCheck" type="RayCast2D" parent="."]
 target_position = Vector2(0, 88)
 
-[node name="CoyoteTimer" type="Timer" parent="." unique_id=1150223203]
+[node name="CoyoteTimer" type="Timer" parent="."]
 wait_time = 0.2
 one_shot = true

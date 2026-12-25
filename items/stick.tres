@@ -5,6 +5,5 @@
 
 [resource]
 script = ExtResource("1_7mv65")
-id = &"stick"
-display_name = "Stick"
+name = &"Stick"
 icon = ExtResource("1_30qhw")
