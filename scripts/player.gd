@@ -23,9 +23,12 @@ var jump_velocity: float = player["Jump Speed"]
 var stamina: float = player["Stamina"]
 var current_speed: float = 400.0
 var ledge_jump = false
+var facing: float = 0.0
 
 # godot built-ins
 func _ready() -> void:
+	BackpackState.itemTossed.connect(_on_item_tossed)
+	
 	# give the user 5 "foo" on start; debug reasons
 	BackpackState.add_item(foo, 5)
 	
@@ -44,6 +47,9 @@ func _physics_process(delta: float) -> void:
 		direction -= 1.0
 	if Input.is_action_pressed("right"):
 		direction += 1.0
+		
+	if direction != 0:
+		facing = direction
 		
 	# validates if moving, holding sprint, and still have stamina left
 	if Input.is_action_pressed("sprint") and direction != 0.0 and stamina > 0.0:
@@ -112,6 +118,16 @@ func _physics_process(delta: float) -> void:
 	if was_on_floor and not is_on_floor():
 		$CoyoteTimer.start()
 	
+func _on_item_tossed(item_id: StringName):
+	const base_item: PackedScene = preload("res://scenes/BaseItem.tscn")
+	var resource = BackpackState.item_ref.get(item_id)
+	var item = base_item.instantiate()
+	item.item_data = resource
+	item.quantity = 1
+	item.position = Vector2(position.x + 75 * facing, position.y)
+	item.linear_velocity = Vector2(300, -300) * facing
+	item.angular_velocity = 15.0
+	get_parent().add_child(item)
 			
 func can_jump():
 	if is_on_floor() or not $"CoyoteTimer".is_stopped():
