@@ -9,9 +9,7 @@ const STAMINA_DRAIN: float = 10.0
 
 # exported vars
 @export var player: Dictionary = {
-	"Player": "cheeto",
-	"Health": 100,
-	"Stamina": 100,
+	"Stamina": 100.0,
 	"Walk Speed": 400.0,
 	"Sprint Speed": 600.0,
 	"Jump Speed": -400.0,
