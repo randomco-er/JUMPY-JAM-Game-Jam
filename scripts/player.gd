@@ -74,8 +74,11 @@ func _physics_process(delta: float) -> void:
 			ledge_jump = true
 		
 			if Input.is_action_just_pressed("space") and $LedgeTimer.is_stopped() and stamina >0 :
-				velocity.y = 0.0
-				velocity.y = current_speed * -1.5
+				if direction == 0.0:
+					velocity.y = 0.0
+					velocity.y = current_speed * -2
+				else:
+					velocity.y = current_speed * -1.4
 				$LedgeTimer.start()
 				
 			stamina = max(0.0, stamina - STAMINA_DRAIN * 2 * delta)
