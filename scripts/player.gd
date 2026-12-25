@@ -6,7 +6,7 @@ extends CharacterBody2D
 	"Stamina": 100
 }
 @onready var INVENTORY_UI = get_node("../User Interface/Inventory")
-@export var thing: ItemData
+@onready var inventory_home = INVENTORY_UI.position
 
 var speed = 400.0
 var gravity = 980.0
@@ -14,9 +14,26 @@ var jump_velocity = -600.0
 var sprint = 2
 var stamina = player["Stamina"]
 var temp_stamina = 0
+var inventory_open = false
+var inventory_tween: Tween
 
-func _ready():
-	$InvDAT.add_item(thing, 7)
+func toggle_inventory():
+	inventory_open = not inventory_open
+	
+	if inventory_tween and inventory_tween.is_running():
+		inventory_tween.kill()
+		
+	inventory_tween = create_tween()
+	inventory_tween.set_trans(Tween.TRANS_QUAD)
+	inventory_tween.set_ease(Tween.EASE_IN_OUT)
+
+	if inventory_open:
+		INVENTORY_UI.visible = true
+		inventory_tween.tween_property(INVENTORY_UI, "position", inventory_home, 0.25)
+	else:
+		var offscreen = inventory_home + Vector2(INVENTORY_UI.size.x, 0)
+		inventory_tween.tween_property(INVENTORY_UI, "position", offscreen, 0.25)
+		inventory_tween.tween_callback(func(): INVENTORY_UI.visible = false)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -25,7 +42,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("space") and is_on_floor():
 		velocity.y = jump_velocity
 	if Input.is_action_just_pressed("inventory_toggle"):
-		INVENTORY_UI.visible = not INVENTORY_UI.visible
+		toggle_inventory()
 			
 	if Input.is_action_just_released("space") and velocity.y < 0:
 		velocity.y = 0
