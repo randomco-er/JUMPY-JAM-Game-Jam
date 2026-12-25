@@ -45,7 +45,6 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("right"):
 		direction += 1.0
 		
-	
 	if Input.is_action_pressed("sprint") and direction != 0.0 and stamina > 0.0:
 		current_speed = sprint_speed
 		stamina = max(0.0, stamina - STAMINA_DRAIN * delta)

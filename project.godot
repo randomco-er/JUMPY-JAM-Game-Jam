@@ -14,10 +14,6 @@ config/name="JUMPY JAM Game Jam Project"
 run/main_scene="uid://1fuyhdkpon86"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
-[autoload]
-
-Events="*uid://de2ax2ycqeehl"
-
 [display]
 
 window/stretch/mode="canvas_items"
