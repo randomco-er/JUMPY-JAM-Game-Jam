@@ -1,8 +1,8 @@
-extends HBoxContainer
+extends PanelContainer
 
-@onready var icon_rect: TextureRect = $Icon
-@onready var name_label: Label = $Name
-@onready var amount_label: Label = $Amount
+@onready var icon_rect: TextureRect = $MarginContainer/HBoxContainer/Icon
+@onready var name_label: Label = $MarginContainer/HBoxContainer/Name
+@onready var amount_label: Label = $MarginContainer/HBoxContainer/Amount
 
 func setup(item_data: ItemData, amount: int) -> void:
 	icon_rect.texture = item_data.icon

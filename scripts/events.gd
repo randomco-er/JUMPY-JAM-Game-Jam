@@ -1,4 +1,4 @@
 extends Node
 
 
-signal invChange(inventory: Dictionary)
+signal invChange(inventory: Dictionary, total: int)
