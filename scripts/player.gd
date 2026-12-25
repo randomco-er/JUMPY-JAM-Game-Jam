@@ -6,6 +6,7 @@ extends CharacterBody2D
 	"Stamina": 100
 }
 @onready var INVENTORY_UI = get_node("../CanvasLayer/Inventory")
+@export var thing: ItemData
 
 var speed = 400.0
 var gravity = 980.0
@@ -13,6 +14,9 @@ var jump_velocity = -600.0
 var sprint = 2
 var stamina = player["Stamina"]
 var temp_stamina = 0
+
+func _ready():
+	$InvDAT.add_item(thing, 2)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():

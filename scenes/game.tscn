@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cq1y0xo6b2duu" path="res://scenes/player.tscn" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://oysy5dxhc8gn" path="res://scenes/terrain.tscn" id="2_lnu2h"]
 [ext_resource type="Script" uid="uid://dp72rjnsluboo" path="res://scripts/player.gd" id="3_lbhrr"]
+[ext_resource type="Resource" uid="uid://mvq5kataiv1b" path="res://items/stick.tres" id="4_iywne"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
 size = Vector2(85.5, 630)
@@ -18,33 +19,37 @@ size = Vector2(846, 69)
 [node name="Inventory" parent="CanvasLayer" unique_id=23899331 instance=ExtResource("1_lnu2h")]
 offset_top = -3.0
 offset_bottom = -3.0
+metadata/_edit_use_anchors_ = true
 
 [node name="player" parent="." unique_id=48403491 instance=ExtResource("1_yqjtg")]
 position = Vector2(35, 45)
 script = ExtResource("3_lbhrr")
+thing = ExtResource("4_iywne")
 
-[node name="floor" parent="." unique_id=1027939498 instance=ExtResource("2_lnu2h")]
+[node name="Structures" type="Node" parent="." unique_id=1463737952]
 
-[node name="wall" type="StaticBody2D" parent="." unique_id=959211937]
+[node name="floor" parent="Structures" unique_id=1027939498 instance=ExtResource("2_lnu2h")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="wall" unique_id=585028194]
+[node name="wall" type="StaticBody2D" parent="Structures" unique_id=959211937]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/wall" unique_id=585028194]
 position = Vector2(-444.75, 286)
 shape = SubResource("RectangleShape2D_yqjtg")
 
-[node name="ColorRect" type="ColorRect" parent="wall" unique_id=1838865283]
+[node name="ColorRect" type="ColorRect" parent="Structures/wall" unique_id=1838865283]
 offset_left = -443.0
 offset_top = -26.0
 offset_right = -403.0
 offset_bottom = 575.0
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1224649487]
+[node name="StaticBody2D" type="StaticBody2D" parent="Structures" unique_id=1224649487]
 
-[node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=2113361914]
+[node name="ColorRect" type="ColorRect" parent="Structures/StaticBody2D" unique_id=2113361914]
 offset_left = 590.0
 offset_top = 382.0
 offset_right = 1440.0
 offset_bottom = 448.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1746189547]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/StaticBody2D" unique_id=1746189547]
 position = Vector2(1014, 415.5)
 shape = SubResource("RectangleShape2D_lnu2h")

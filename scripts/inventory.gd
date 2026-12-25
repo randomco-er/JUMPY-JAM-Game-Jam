@@ -1,7 +1,7 @@
 extends Control
 
 const item_template: PackedScene = preload("res://scenes/InventoryItem.tscn")
-@onready var container = $PanelContainer/VBoxContainer
+@onready var container = $"Backdrop Container/MarginContainer/VBoxContainer/Inventory"
 
 func _ready() ->  void:
 	Events.invChange.connect(_on_inventory_change)
