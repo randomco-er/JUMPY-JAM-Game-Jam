@@ -14,9 +14,9 @@ size = Vector2(846, 69)
 
 [node name="game" type="Node2D" unique_id=874594812]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=715308977]
+[node name="User Interface" type="CanvasLayer" parent="." unique_id=715308977]
 
-[node name="Inventory" parent="CanvasLayer" unique_id=23899331 instance=ExtResource("1_lnu2h")]
+[node name="Inventory" parent="User Interface" unique_id=23899331 instance=ExtResource("1_lnu2h")]
 offset_top = -3.0
 offset_bottom = -3.0
 metadata/_edit_use_anchors_ = true

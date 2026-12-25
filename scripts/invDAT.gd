@@ -20,7 +20,7 @@ func add_item(item: ItemData, amount: int = 1) -> bool:
 	inventory[item_id] = inventory.get(item_id, {"amount": 0, "itemData": item})
 	inventory[item_id]["amount"] += amount
 	
-	Events.invChange.emit(inventory)
+	Events.invChange.emit(inventory, get_total_items())
 	return true
 	
 func remove_item(item_id: StringName, amount: int = 1) -> bool:

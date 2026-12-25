@@ -28,10 +28,10 @@ metadata/_edit_group_ = true
 custom_minimum_size = Vector2(250, 300)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.75
-anchor_top = 0.25
+anchor_left = 0.7
+anchor_top = 0.2
 anchor_right = 1.0
-anchor_bottom = 0.75
+anchor_bottom = 0.8
 offset_right = -15.0
 grow_horizontal = 0
 grow_vertical = 2
@@ -46,6 +46,7 @@ theme_override_constants/margin_bottom = 15
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Backdrop Container/MarginContainer" unique_id=1228373425]
 layout_mode = 2
+theme_override_constants/separation = 7
 
 [node name="Title + Disclaimer" type="VBoxContainer" parent="Backdrop Container/MarginContainer/VBoxContainer" unique_id=625449515]
 layout_mode = 2
@@ -66,3 +67,12 @@ layout_mode = 2
 
 [node name="Inventory" type="VBoxContainer" parent="Backdrop Container/MarginContainer/VBoxContainer" unique_id=578469756]
 layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Maximum Count" type="Label" parent="Backdrop Container/MarginContainer/VBoxContainer" unique_id=1716320473]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "0/8"
+horizontal_alignment = 2
+vertical_alignment = 2
