@@ -3,7 +3,9 @@ extends CharacterBody2D
 # signals
 signal stamina_changed(stamina: float)
 
-# public attributes
+const MAX_STAMINA = 100
+const STAMINA_DRAIN = 10
+
 @export var player = {
 	"Player": "cheeto",
 	"Health": 100,
@@ -12,23 +14,17 @@ signal stamina_changed(stamina: float)
 	"Sprint Speed": 800.0,
 	"Jump Speed": -600.0,
 }
-
 @export var foo: ItemData
-func _ready():
-	$"InventoryData".add_item(foo, 5)
 
-# constants
-const MAX_STAMINA = 100
-const STAMINA_DRAIN = 10
-
-# variables
 var walk_speed = player["Walk Speed"]
 var sprint_speed = player["Sprint Speed"]
 var jump_velocity = player["Jump Speed"]
 var stamina = player["Stamina"]
 var current_speed = 400.0
 
-# main funcs
+func _ready():
+	$"InventoryData".add_item(foo, 5)
+	
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta

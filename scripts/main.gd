@@ -16,6 +16,25 @@ var inventory_tween: Tween
 func _ready() -> void:
 	$"Player/InventoryData".invChange.connect(_on_inventory_change)
 	
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("inventory_toggle"):
+		toggle_inventory()
+	
+func _on_inventory_change(inventory: Dictionary, total: int) -> void:
+	clear_inventory()
+	print(inventory)
+	
+	for item in inventory.values():
+		var item_data: ItemData = item.itemData
+		var template = item_template.instantiate()
+		print(item_data)
+		container.add_child(template)
+		template.setup(item_data, item.amount)
+		counter.text = str(total) + "/8"
+	
+func _on_player_stamina_changed(stamina: int) -> void:
+	$"UserInterface/StaminaLabel".text = "Stamina: " + str(stamina)
+	
 func toggle_inventory():
 	inventory_open = not inventory_open
 	
@@ -37,22 +56,3 @@ func toggle_inventory():
 func clear_inventory() -> void:
 	for child in container.get_children():
 		child.queue_free()
-
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("inventory_toggle"):
-		toggle_inventory()
-	
-func _on_inventory_change(inventory: Dictionary, total: int) -> void:
-	clear_inventory()
-	print(inventory)
-	
-	for item in inventory.values():
-		var item_data: ItemData = item.itemData
-		var template = item_template.instantiate()
-		print(item_data)
-		container.add_child(template)
-		template.setup(item_data, item.amount)
-		counter.text = str(total) + "/8"
-	
-func _on_player_stamina_changed(stamina: int) -> void:
-	$"UserInterface/StaminaLabel".text = "Stamina: " + str(stamina)
