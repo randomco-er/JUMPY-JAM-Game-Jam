@@ -17,7 +17,6 @@ func _ready() -> void:
 	_on_inventory_changed(BackpackState.inventory)
 	
 func _on_inventory_changed(inventory: Dictionary) -> void:
-	print("stuff")
 	# redraw inventory every update; (could be optimized?)
 	clear_inventory() # destroy all children in item_countainer
 	

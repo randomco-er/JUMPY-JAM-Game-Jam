@@ -1,40 +1,38 @@
 extends Node
 
-@export var player_data = {
-	"player": "cheeto",
-	"health": 100,
-	"hunger": 100,
-}
+@export var player_name: StringName = "cheeto"
+@export var health: float = 100.0
+@export var hunger: float = 100.0
 
 func damage(amount: float):
-	if amount >= player_data.health:
-		player_data.health = 0
+	if amount >= health:
+		health = 0
 		return false
 		
-	player_data.health -= amount
+	health -= amount
 	return true
 	
 func is_alive():
-	return player_data.health > 0
+	return health > 0
 	
 func get_health():
-	return player_data.health
+	return health
 	
 func get_hunger():
-	return player_data.hunger
+	return hunger
 	
 func heal(amount: float):
-	player_data.health = max(100, player_data.health + amount)
+	health = max(100, health + amount)
 	return true
 
 func starve(amount: float):
-	if amount >= player_data.hunger:
-		player_data.hunger = 0
+	if amount >= hunger:
+		hunger = 0
 		return false
 		
-	player_data.hunger -= amount
+	hunger -= amount
 	return true
 	
 func eat(amount: float):
-	player_data.hunger = max(100, player_data.hunger + amount)
+	hunger = max(100, hunger + amount)
 	return true
