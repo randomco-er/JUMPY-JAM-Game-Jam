@@ -78,7 +78,7 @@ func _physics_process(delta: float) -> void:
 	var was_on_floor = is_on_floor()
 			
 	
-	#ledge jump mechanic
+		#ledge jump mechanic
 	if $WallCheck.is_colliding() and not $FloorCheck.is_colliding():
 		if stamina > 0:
 			#print("hanging on ledge")
@@ -110,7 +110,7 @@ func _physics_process(delta: float) -> void:
 		ledge_jump = false
 		
 	# horizontal movement
-	if $PushbackTimer.is_stopped() or $LedgeTimer.is_stopped(): # if the pushback is done, we hand back control to the user
+	if $PushbackTimer.is_stopped() and $LedgeTimer.is_stopped(): # if the pushback is done, we hand back control to the user
 		velocity.x = current_speed * direction
 		
 	move_and_slide()	 
@@ -119,12 +119,10 @@ func _physics_process(delta: float) -> void:
 		$CoyoteTimer.start()
 
 func ledge_jump_func():
-	print('called func')
 	if Input.is_action_just_pressed("space") and $LedgeTimer.is_stopped() and stamina >0 :
 			#print("jumpin")
-			velocity.y = current_speed * -3
+			velocity.y = current_speed * -1.5
 			$LedgeTimer.start()
-	print('end func')
 			
 func can_jump():
 	if is_on_floor() or not $"CoyoteTimer".is_stopped():
