@@ -19,6 +19,7 @@ script = ExtResource("1_vcsgt")
 
 [node name="Player" parent="." unique_id=48403491 instance=ExtResource("3_rarhs")]
 collision_mask = 2
+player = null
 foo = ExtResource("3_vcsgt")
 
 [node name="Structures" type="Node" parent="." unique_id=1463737952]
