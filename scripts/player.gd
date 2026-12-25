@@ -13,6 +13,10 @@ signal stamina_changed(stamina: float)
 	"Jump Speed": -600.0,
 }
 
+@export var foo: ItemData
+func _ready():
+	$"Inventory Data".add_item(foo, 5)
+
 # constants
 const MAX_STAMINA = 100
 const STAMINA_DRAIN = 10
@@ -54,6 +58,5 @@ func _physics_process(delta: float) -> void:
 			stamina_changed.emit(stamina)
 			
 	velocity.x = current_speed * direction 
-	print(stamina)
 	move_and_slide()
 		

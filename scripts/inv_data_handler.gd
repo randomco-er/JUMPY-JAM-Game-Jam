@@ -1,5 +1,7 @@
 extends Node
 
+signal invChange(inventory: Dictionary, total: int)
+
 @export var MAX_INVENTORY_SIZE = 8
 @export var inventory: Dictionary[StringName, Dictionary] = {}
 
@@ -20,7 +22,7 @@ func add_item(item: ItemData, amount: int = 1) -> bool:
 	inventory[item_id] = inventory.get(item_id, {"amount": 0, "itemData": item})
 	inventory[item_id]["amount"] += amount
 	
-	Events.invChange.emit(inventory, get_total_items())
+	invChange.emit(inventory, get_total_items())
 	return true
 	
 func remove_item(item_id: StringName, amount: int = 1) -> bool:
@@ -28,7 +30,7 @@ func remove_item(item_id: StringName, amount: int = 1) -> bool:
 		return false
 		
 	inventory[item_id]["amount"] -= amount
-	Events.invChange.emit(inventory)
+	invChange.emit(inventory)
 	
 	if inventory[item_id]["amount"] <= 0:
 		inventory.erase(item_id)
