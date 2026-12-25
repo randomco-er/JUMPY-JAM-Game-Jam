@@ -30,7 +30,7 @@ func _ready() -> void:
 	$"InventoryData".add_item(foo, 5)
 	get_node("../").toss_item.connect(_on_item_tossed)
 
-func _on_item_tossed(item):
+func _on_item_tossed(_item):
 		const base_item: PackedScene = preload("res://scenes/BaseItem.tscn")
 		var tossed_item = base_item.instantiate()
 		tossed_item.item_data = preload("res://items/stick.tres")
