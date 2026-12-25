@@ -30,9 +30,9 @@ func remove_item(item_id: StringName, amount: int = 1) -> bool:
 		return false
 		
 	inventory[item_id]["amount"] -= amount
-	invChange.emit(inventory)
 	
 	if inventory[item_id]["amount"] <= 0:
 		inventory.erase(item_id)
 		
+	invChange.emit(inventory, get_total_items())
 	return true

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b5unhta204e3v" path="res://scripts/main.gd" id="1_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://bpjausuruomr1" path="res://scenes/Inventory.tscn" id="2_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://cq1y0xo6b2duu" path="res://scenes/Player.tscn" id="3_rarhs"]
+[ext_resource type="Resource" uid="uid://b3evfdg1jb12v" path="res://items/snow_ball.tres" id="3_vcsgt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
 size = Vector2(846, 69)
@@ -17,7 +18,7 @@ size = Vector2(2580, 61)
 script = ExtResource("1_vcsgt")
 
 [node name="Player" parent="." unique_id=48403491 instance=ExtResource("3_rarhs")]
-foo = null
+foo = ExtResource("3_vcsgt")
 
 [node name="Structures" type="Node" parent="." unique_id=1463737952]
 
