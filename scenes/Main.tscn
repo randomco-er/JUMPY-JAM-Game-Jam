@@ -1,69 +1,8 @@
 [gd_scene format=3 uid="uid://1fuyhdkpon86"]
 
+[ext_resource type="Script" uid="uid://b5unhta204e3v" path="res://scripts/main.gd" id="1_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://bpjausuruomr1" path="res://scenes/Inventory.tscn" id="2_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://cq1y0xo6b2duu" path="res://scenes/Player.tscn" id="3_rarhs"]
-
-[sub_resource type="GDScript" id="GDScript_rvslj"]
-script/source = "extends Node2D
-
-# constants
-const item_template: PackedScene = preload(\"res://scenes/InventoryItem.tscn\")
-
-# inventory
-@onready var INVENTORY_UI = $\"UserInterface/Inventory\"
-@onready var inventory_home = INVENTORY_UI.position
-
-@onready var container = $\"BackdropContainer/MarginContainer/VBoxContainer/Inventory\"
-@onready var counter = $\"BackdropContainer/MarginContainer/VBoxContainer/MaximumCount\"
-
-var inventory_open = false
-var inventory_tween: Tween
-
-func _ready() -> void:
-	$\"Player/InventoryData\".invChange.connect(_on_inventory_change)
-	
-func toggle_inventory():
-	inventory_open = not inventory_open
-	
-	if inventory_tween and inventory_tween.is_running():
-		inventory_tween.kill()
-		
-	inventory_tween = create_tween()
-	inventory_tween.set_trans(Tween.TRANS_QUAD)
-	inventory_tween.set_ease(Tween.EASE_IN_OUT)
-
-	if inventory_open:
-		INVENTORY_UI.visible = true
-		inventory_tween.tween_property(INVENTORY_UI, \"position\", inventory_home, 0.25)
-	else:
-		var offscreen = inventory_home + Vector2(INVENTORY_UI.size.x, 0)
-		inventory_tween.tween_property(INVENTORY_UI, \"position\", offscreen, 0.25)
-		inventory_tween.tween_callback(func(): INVENTORY_UI.visible = false)
-
-func clear_inventory() -> void:
-	for child in container.get_children():
-		child.queue_free()
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed(\"inventory_toggle\"):
-		toggle_inventory()
-	
-func _on_inventory_change(inventory: Dictionary, total: int) -> void:
-	clear_inventory()
-	print(inventory)
-	
-	for item in inventory.values():
-		var item_data: ItemData = item.itemData
-		var template = item_template.instantiate()
-		print(item_data)
-		container.add_child(template)
-		template.setup(item_data, item.amount)
-		counter.text = str(total) + \"/8\"
-	
-func _on_player_stamina_changed(stamina: int) -> void:
-	$\"UserInterface/StaminaLabel\".text = \"Stamina: \" + str(stamina)
-"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
 size = Vector2(846, 69)
@@ -75,9 +14,10 @@ size = Vector2(85.5, 630)
 size = Vector2(2580, 61)
 
 [node name="Main" type="Node2D" unique_id=874594812]
-script = SubResource("GDScript_rvslj")
+script = ExtResource("1_vcsgt")
 
 [node name="Player" parent="." unique_id=48403491 instance=ExtResource("3_rarhs")]
+foo = null
 
 [node name="Structures" type="Node" parent="." unique_id=1463737952]
 
