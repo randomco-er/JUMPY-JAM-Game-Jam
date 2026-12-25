@@ -37,9 +37,9 @@ shape = SubResource("RectangleShape2D_goh83")
 script = ExtResource("2_g2els")
 
 [node name="WallCheck" type="ShapeCast2D" parent="." unique_id=1259934036]
-position = Vector2(1, -57)
+position = Vector2(0, -57)
 shape = SubResource("RectangleShape2D_qu4a1")
-target_position = Vector2(-1, 105)
+target_position = Vector2(0, 105)
 collision_mask = 2
 
 [node name="FloorCheck" type="RayCast2D" parent="." unique_id=758616132]

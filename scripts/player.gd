@@ -78,9 +78,6 @@ func _physics_process(delta: float) -> void:
 	# tracking if recently left floor
 	var was_on_floor = is_on_floor()
 			
-	# horizontal movement
-	velocity.x = current_speed * direction 
-	move_and_slide()
 	if was_on_floor and not is_on_floor():
 		$CoyoteTimer.start()
 	
@@ -88,15 +85,21 @@ func _physics_process(delta: float) -> void:
 	if $WallCheck.is_colliding() and not $FloorCheck.is_colliding():
 		#print("hanging on ledge")
 		ledge_jump = true
+		
 		if Input.is_action_pressed("space"):
-			#print("takeoff!")
-			velocity.y = jump_velocity*2
-			ledge_jump = false
+			print("takeoff!")
+			velocity.y = jump_velocity * 2
+			
 			
 		else:
 			#print('did not work')
 			ledge_jump = false
 		
+
+		
+	# horizontal movement
+	velocity.x = current_speed * direction 
+	move_and_slide()
 
 
 func can_jump():
