@@ -32,7 +32,6 @@ func _on_inventory_change(inventory: Dictionary, total: int) -> void:
 		container.add_child(template)
 		template.setup(item_data, item.amount)
 		counter.text = str(total) + "/8"
-		print(total)
 	
 func _on_player_stamina_changed(stamina: int) -> void:
 	$"UserInterface/StaminaLabel".text = "Stamina: " + str(stamina)
