@@ -14,6 +14,11 @@ config/name="JUMPY JAM Game Jam Project"
 run/main_scene="uid://1fuyhdkpon86"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
+[autoload]
+
+BackpackState="*uid://cewewa5x7w6tj"
+PlayerState="*uid://dvh6cq10vjxlw"
+
 [display]
 
 window/stretch/mode="canvas_items"

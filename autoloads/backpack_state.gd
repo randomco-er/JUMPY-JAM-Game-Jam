@@ -1,19 +1,11 @@
 extends Node
 
 # signals
-signal invChange(inventory: Dictionary, total: int)
+signal invChange(inventory: Dictionary)
 
 # export vars
 @export var max_inventory_size: int = 8
 @export var inventory: Dictionary[StringName, Dictionary] = {}
-
-func _ready() -> void:
-	get_node("../../").toss_item.connect(_on_item_tossed)
-
-func _on_item_tossed(item):
-	var container = item.get_node("MarginContainer/HBoxContainer/")
-	var item_name = container.get_node("Name").text
-	remove_item(item_name, 1)
 
 # accumulate total items in inventory dict
 func get_total_items() -> int:
@@ -40,11 +32,11 @@ func add_item(item: ItemData, amount: int = 1): # amount defaults 1 because you 
 		inventory[item_name]["amount"] += amount # increment amounts based on intake
 	else:
 		inventory[item_name]["amount"] += remaining_space
-		invChange.emit(inventory, get_total_items())
+		invChange.emit(inventory)
 		return amount - remaining_space
 	
 	# emits inventory change, see main.gd
-	invChange.emit(inventory, get_total_items())
+	invChange.emit(inventory)
 	return 0
 	
 # takes item_ids instead of complete itemData payloads to have less ram usage (negligible)
@@ -59,5 +51,5 @@ func remove_item(item_name: StringName, amount: int = 1) -> bool:
 	if inventory[item_name]["amount"] <= 0:
 		inventory.erase(item_name)
 		
-	invChange.emit(inventory, get_total_items()) # emit inventory change, see main.gd
+	invChange.emit(inventory) # emit inventory change, see main.gd
 	return true
