@@ -30,6 +30,9 @@ theme_override_constants/margin_bottom = 5
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=329717563]
 layout_mode = 2
 
+[node name="Selection" type="CheckBox" parent="MarginContainer/HBoxContainer" unique_id=957124753]
+layout_mode = 2
+
 [node name="Icon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=591588156]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2

@@ -25,7 +25,6 @@ var jump_velocity: float = player["Jump Speed"]
 var stamina: float = player["Stamina"]
 var current_speed: float = 400.0
 var ledge_jump = false
-var just_landed: bool = false
 
 # godot built-ins
 func _ready() -> void:
@@ -41,8 +40,6 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
-	
-		
 	# using is_action_pressed() instead of is_action_just_pressed() so you can hold space
 	if Input.is_action_pressed("space") and can_jump():
 		velocity.y = jump_velocity
