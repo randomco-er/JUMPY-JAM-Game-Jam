@@ -15,7 +15,7 @@ var inventory_tween: Tween
 
 # godot built ins
 func _ready() -> void:
-	# connecting inventory data outside of current scene (no ui option?)
+	# connecting inventory data outside of current scene via code
 	$"Player/InventoryData".invChange.connect(_on_inventory_change)
 	
 	# initialize inventory on start, bypassing race conditions

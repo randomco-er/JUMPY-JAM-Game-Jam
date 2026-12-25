@@ -8,6 +8,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2brh"]
 size = Vector2(128, 127)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mdl7e"]
+size = Vector2(144, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qu4a1"]
+size = Vector2(135, 30)
+
 [node name="Player" type="CharacterBody2D" unique_id=48403491]
 script = ExtResource("1_g2els")
 foo = ExtResource("2_qhqgy")
@@ -25,3 +31,15 @@ zoom = Vector2(0.5, 0.5)
 
 [node name="InventoryData" type="Node" parent="." unique_id=1448598016]
 script = ExtResource("2_g2els")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1611149238]
+position = Vector2(0, -72)
+shape = SubResource("RectangleShape2D_mdl7e")
+
+[node name="WallCheck" type="ShapeCast2D" parent="." unique_id=1044902894]
+position = Vector2(1, -57)
+shape = SubResource("RectangleShape2D_qu4a1")
+target_position = Vector2(-1, 105)
+
+[node name="FloorCheck" type="RayCast2D" parent="." unique_id=1876303577]
+target_position = Vector2(0, 88)

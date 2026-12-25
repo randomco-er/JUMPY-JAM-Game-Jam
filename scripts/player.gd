@@ -24,6 +24,7 @@ var sprint_speed: float = player["Sprint Speed"]
 var jump_velocity: float = player["Jump Speed"]
 var stamina: float = player["Stamina"]
 var current_speed: float = 400.0
+var ledge_grab = false
 
 # godot built-ins
 func _ready() -> void:
@@ -53,6 +54,9 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("right"):
 		direction += 1.0
 		
+	if not is_on_floor():
+		check_ledge_grab()
+		
 	# validates if moving, holding sprint, and still have stamina left
 	if Input.is_action_pressed("sprint") and direction != 0.0 and stamina > 0.0:
 		# changing current speed; don't use walk_speed player attribute because we don't want that to change
@@ -73,3 +77,12 @@ func _physics_process(delta: float) -> void:
 	# horizontal movement
 	velocity.x = current_speed * direction 
 	move_and_slide()
+	
+func check_ledge_grab():
+	print(velocity.y)
+	if $WallCheck.is_colliding() and not $FloorCheck.is_colliding() and velocity.y == 0:
+		ledge_grab = true
+		velocity.y = jump_velocity
+	else:
+		ledge_grab = false
+	
