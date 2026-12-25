@@ -91,6 +91,7 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_pressed("space"):
 			print("takeoff!")
 			velocity.y = jump_velocity*2
+			ledge_jump = false
 			
 		else:
 			print('did not work')
