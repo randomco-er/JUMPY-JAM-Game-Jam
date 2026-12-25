@@ -70,7 +70,7 @@ wait_time = 0.1
 one_shot = true
 
 [node name="LedgeTimer" type="Timer" parent="." unique_id=781975192]
-wait_time = 0.1
+wait_time = 0.4
 one_shot = true
 
 [node name="PushbackTimer" type="Timer" parent="." unique_id=1055558013]
