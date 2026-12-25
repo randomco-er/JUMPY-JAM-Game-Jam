@@ -75,33 +75,46 @@ func _physics_process(delta: float) -> void:
 	# tracking if recently left floor
 	var was_on_floor = is_on_floor()
 			
-	if was_on_floor and not is_on_floor():
-		$CoyoteTimer.start()
 	
 	#ledge jump mechanic
-	'''if Input.is_action_pressed("space"):
-		print($WallCheck.is_colliding(), " collision with wall")
-		print(not $FloorCheck.is_colliding(), " not touching floor")
-		print(stamina > 0, " enough stamina")
-	'''
-	if $WallCheck.is_colliding() and not $FloorCheck.is_colliding() and stamina > 0:
-		print("hanging on ledge")
-		ledge_jump = true
-		#await get_tree().create_timer(0.1).timeout
-		if Input.is_action_pressed("space"):
-			print("jumpin")
-			velocity.y = current_speed * -3
+	if $WallCheck.is_colliding() and not $FloorCheck.is_colliding():
+		
+		if stamina > 0:
+			#print("hanging on ledge")
+			ledge_jump = true
+			ledge_jump_func()
 			stamina = max(0.0, stamina - STAMINA_DRAIN * 3 * delta)
+			stamina_changed.emit(stamina)
+		elif $PushbackTimer.is_stopped():
+			if $LeftCheck.is_colliding():
+				velocity.y = -150.0
+				velocity.x = 500.0 # push right (away from left wall)
+				$PushbackTimer.start()
+			elif $RightCheck.is_colliding():
+				velocity.y = -150.0
+				velocity.x = -500.0 # push left (away from right wall)
+				$PushbackTimer.start()
+	
+		#remove below if you want to control jump height via timing of space key
 	if is_on_floor():
 		ledge_jump = false
 		
 
 		
 	# horizontal movement
-	velocity.x = current_speed * direction 
-	move_and_slide()
+	if $PushbackTimer.is_stopped():
+		velocity.x = current_speed * direction
+		
+	move_and_slide()	 
+	
+	if was_on_floor and not is_on_floor():
+		$CoyoteTimer.start()
 
-
+func ledge_jump_func():
+	if Input.is_action_just_pressed("space") and ledge_jump and stamina >0 :
+			#print("jumpin")
+			velocity.y = current_speed * -3
+			
 func can_jump():
 	if is_on_floor() or not $"CoyoteTimer".is_stopped():
 		return true
