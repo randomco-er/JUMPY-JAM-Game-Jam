@@ -8,7 +8,7 @@ const item_template: PackedScene = preload("res://scenes/InventoryItem.tscn")
 @onready var inventory_home = INVENTORY_UI.position
 
 @onready var container = $"BackdropContainer/MarginContainer/VBoxContainer/Inventory"
-@onready var counter = $"BackdropContainer/MarginContainer/VBoxContainer/Maximum Count"
+@onready var counter = $"BackdropContainer/MarginContainer/VBoxContainer/MaximumCount"
 
 var inventory_open = false
 var inventory_tween: Tween

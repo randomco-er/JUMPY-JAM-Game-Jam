@@ -15,7 +15,7 @@ signal stamina_changed(stamina: float)
 
 @export var foo: ItemData
 func _ready():
-	$"Inventory Data".add_item(foo, 5)
+	$"InventoryData".add_item(foo, 5)
 
 # constants
 const MAX_STAMINA = 100

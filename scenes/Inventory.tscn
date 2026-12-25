@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cvkyohorplfxk"]
+[gd_scene format=3 uid="uid://bpjausuruomr1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qw0r6"]
 bg_color = Color(0.17399609, 0.20690757, 0.33855483, 1)
@@ -45,15 +45,15 @@ theme_override_constants/margin_bottom = 15
 layout_mode = 2
 theme_override_constants/separation = 7
 
-[node name="Title + Disclaimer" type="VBoxContainer" parent="BackdropContainer/MarginContainer/VBoxContainer" unique_id=625449515]
+[node name="Title" type="VBoxContainer" parent="BackdropContainer/MarginContainer/VBoxContainer" unique_id=625449515]
 layout_mode = 2
 theme_override_constants/separation = -2
 
-[node name="Title" type="Label" parent="BackdropContainer/MarginContainer/VBoxContainer/Title + Disclaimer" unique_id=1861436274]
+[node name="Title" type="Label" parent="BackdropContainer/MarginContainer/VBoxContainer/Title" unique_id=1861436274]
 layout_mode = 2
 text = "Inventory"
 
-[node name="Directions" type="Label" parent="BackdropContainer/MarginContainer/VBoxContainer/Title + Disclaimer" unique_id=1359395427]
+[node name="Directions" type="Label" parent="BackdropContainer/MarginContainer/VBoxContainer/Title" unique_id=1359395427]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.42365062, 0.42365065, 0.42365062, 1)
 theme_override_font_sizes/font_size = 8
@@ -66,7 +66,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Maximum Count" type="Label" parent="BackdropContainer/MarginContainer/VBoxContainer" unique_id=1716320473]
+[node name="MaximumCount" type="Label" parent="BackdropContainer/MarginContainer/VBoxContainer" unique_id=1716320473]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12

@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://1fuyhdkpon86"]
+
+[ext_resource type="PackedScene" uid="uid://bpjausuruomr1" path="res://scenes/Inventory.tscn" id="2_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://cq1y0xo6b2duu" path="res://scenes/Player.tscn" id="3_rarhs"]
+
+[sub_resource type="GDScript" id="GDScript_rvslj"]
+script/source = "extends Node2D
+
+# constants
+const item_template: PackedScene = preload(\"res://scenes/InventoryItem.tscn\")
+
+# inventory
+@onready var INVENTORY_UI = $\"UserInterface/Inventory\"
+@onready var inventory_home = INVENTORY_UI.position
+
+@onready var container = $\"BackdropContainer/MarginContainer/VBoxContainer/Inventory\"
+@onready var counter = $\"BackdropContainer/MarginContainer/VBoxContainer/MaximumCount\"
+
+var inventory_open = false
+var inventory_tween: Tween
+
+func _ready() -> void:
+	$\"Player/InventoryData\".invChange.connect(_on_inventory_change)
+	
+func toggle_inventory():
+	inventory_open = not inventory_open
+	
+	if inventory_tween and inventory_tween.is_running():
+		inventory_tween.kill()
+		
+	inventory_tween = create_tween()
+	inventory_tween.set_trans(Tween.TRANS_QUAD)
+	inventory_tween.set_ease(Tween.EASE_IN_OUT)
+
+	if inventory_open:
+		INVENTORY_UI.visible = true
+		inventory_tween.tween_property(INVENTORY_UI, \"position\", inventory_home, 0.25)
+	else:
+		var offscreen = inventory_home + Vector2(INVENTORY_UI.size.x, 0)
+		inventory_tween.tween_property(INVENTORY_UI, \"position\", offscreen, 0.25)
+		inventory_tween.tween_callback(func(): INVENTORY_UI.visible = false)
+
+func clear_inventory() -> void:
+	for child in container.get_children():
+		child.queue_free()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed(\"inventory_toggle\"):
+		toggle_inventory()
+	
+func _on_inventory_change(inventory: Dictionary, total: int) -> void:
+	clear_inventory()
+	print(inventory)
+	
+	for item in inventory.values():
+		var item_data: ItemData = item.itemData
+		var template = item_template.instantiate()
+		print(item_data)
+		container.add_child(template)
+		template.setup(item_data, item.amount)
+		counter.text = str(total) + \"/8\"
+	
+func _on_player_stamina_changed(stamina: int) -> void:
+	$\"UserInterface/StaminaLabel\".text = \"Stamina: \" + str(stamina)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
+size = Vector2(846, 69)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
+size = Vector2(85.5, 630)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0bbpv"]
+size = Vector2(2580, 61)
+
+[node name="Main" type="Node2D" unique_id=874594812]
+script = SubResource("GDScript_rvslj")
+
+[node name="Player" parent="." unique_id=48403491 instance=ExtResource("3_rarhs")]
+
+[node name="Structures" type="Node" parent="." unique_id=1463737952]
+
+[node name="Platform" type="StaticBody2D" parent="Structures" unique_id=1224649487]
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Platform" unique_id=2113361914]
+offset_left = 590.0
+offset_top = 382.0
+offset_right = 1440.0
+offset_bottom = 448.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Platform" unique_id=1746189547]
+position = Vector2(1014, 415.5)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="Wall" type="StaticBody2D" parent="Structures" unique_id=959211937]
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Wall" unique_id=448338657]
+offset_left = -487.0
+offset_top = -36.0
+offset_right = -402.0
+offset_bottom = 597.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Wall" unique_id=585028194]
+position = Vector2(-444.75, 286)
+shape = SubResource("RectangleShape2D_yqjtg")
+
+[node name="Ground" type="StaticBody2D" parent="Structures" unique_id=2018289919]
+position = Vector2(0, -26)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Ground" unique_id=1768049415]
+offset_left = -496.0
+offset_top = 576.0
+offset_right = 2083.0
+offset_bottom = 648.0
+color = Color(0.24953648, 0.99999994, 0.30150837, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Ground" unique_id=1459946908]
+position = Vector2(795, 608.5)
+shape = SubResource("RectangleShape2D_0bbpv")
+
+[node name="UserInterface" type="CanvasLayer" parent="." unique_id=715308977]
+
+[node name="StaminaLabel" type="Label" parent="UserInterface" unique_id=260658400]
+offset_left = 4.0
+offset_top = -9.0
+offset_right = 375.0
+offset_bottom = 62.0
+text = "Stamina: 100"
+resize_font_to_fit = true
+
+[node name="Inventory" parent="UserInterface" unique_id=23899331 instance=ExtResource("2_vcsgt")]
+
+[connection signal="stamina_changed" from="Player" to="." method="_on_player_stamina_changed"]
