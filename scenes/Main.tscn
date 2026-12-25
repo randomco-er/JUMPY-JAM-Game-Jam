@@ -6,13 +6,13 @@
 [ext_resource type="Resource" uid="uid://b3evfdg1jb12v" path="res://items/snow_ball.tres" id="3_vcsgt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
-size = Vector2(846, 69)
+size = Vector2(850, 66)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
-size = Vector2(85.5, 630)
+size = Vector2(85.5, 637)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0bbpv"]
-size = Vector2(2580, 61)
+size = Vector2(4733, 63)
 
 [node name="Main" type="Node2D" unique_id=874594812]
 script = ExtResource("1_vcsgt")
@@ -24,6 +24,7 @@ foo = ExtResource("3_vcsgt")
 [node name="Structures" type="Node" parent="." unique_id=1463737952]
 
 [node name="Platform" type="StaticBody2D" parent="Structures" unique_id=1224649487]
+position = Vector2(-4, -29)
 collision_layer = 2
 collision_mask = 5
 metadata/_edit_group_ = true
@@ -35,7 +36,40 @@ offset_right = 1440.0
 offset_bottom = 448.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Platform" unique_id=1746189547]
-position = Vector2(1014, 415.5)
+position = Vector2(1015, 415)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="Platform2" type="StaticBody2D" parent="Structures" unique_id=828869984]
+position = Vector2(-887, -239)
+collision_layer = 2
+collision_mask = 5
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Platform2" unique_id=405637701]
+offset_left = 590.0
+offset_top = 382.0
+offset_right = 1440.0
+offset_bottom = 448.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Platform2" unique_id=1411964624]
+position = Vector2(1015, 415)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="Platform3" type="StaticBody2D" parent="Structures" unique_id=1007121152]
+position = Vector2(2111, -433)
+rotation = 1.5707964
+collision_layer = 2
+collision_mask = 5
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Platform3" unique_id=785065112]
+offset_left = 590.0
+offset_top = 382.0
+offset_right = 1440.0
+offset_bottom = 448.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Platform3" unique_id=885968749]
+position = Vector2(1015, 415)
 shape = SubResource("RectangleShape2D_lnu2h")
 
 [node name="Wall" type="StaticBody2D" parent="Structures" unique_id=959211937]
@@ -50,7 +84,7 @@ offset_right = -402.0
 offset_bottom = 597.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Wall" unique_id=585028194]
-position = Vector2(-444.75, 286)
+position = Vector2(-444.75, 282.5)
 shape = SubResource("RectangleShape2D_yqjtg")
 
 [node name="Ground" type="StaticBody2D" parent="Structures" unique_id=2018289919]
@@ -62,12 +96,12 @@ metadata/_edit_group_ = true
 [node name="ColorRect" type="ColorRect" parent="Structures/Ground" unique_id=1768049415]
 offset_left = -496.0
 offset_top = 576.0
-offset_right = 2083.0
+offset_right = 4238.0
 offset_bottom = 648.0
 color = Color(0.24953648, 0.99999994, 0.30150837, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Ground" unique_id=1459946908]
-position = Vector2(795, 608.5)
+position = Vector2(1871.5, 607.5)
 shape = SubResource("RectangleShape2D_0bbpv")
 
 [node name="UserInterface" type="CanvasLayer" parent="." unique_id=715308977]
