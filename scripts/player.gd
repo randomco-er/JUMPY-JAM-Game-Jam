@@ -27,16 +27,7 @@ var ledge_jump = false
 # godot built-ins
 func _ready() -> void:
 	# give the user 5 "foo" on start; debug reasons
-	$"InventoryData".add_item(foo, 5)
-	get_node("../").toss_item.connect(_on_item_tossed)
-
-func _on_item_tossed(_item):
-		const base_item: PackedScene = preload("res://scenes/BaseItem.tscn")
-		var tossed_item = base_item.instantiate()
-		tossed_item.item_data = preload("res://items/stick.tres")
-		tossed_item.quantity = 1
-		tossed_item.position = position
-		get_parent().add_child(tossed_item)
+	BackpackState.add_item(foo, 5)
 	
 func _physics_process(delta: float) -> void:
 	# local var declaraion
@@ -91,8 +82,8 @@ func _physics_process(delta: float) -> void:
 		ledge_jump = true
 		await get_tree().create_timer(0.1).timeout
 		if Input.is_action_pressed("space"):
-			print("jumpin")
-			velocity.y = current_speed * -3
+			#print("jumpin")
+			velocity.y = current_speed * -1
 			stamina = max(0.0, stamina - STAMINA_DRAIN * 3 * delta)
 			
 		else:

@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://dvt0hdtj5ivqn" path="res://art/icon.svg" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://dp72rjnsluboo" path="res://scripts/player.gd" id="1_g2els"]
-[ext_resource type="Script" uid="uid://bmvbcg8ysj67w" path="res://scripts/inv_data_handler.gd" id="2_g2els"]
 [ext_resource type="Resource" uid="uid://mvq5kataiv1b" path="res://items/stick.tres" id="2_qhqgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mdl7e"]
@@ -32,9 +31,6 @@ shape = SubResource("RectangleShape2D_mdl7e")
 [node name="Collider" type="CollisionShape2D" parent="." unique_id=2036212753]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_goh83")
-
-[node name="InventoryData" type="Node" parent="." unique_id=722220703]
-script = ExtResource("2_g2els")
 
 [node name="WallCheck" type="ShapeCast2D" parent="." unique_id=1259934036]
 position = Vector2(0, -57)
