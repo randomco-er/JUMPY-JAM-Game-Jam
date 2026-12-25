@@ -14,15 +14,6 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rarhs"]
-bg_color = Color(0.21568628, 0.6862745, 0.21176471, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kxvld"]
-
 [node name="Inventory" type="Control" unique_id=23899331]
 layout_mode = 3
 anchors_preset = 15
@@ -57,43 +48,7 @@ theme_override_constants/margin_bottom = 15
 layout_mode = 2
 theme_override_constants/separation = 7
 
-[node name="Title" type="VBoxContainer" parent="BackdropContainer/MarginContainer/VBoxContainer" unique_id=625449515]
-layout_mode = 2
-theme_override_constants/separation = -2
-
-[node name="Title" type="Label" parent="BackdropContainer/MarginContainer/VBoxContainer/Title" unique_id=1861436274]
-layout_mode = 2
-text = "Inventory"
-
-[node name="Directions" type="Label" parent="BackdropContainer/MarginContainer/VBoxContainer/Title" unique_id=1359395427]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.42365062, 0.42365065, 0.42365062, 1)
-theme_override_font_sizes/font_size = 8
-text = "Press Tab To Toggle"
-
-[node name="HSeparator" type="HSeparator" parent="BackdropContainer/MarginContainer/VBoxContainer" unique_id=994041778]
-layout_mode = 2
-
-[node name="Inventory" type="VBoxContainer" parent="BackdropContainer/MarginContainer/VBoxContainer" unique_id=578469756]
+[node name="Inventory" type="GridContainer" parent="BackdropContainer/MarginContainer/VBoxContainer" unique_id=784443538]
 layout_mode = 2
 size_flags_vertical = 3
-
-[node name="HBoxContainer" type="HBoxContainer" parent="BackdropContainer/MarginContainer/VBoxContainer" unique_id=1977381603]
-layout_mode = 2
-
-[node name="Toss" type="Button" parent="BackdropContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1921917016]
-custom_minimum_size = Vector2(50, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("StyleBoxFlat_rarhs")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_kxvld")
-text = "Toss"
-
-[node name="MaximumCount" type="Label" parent="BackdropContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1716320473]
-custom_minimum_size = Vector2(0, 20)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
-text = "0/8"
-horizontal_alignment = 2
-vertical_alignment = 2
+columns = 4

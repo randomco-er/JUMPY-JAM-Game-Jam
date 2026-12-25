@@ -3,7 +3,6 @@ extends Control
 # onready vars
 @onready var inventory_home: Vector2 = position
 @onready var item_container: Container = $"BackdropContainer/MarginContainer/VBoxContainer/Inventory"
-@onready var total_counter: Label = $"BackdropContainer/MarginContainer/VBoxContainer/HBoxContainer/MaximumCount"
 
 # variables
 var inventory_open: bool = false
@@ -20,14 +19,10 @@ func _on_inventory_changed(inventory: Dictionary) -> void:
 	# redraw inventory every update; (could be optimized?)
 	clear_inventory() # destroy all children in item_countainer
 	
-	# if inventory empty, ignore checks
-	if not inventory:
-		total_counter.text = "0/8"
-		return
-	
 	# fetch all item_id's
 	for item: Dictionary in inventory.values():
-		InventoryItem.setup(item_container, item.itemData)
+		for i in item.amount:
+			InventoryItem.setup(item_container, item.itemData)
 
 func clear_inventory() -> void:
 	# get all children in the item_container and delete on next safe frame
