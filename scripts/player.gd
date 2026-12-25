@@ -72,8 +72,13 @@ func _physics_process(delta: float) -> void:
 		if stamina > 0:
 			#print("hanging on ledge")
 			ledge_jump = true
-			ledge_jump_func()
-			stamina = max(0.0, stamina - STAMINA_DRAIN * 3 * delta)
+		
+			if Input.is_action_just_pressed("space") and $LedgeTimer.is_stopped() and stamina >0 :
+				velocity.y = 0.0
+				velocity.y = current_speed * -1.5
+				$LedgeTimer.start()
+				
+			stamina = max(0.0, stamina - STAMINA_DRAIN * 2 * delta)
 			stamina_changed.emit(stamina)
 		elif $PushbackTimer.is_stopped(): # user has control of the player
 			if $LeftCheck.is_colliding():
@@ -106,12 +111,7 @@ func _physics_process(delta: float) -> void:
 	
 	if was_on_floor and not is_on_floor():
 		$CoyoteTimer.start()
-
-func ledge_jump_func():
-	if Input.is_action_just_pressed("space") and $LedgeTimer.is_stopped() and stamina >0 :
-			#print("jumpin")
-			velocity.y = current_speed * -1.5
-			$LedgeTimer.start()
+	
 			
 func can_jump():
 	if is_on_floor() or not $"CoyoteTimer".is_stopped():
