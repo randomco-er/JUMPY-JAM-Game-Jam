@@ -13,7 +13,7 @@ const STAMINA_DRAIN: float = 10.0
 	"Health": 100,
 	"Stamina": 100,
 	"Walk Speed": 400.0,
-	"Sprint Speed": 800.0,
+	"Sprint Speed": 600.0,
 	"Jump Speed": -400.0,
 }
 @export var foo: ItemData
@@ -82,17 +82,15 @@ func _physics_process(delta: float) -> void:
 		$CoyoteTimer.start()
 	
 	
-	if $WallCheck.is_colliding() and not $FloorCheck.is_colliding():
+	if $WallCheck.is_colliding() and not $FloorCheck.is_colliding() and stamina > 0:
 		#print("hanging on ledge")
 		ledge_jump = true
+		await get_tree().create_timer(0.1).timeout
 		
 		if Input.is_action_pressed("space"):
-			print("takeoff!")
-			velocity.y = jump_velocity * 2
-			
-			
+			stamina = max(0.0, stamina - STAMINA_DRAIN * 3 * delta)
+			velocity.y = current_speed * -1
 		else:
-			#print('did not work')
 			ledge_jump = false
 		
 
