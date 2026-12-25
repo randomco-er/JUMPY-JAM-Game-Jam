@@ -4,11 +4,11 @@ extends CharacterBody2D
 signal stamina_changed(stamina: float)
 
 # constants
-const MAX_STAMINA = 100
-const STAMINA_DRAIN = 10
+const MAX_STAMINA: float = 100.0
+const STAMINA_DRAIN: float = 10.0
 
 # exported vars
-@export var player = {
+@export var player: Dictionary = {
 	"Player": "cheeto",
 	"Health": 100,
 	"Stamina": 100,
@@ -19,21 +19,21 @@ const STAMINA_DRAIN = 10
 @export var foo: ItemData
 
 # variables
-var walk_speed = player["Walk Speed"]
-var sprint_speed = player["Sprint Speed"]
-var jump_velocity = player["Jump Speed"]
-var stamina = player["Stamina"]
-var current_speed = 400.0
+var walk_speed: float = player["Walk Speed"]
+var sprint_speed: float = player["Sprint Speed"]
+var jump_velocity: float = player["Jump Speed"]
+var stamina: float = player["Stamina"]
+var current_speed: float = 400.0
 
 # godot built-ins
-func _ready():
+func _ready() -> void:
 	# give the user 5 "foo" on start; debug reasons
 	$"InventoryData".add_item(foo, 5)
 	
 func _physics_process(delta: float) -> void:
 	# local var declaraion
 	# -1 for left, 1 for right
-	var direction = 0.0
+	var direction: float = 0.0
 	
 	# apply gravity if in air, otherwise gravity would build up
 	if not is_on_floor():
@@ -44,8 +44,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 		
 	# if releasing prematurely, cut vertical velocity to allow for falling quicker
-	if Input.is_action_just_released("space") and velocity.y < 0:
-		velocity.y = 0
+	if Input.is_action_just_released("space") and velocity.y < 0.0:
+		velocity.y = 0.0
 		
 	# left and right input mapping, default is arrow keys
 	if Input.is_action_pressed("left"):
@@ -73,4 +73,3 @@ func _physics_process(delta: float) -> void:
 	# horizontal movement
 	velocity.x = current_speed * direction 
 	move_and_slide()
-		

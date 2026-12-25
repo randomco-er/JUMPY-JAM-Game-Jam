@@ -4,13 +4,13 @@ extends Node2D
 const item_template: PackedScene = preload("res://scenes/InventoryItem.tscn")
 
 # onready vars
-@onready var inventory_ui = $"UserInterface/Inventory"
-@onready var inventory_home = inventory_ui.position
-@onready var item_container = $"UserInterface/Inventory/BackdropContainer/MarginContainer/VBoxContainer/Inventory"
-@onready var total_counter = $"UserInterface/Inventory/BackdropContainer/MarginContainer/VBoxContainer/MaximumCount"
+@onready var inventory_ui: Control = $"UserInterface/Inventory"
+@onready var inventory_home: Vector2 = inventory_ui.position
+@onready var item_container: Container = $"UserInterface/Inventory/BackdropContainer/MarginContainer/VBoxContainer/Inventory"
+@onready var total_counter: Label = $"UserInterface/Inventory/BackdropContainer/MarginContainer/VBoxContainer/MaximumCount"
 
 # variables
-var inventory_open = false
+var inventory_open: bool = false
 var inventory_tween: Tween
 
 # godot built ins
@@ -37,9 +37,9 @@ func _on_inventory_change(inventory: Dictionary, total: int) -> void:
 		return
 	
 	# fetch all item_id's
-	for item in inventory.values():
+	for item: Dictionary in inventory.values():
 		var item_data: ItemData = item.itemData # custom ItemData payload, held in item_data.gd
-		var template = item_template.instantiate() # create from ui element template for itemData
+		var template: Variant = item_template.instantiate() # create from ui element template for itemData
 		item_container.add_child(template) # parent instantiated template under item container
 		template.setup(item_data, item.amount) # template setup, see inventory_item.gd
 		total_counter.text = str(total) + "/8" # update full inventory text
@@ -50,10 +50,10 @@ func _on_player_stamina_changed(stamina: int) -> void:
 	
 func clear_inventory() -> void:
 	# get all children in the item_container and delete on next safe frame
-	for child in item_container.get_children():
+	for child: Node in item_container.get_children():
 		child.queue_free()
 	
-func toggle_inventory():
+func toggle_inventory() -> void:
 	inventory_open = not inventory_open # toggle inventory_open setting
 	
 	# kill tween (animation) if toggled during movement to feel more responsive
@@ -71,8 +71,8 @@ func toggle_inventory():
 		inventory_tween.tween_property(inventory_ui, "position", inventory_home, 0.25)
 	else:
 		# tween into closed position (offscreen) and assign visibility
-		var offscreen = inventory_home + Vector2(inventory_ui.size.x, 0)
+		var offscreen: Vector2 = inventory_home + Vector2(inventory_ui.size.x, 0)
 		inventory_tween.tween_property(inventory_ui, "position", offscreen, 0.25)
 		
 		# callback to only hide visibility when animation ends (so you can see it tween)
-		inventory_tween.tween_callback(func(): inventory_ui.visible = false)
+		inventory_tween.tween_callback(func() -> void: inventory_ui.visible = false)

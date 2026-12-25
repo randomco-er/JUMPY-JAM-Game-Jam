@@ -10,7 +10,7 @@ signal invChange(inventory: Dictionary, total: int)
 # accumulate total items in inventory dict
 func get_total_items() -> int:
 	var total: int = 0
-	for item in inventory.values():
+	for item: Dictionary in inventory.values():
 		total += item.amount
 	return total
 
