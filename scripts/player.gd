@@ -24,7 +24,7 @@ var sprint_speed: float = player["Sprint Speed"]
 var jump_velocity: float = player["Jump Speed"]
 var stamina: float = player["Stamina"]
 var current_speed: float = 400.0
-
+var ledge_jump = false
 var just_landed: bool = false
 
 # godot built-ins
@@ -40,13 +40,15 @@ func _physics_process(delta: float) -> void:
 	# apply gravity if in air, otherwise gravity would build up
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	
+	
 		
 	# using is_action_pressed() instead of is_action_just_pressed() so you can hold space
 	if Input.is_action_pressed("space") and can_jump():
 		velocity.y = jump_velocity
 		
 	# if releasing prematurely, cut vertical velocity to allow for falling quicker
-	if Input.is_action_just_released("space") and velocity.y < 0.0 :
+	if Input.is_action_just_released("space") and velocity.y < 0.0 and ledge_jump == false:
 		velocity.y = 0.0
 		
 	# left and right input mapping, default is arrow keys
@@ -64,14 +66,15 @@ func _physics_process(delta: float) -> void:
 		stamina = max(0.0, stamina - STAMINA_DRAIN * delta)
 		stamina_changed.emit(stamina) # emit after stamina change
 	else:
-		current_speed = walk_speed # same as sprint_speed, just walk speed attribute
-		
-		# stamina regain
-		if not Input.is_action_pressed("sprint") and stamina < MAX_STAMINA:
-			# clamping to max stamina if it goes over
-			stamina = min(MAX_STAMINA, stamina + STAMINA_DRAIN * delta)
-			stamina_changed.emit(stamina) # emit after stamina change
+		if is_on_floor():
+			current_speed = walk_speed # same as sprint_speed, just walk speed attribute
 			
+			# stamina regain
+			if not Input.is_action_pressed("sprint") and stamina < MAX_STAMINA:
+				# clamping to max stamina if it goes over
+				stamina = min(MAX_STAMINA, stamina + STAMINA_DRAIN * delta)
+				stamina_changed.emit(stamina) # emit after stamina change
+				
 	# tracking if recently left floor
 	var was_on_floor = is_on_floor()
 			
@@ -82,10 +85,20 @@ func _physics_process(delta: float) -> void:
 		$CoyoteTimer.start()
 	
 	
+	if $WallCheck.is_colliding() and not $FloorCheck.is_colliding():
+		print("hanging on ledge")
+		ledge_jump = true
+		if Input.is_action_pressed("space"):
+			print("takeoff!")
+			velocity.y = jump_velocity*2
+			
+		else:
+			print('did not work')
+			ledge_jump = false
+		
 
 
 func can_jump():
 	if is_on_floor() or not $"CoyoteTimer".is_stopped():
 		return true
-	
 	return false
