@@ -21,18 +21,18 @@ func get_health():
 func get_hunger():
 	return hunger
 	
-func heal(amount: float):
-	health = max(100, health + amount)
-	return true
-
-func starve(amount: float):
-	if amount >= hunger:
-		hunger = 0
-		return false
+func health_change(amount: float):
+	health += amount
+	if health > 100:
+		health = 100
+	if health <0:
+		health = 0
 		
-	hunger -= amount
-	return true
-	
-func eat(amount: float):
-	hunger = max(100, hunger + amount)
-	return true
+
+func hunger_change(amount: float):
+	hunger += amount
+	if hunger > 100:
+		hunger = 100
+	if hunger <0:
+		hunger = 0
+		

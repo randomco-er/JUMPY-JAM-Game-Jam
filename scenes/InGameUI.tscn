@@ -129,21 +129,22 @@ layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 4
 
-[node name="HealBar" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer" unique_id=865737757]
+[node name="MarginContainer" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer" unique_id=865737757]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ProgressBar" type="ProgressBar" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer/HealBar" unique_id=198720110]
+[node name="HealBar" type="ProgressBar" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer/MarginContainer" unique_id=198720110]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 
-[node name="HealContainer" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer" unique_id=1166792188]
+[node name="MarginContainer2" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer" unique_id=1166792188]
 layout_mode = 2
 offset_transform_enabled = true
 theme_override_constants/margin_left = 0
 theme_override_constants/margin_right = 0
 
-[node name="Heal" type="Button" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer/HealContainer" unique_id=1097910641]
+[node name="Heal" type="Button" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer/MarginContainer2" unique_id=1097910641]
 layout_mode = 2
 offset_transform_enabled = true
 theme_override_font_sizes/font_size = 50
@@ -178,20 +179,21 @@ size_flags_vertical = 4
 offset_transform_enabled = true
 theme_override_constants/separation = 4
 
-[node name="FeedBar" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer" unique_id=1912622230]
+[node name="MarginContainer" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer" unique_id=1912622230]
 layout_mode = 2
 size_flags_horizontal = 3
 offset_transform_enabled = true
 
-[node name="ProgressBar" type="ProgressBar" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer/FeedBar" unique_id=670188061]
+[node name="FeedBar" type="ProgressBar" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer/MarginContainer" unique_id=670188061]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 
-[node name="FeedContainer" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer" unique_id=1332266397]
+[node name="MarginContainer2" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer" unique_id=1332266397]
 layout_mode = 2
 offset_transform_enabled = true
 
-[node name="Feed" type="Button" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer/FeedContainer" unique_id=117200454]
+[node name="Feed" type="Button" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer/MarginContainer2" unique_id=117200454]
 layout_mode = 2
 offset_transform_enabled = true
 theme_override_font_sizes/font_size = 50
@@ -230,4 +232,6 @@ layout_mode = 2
 offset_transform_enabled = true
 text = "Scavenge"
 
+[connection signal="pressed" from="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer/MarginContainer2/Heal" to="." method="_on_heal_pressed"]
+[connection signal="pressed" from="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer/MarginContainer2/Feed" to="." method="_on_feed_pressed"]
 [connection signal="pressed" from="MainUINode/MainUI/InteractablesContainer/Interactables/TrekScavenge/VBoxContainer2/MarginContainer2/Scavenge" to="." method="_on_scavenge_pressed"]
