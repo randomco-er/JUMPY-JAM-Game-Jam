@@ -1,55 +1,64 @@
 extends Node
 
 # signals
-signal invChange(inventory: Dictionary)
+signal invChange(inventory)
+signal itemTossed(item_id: StringName)
+
+# const
+const item_ref = {
+	"Stick": preload("res://items/stick.tres"),
+	"Snow Ball": preload("res://items/snow_ball.tres"),
+}
 
 # export vars
 @export var max_inventory_size: int = 8
-@export var inventory: Dictionary[StringName, Dictionary] = {}
+@export var inventory: Dictionary[int, ItemData] = {
+	0: null,
+	1: null,
+	2: null,
+	3: null,
+	4: null,
+	5: null,
+	6: null,
+	7: null
+}
 
-# accumulate total items in inventory dict
 func get_total_items() -> int:
-	var total: int = 0
-	for item: Dictionary in inventory.values():
-		total += item.amount
+	var total := 0
+	for slot in range(1, max_inventory_size + 1):
+		if inventory.get(slot) != null:
+			total += 1
 	return total
 
-# recieves direct ItemData payload
-func add_item(item: ItemData, amount: int = 1): # amount defaults 1 because you can't add 0 (useless)
-	if item == null or amount <= 0: # if payload is null or nonvalid amount
+func move_slot(start_slot: int, target_slot: int):
+	var tmp
+	tmp = inventory[start_slot]
+	inventory[start_slot] = inventory[target_slot]
+	inventory[target_slot] = tmp
+
+func add_item(item: ItemData, amount: int = 1) -> int:
+	if item == null or amount <= 0:
 		return amount
-	if get_total_items() >= max_inventory_size:
-		return amount
-		
-	# stringnames are faster strings for unique names, ids should always be unique
-	var item_name: StringName = item.name
-	var remaining_space: int = max_inventory_size - get_total_items()
-		
-	# initialize item data in inventory if not exist already
-	inventory[item_name] = inventory.get(item_name, {"amount": 0, "itemData": item})
-	
-	if not amount >= remaining_space:
-		inventory[item_name]["amount"] += amount # increment amounts based on intake
-	else:
-		inventory[item_name]["amount"] += remaining_space
+
+	var remaining := amount
+
+	for slot in range(max_inventory_size):
+		if remaining <= 0:
+			break
+
+		if inventory.get(slot) == null:
+			inventory[slot] = item
+			remaining -= 1
+
+	if remaining != amount:
 		invChange.emit(inventory)
-		return amount - remaining_space
+
+	return remaining
 	
-	# emits inventory change, see main.gd
-	invChange.emit(inventory)
-	return 0
-	
-# takes item_ids instead of complete itemData payloads to have less ram usage (negligible)
-func remove_item(item_name: StringName, amount: int = 1) -> bool:
-	# rejects if given amount is invalid (less than or equal to 0)
-	if amount <= 0 or inventory.get(item_name, {"amount": 0})["amount"] < amount:
+func remove_item(slot: int) -> bool:
+	if not inventory.has(slot) or inventory[slot] == null:
 		return false
-		
-	inventory[item_name]["amount"] -= amount # decrement amount
-	
-	# if the item has 0, remove from inventory dict (less ram usage)
-	if inventory[item_name]["amount"] <= 0:
-		inventory.erase(item_name)
-		
-	invChange.emit(inventory) # emit inventory change, see main.gd
+
+	inventory[slot] = null
+	invChange.emit(inventory)
 	return true
