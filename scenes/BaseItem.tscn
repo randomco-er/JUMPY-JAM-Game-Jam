@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://b1rogiwbn7btr"]
 
 [ext_resource type="Script" uid="uid://cp3mtuqv12lyq" path="res://scripts/base_item.gd" id="1_goh83"]
+[ext_resource type="Script" uid="uid://jkqtuobymogm" path="res://scripts/icon.gd" id="2_n8ee4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_goh83"]
 radius = 32.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n8ee4"]
-size = Vector2(80, 80)
 
 [node name="Item" type="RigidBody2D" unique_id=2001060923]
 collision_layer = 4
@@ -16,18 +14,5 @@ script = ExtResource("1_goh83")
 [node name="Collider" type="CollisionShape2D" parent="." unique_id=247104211]
 shape = SubResource("CircleShape2D_goh83")
 
-[node name="Icon" type="TextureRect" parent="." unique_id=1245128465]
-custom_minimum_size = Vector2(64, 64)
-anchors_preset = -1
-offset_left = -32.0
-offset_top = -32.0
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Detection" type="Area2D" parent="." unique_id=620054661]
-
-[node name="DetectionArea" type="CollisionShape2D" parent="Detection" unique_id=1260183627]
-shape = SubResource("RectangleShape2D_n8ee4")
-
-[connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]
-[connection signal="body_exited" from="Detection" to="." method="_on_detection_body_exited"]
+[node name="Icon" type="Sprite2D" parent="." unique_id=1951554093]
+script = ExtResource("2_n8ee4")
