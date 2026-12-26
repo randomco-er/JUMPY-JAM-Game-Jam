@@ -1,7 +1,7 @@
 extends Node
 
 # signals
-signal invChange(inventory: Dictionary)
+signal invChange(inventory)
 signal itemTossed(item_id: StringName)
 
 # const
@@ -13,6 +13,7 @@ const item_ref = {
 # export vars
 @export var max_inventory_size: int = 8
 @export var inventory: Dictionary[StringName, Dictionary] = {}
+@export var previous_inventory: Dictionary[StringName, Dictionary] = {}
 
 # accumulate total items in inventory dict
 func get_total_items() -> int:
@@ -23,6 +24,7 @@ func get_total_items() -> int:
 
 # recieves direct ItemData payload
 func add_item(item: ItemData, amount: int = 1): # amount defaults 1 because you can't add 0 (useless)
+	previous_inventory = inventory
 	if item == null or amount <= 0: # if payload is null or nonvalid amount
 		return amount
 	if get_total_items() >= max_inventory_size:
@@ -48,6 +50,7 @@ func add_item(item: ItemData, amount: int = 1): # amount defaults 1 because you 
 	
 # takes item_ids instead of complete itemData payloads to have less ram usage (negligible)
 func remove_item(item_name: StringName, amount: int = 1) -> bool:
+	previous_inventory = inventory
 	# rejects if given amount is invalid (less than or equal to 0)
 	if amount <= 0 or inventory.get(item_name, {"amount": 0})["amount"] < amount:
 		return false
@@ -59,4 +62,5 @@ func remove_item(item_name: StringName, amount: int = 1) -> bool:
 		inventory.erase(item_name)
 		
 	invChange.emit(inventory) # emit inventory change, see main.gd
+	
 	return true

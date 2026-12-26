@@ -1,8 +1,18 @@
 extends Control
 
+# const
+const CARD_MARGINS = Vector2(5, 5)
+const COLUMNS = 4
+
 # onready vars
 @onready var inventory_home: Vector2 = position
-@onready var item_container: Container = $"BackdropContainer/MarginContainer/Inventory"
+@onready var item_container: Control = $"BackdropContainer/MarginContainer/Inventory"
+
+# export vars
+@export var columns = 4
+@export var move_time = 0.25
+
+@export var foo: ItemData
 
 # variables
 var inventory_open: bool = true
@@ -14,18 +24,15 @@ func _ready() -> void:
 	toggle_inventory()
 	
 	# connecting inventory data outside of current scene (no ui option?)
-	BackpackState.invChange.connect(_on_inventory_changed)
-	# initialize inventory on start, bypassing race conditions
-	_on_inventory_changed(BackpackState.inventory)
+	#BackpackState.invChange.connect(_on_inventory_change)
 	
-func _on_inventory_changed(inventory: Dictionary) -> void:
-	# redraw inventory every update; (could be optimized?)
-	clear_inventory() # destroy all children in item_countainer
-	
-	# fetch all item_id's
-	for item: Dictionary in inventory.values():
-		for i in item.amount:
-			InventoryItem.setup(item_container, item.itemData)
+	BackpackState.add_item(foo, 5)
+
+#func _on_inventory_change(inventory) -> void:
+#	clear_inventory()
+#	for item in inventory.values():
+#		for i in item.amount:
+#			InventoryItem.setup(item_container, item.itemData)
 
 func clear_inventory() -> void:
 	# get all children in the item_container and delete on next safe frame

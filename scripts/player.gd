@@ -14,7 +14,6 @@ const STAMINA_DRAIN: float = 10.0
 	"Sprint Speed": 600.0,
 	"Jump Speed": -400.0,
 }
-@export var foo: ItemData
 
 # variables
 var walk_speed: float = player["Walk Speed"]
@@ -23,14 +22,11 @@ var jump_velocity: float = player["Jump Speed"]
 var stamina: float = player["Stamina"]
 var current_speed: float = 400.0
 var ledge_jump = false
-var facing: float = 0.0
+var facing = 0
 
 # godot built-ins
 func _ready() -> void:
 	BackpackState.itemTossed.connect(_on_item_tossed)
-	
-	# give the user 5 "foo" on start; debug reasons
-	BackpackState.add_item(foo, 5)
 	
 func _physics_process(delta: float) -> void:
 	# local var declaraion
@@ -48,7 +44,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("right"):
 		direction += 1.0
 		
-	if direction != 0:
+	if direction:
 		facing = direction
 		
 	# validates if moving, holding sprint, and still have stamina left
@@ -125,7 +121,7 @@ func _on_item_tossed(item_id: StringName):
 	item.item_data = resource
 	item.quantity = 1
 	item.position = Vector2(position.x + 75 * facing, position.y)
-	item.linear_velocity = Vector2(300, -300) * facing
+	item.linear_velocity = Vector2(300 * facing, -300)
 	item.angular_velocity = 15.0
 	get_parent().add_child(item)
 			

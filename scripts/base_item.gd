@@ -14,7 +14,6 @@ var player_body: CharacterBody2D
 func _ready() -> void:
 	# initialize icon, name, and texture
 	item_icon = item_data.icon
-	item_name = item_data.name
 	$Icon.texture = item_icon
 
 func _unhandled_input(event: InputEvent) -> void:
