@@ -17,6 +17,7 @@ const STAMINA_DRAIN: float = 10.0
 # variables
 var ledge_jump = false
 var current_speed: float = 400.0
+var display_stamina: float = 100.0
 
 # godot built-ins
 func _ready() -> void:
@@ -91,9 +92,6 @@ func _physics_process(delta: float) -> void:
 				velocity.y = -150.0
 				velocity.x = -500.0 # push left (away from right wall)
 				$PushbackTimer.start() # temporarily givs the script control of the player's velocity
-	
-		#remove below if you want to control jump height via timing of space key
-	
 
 	# using is_action_pressed() instead of is_action_just_pressed() so you can hold space
 	if Input.is_action_pressed("space") and can_jump() and ledge_jump == false:
