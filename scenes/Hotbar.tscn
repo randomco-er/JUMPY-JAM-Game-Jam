@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://b7gsowdfuwtm1"]
+
+[ext_resource type="Script" uid="uid://hrplgc4ehf7f" path="res://scripts/item_slot.gd" id="1_xrqkv"]
+[ext_resource type="Resource" uid="uid://b3evfdg1jb12v" path="res://items/snow_ball.tres" id="2_2n1yv"]
+[ext_resource type="Resource" uid="uid://mvq5kataiv1b" path="res://items/stick.tres" id="3_vu8xs"]
+
+[node name="Hotbar" type="Control" unique_id=1020417137]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backpack" type="Panel" parent="." unique_id=100641088]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -153.56412
+offset_top = -131.0
+offset_right = 153.56409
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Backpack" unique_id=272688263]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="GridContainer" type="GridContainer" parent="Backpack/MarginContainer" unique_id=1789759895]
+layout_mode = 2
+theme_override_constants/h_separation = 13
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="ItemSlot" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=1003075191]
+custom_minimum_size = Vector2(87, 87)
+layout_mode = 2
+script = ExtResource("1_xrqkv")
+item = ExtResource("2_2n1yv")
+
+[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot" unique_id=1042596020]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot2" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=602191811]
+custom_minimum_size = Vector2(87, 87)
+layout_mode = 2
+script = ExtResource("1_xrqkv")
+item = ExtResource("3_vu8xs")
+index = 1
+
+[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot2" unique_id=836004897]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemSlot3" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=381563567]
+custom_minimum_size = Vector2(87, 87)
+layout_mode = 2
+script = ExtResource("1_xrqkv")
+index = 2
+
+[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot3" unique_id=1092225851]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5

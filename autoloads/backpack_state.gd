@@ -35,19 +35,22 @@ func move_slot(start_slot: int, target_slot: int):
 	inventory[start_slot] = inventory[target_slot]
 	inventory[target_slot] = tmp
 
-func add_item(item: ItemData, amount: int = 1) -> int:
+func add_item(item: ItemData, amount: int = 1, index = null) -> int:
 	if item == null or amount <= 0:
 		return amount
 
 	var remaining := amount
+	
+	if not index or amount >= 1:
+		for slot in range(max_inventory_size):
+			if remaining <= 0:
+				break
 
-	for slot in range(max_inventory_size):
-		if remaining <= 0:
-			break
-
-		if inventory.get(slot) == null:
-			inventory[slot] = item
-			remaining -= 1
+			if inventory.get(slot) == null:
+				inventory[slot] = item
+				remaining -= 1
+	else:
+		inventory[index] = item
 
 	if remaining != amount:
 		invChange.emit(inventory)
