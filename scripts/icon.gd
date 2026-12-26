@@ -2,13 +2,22 @@ extends Sprite2D
 
 const INTERACTION_DISTANCE = 300.0
 
-var hovering_opaque := false
+var outline_material
 
+func _ready() -> void:
+	outline_material = ShaderMaterial.new()
+	outline_material.shader = load("res://shaders/item_highlights.gdshader")
+	outline_material.set_shader_parameter("outline_width", 15.0)
+	outline_material.set_shader_parameter("outline_color", Color.WHITE)
 
 func _input(event: InputEvent) -> void:
+	var player = get_node("/root/Main/Player")
+	
 	if event is InputEventMouseMotion:
-		var over_opaque := is_pixel_opaque(get_local_mouse_position())
-		hovering_opaque = over_opaque
+		if is_pixel_opaque(get_local_mouse_position()) and has_direct_line_of_sight(player):
+			material = outline_material
+		else:
+			material = null
 	
 	if event is InputEventMouseButton \
 	and event.button_index == MOUSE_BUTTON_LEFT \
@@ -16,7 +25,6 @@ func _input(event: InputEvent) -> void:
 		if not is_pixel_opaque(get_local_mouse_position()):
 			return
 
-		var player = get_node("/root/Main/Player")
 		if not has_direct_line_of_sight(player):
 			return
 
