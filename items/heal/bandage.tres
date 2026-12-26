@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemHeal" format=3 uid="uid://bas1wjatgkmjw"]
+
+[ext_resource type="Texture2D" uid="uid://bd7qsg5rdf4ty" path="res://art/items/consumable/bandage.jpg" id="1_nwurw"]
+[ext_resource type="Script" uid="uid://cvqb8xbiixnyb" path="res://classes/ItemHeal.gd" id="2_ot4yr"]
+
+[resource]
+script = ExtResource("2_ot4yr")
+heal = 35.0
+icon = ExtResource("1_nwurw")
+metadata/_custom_type_script = "uid://cvqb8xbiixnyb"

@@ -1,6 +1,6 @@
 extends ItemData
 
 # create custom classname
-class_name ItemHeal
+class_name ItemFeed
 
-@export var heal: float
+@export var feed: float
