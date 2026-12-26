@@ -19,10 +19,6 @@ var ledge_jump = false
 var current_speed: float = 400.0
 var display_stamina: float = 100.0
 
-# godot built-ins
-func _ready() -> void:
-	BackpackState.itemTossed.connect(_on_item_tossed)
-
 func _physics_process(delta: float) -> void:
 	# local var declaraion
 	# -1 for left, 1 for right
