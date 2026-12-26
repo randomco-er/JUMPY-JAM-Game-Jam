@@ -1,8 +1,6 @@
 extends Node2D
 
 # constants
-const item_template: PackedScene = preload("res://scenes/InventoryItem.tscn")
-
 # godot built ins
 func _ready() -> void:	
 	
@@ -17,7 +15,6 @@ func _ready() -> void:
 		stick_item.position = Vector2(500 + i*300, 100)
 		add_child(stick_item)
 	
-func _ready() -> void:
 	BackpackState.add_item(preload("res://items/snow_ball.tres"), 2)
 	BackpackState.add_item(preload("res://items/stick.tres"), 1)
 	BackpackState.add_item(preload("res://items/consumable/steak.tres"), 1)
