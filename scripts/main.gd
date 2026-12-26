@@ -6,7 +6,7 @@ const item_template: PackedScene = preload("res://scenes/InventoryItem.tscn")
 # godot built ins
 func _ready() -> void:	
 	
-	GameState.start_button_pressed.connect(start_game_scene)
+	GameState.trek.connect(start_game_scene)
 
 	# instantiate items
 	for i in range(5):
@@ -21,6 +21,7 @@ func _ready() -> void:
 func _on_player_stamina_changed(stamina: int) -> void:
 	$"UserInterface/StaminaLabel".text = "Stamina: " + str(stamina)
 	
-func start_game_scene():
-	print("Main received the button press!")
+func start_game_scene(toggle: bool):
+	print("Main received the button press! emitting start_game command ")
+	GameState.start_game.emit(toggle)
 	

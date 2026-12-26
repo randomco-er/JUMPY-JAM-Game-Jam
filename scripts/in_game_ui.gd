@@ -9,6 +9,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 		pass
 		
-func _on_texture_button_pressed() -> void:
-	GameState.start_button_pressed.emit()
+func _on_trek_pressed() -> void:
+	print('trek button pressed')
+	GameState.trek.emit(true)
 	queue_free()

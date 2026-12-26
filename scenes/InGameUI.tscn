@@ -2,15 +2,31 @@
 
 [ext_resource type="FontFile" uid="uid://ypp6u5womk87" path="res://art/Sprout Lands - UI Pack - Basic pack/fonts/pixelFont-7-8x14-sproutLands.ttf" id="1_v2r2l"]
 [ext_resource type="Script" uid="uid://dh0qfchthba6v" path="res://scripts/in_game_ui.gd" id="2_4frpn"]
-[ext_resource type="Texture2D" uid="uid://b1jjksghn3pwj" path="res://art/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Setting menu.png" id="2_i40s5"]
-[ext_resource type="Texture2D" uid="uid://b45qwb4mg6so8" path="res://art/Sprout Lands - UI Pack - Basic pack/Sprite sheets/UI Big Play Button.png" id="3_4frpn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v2r2l"]
+bg_color = Color(0.65, 0.65, 0.65, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.6469123, 0.61888754, 0.4330456, 0.5764706)
+shadow_size = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_isqu3"]
-bg_color = Color(0.74086356, 0.5627914, 0.35070375, 1)
-shadow_color = Color(0.39736575, 0.38278714, 0.08055697, 0.6)
+bg_color = Color(0.54, 0.54, 0.54, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.078431375)
 shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ldle"]
+bg_color = Color(0.49, 0.49, 0.49, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jex0t"]
 bg_color = Color(0.49, 0.49, 0.49, 1)
@@ -29,38 +45,14 @@ default_font = ExtResource("1_v2r2l")
 default_font_size = 99
 Button/styles/hover = SubResource("StyleBoxFlat_v2r2l")
 Button/styles/normal = SubResource("StyleBoxFlat_isqu3")
+Button/styles/pressed = SubResource("StyleBoxFlat_5ldle")
 Label/styles/normal = SubResource("StyleBoxFlat_jex0t")
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5ldle"]
-atlas = ExtResource("2_i40s5")
-region = Rect2(11, 12, 106, 122)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_v2r2l"]
-atlas = ExtResource("2_i40s5")
-region = Rect2(139, 12, 106, 122)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6e2fk"]
-atlas = ExtResource("3_4frpn")
-region = Rect2(3, 2, 90, 27)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rmpa3"]
-atlas = ExtResource("3_4frpn")
-region = Rect2(99, 2, 90, 27)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_murdv"]
-atlas = ExtResource("3_4frpn")
-region = Rect2(3, 34, 90, 27)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_i40s5"]
-atlas = ExtResource("3_4frpn")
-region = Rect2(99, 34, 90, 27)
 
 [node name="InGameUI" type="Control" unique_id=117901110]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_ykpjt")
@@ -71,118 +63,67 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 25.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.43049985, 0.43049985, 0.43049985, 1)
 
-[node name="SettingPanel" type="TextureRect" parent="." unique_id=1132490489]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -159.21875
-offset_top = -203.75
-offset_right = 159.21875
-offset_bottom = 203.75
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("AtlasTexture_5ldle")
-
-[node name="Label" type="Label" parent="SettingPanel" unique_id=1518030603]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.133
-anchor_top = 0.22500001
-anchor_right = 0.83500004
-anchor_bottom = 0.36900002
-offset_left = -0.13343811
-offset_top = 0.0625
-offset_right = -0.1479187
-offset_bottom = -0.06750488
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("1_v2r2l")
-theme_override_font_sizes/font_size = 50
-text = "diaetes"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="SettingPanel" unique_id=259407794]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.069000006
-anchor_top = 0.46400002
-anchor_right = 0.92800003
-anchor_bottom = 0.87100005
-offset_left = 0.088235855
-offset_top = -28.329987
-offset_right = -0.14102173
-offset_bottom = 37.817474
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("AtlasTexture_v2r2l")
-
-[node name="MarginContainer" type="MarginContainer" parent="SettingPanel/TextureRect" unique_id=222036927]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=337021075]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -60.84572
-offset_right = 60.845734
+offset_right = 1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingPanel/TextureRect/MarginContainer" unique_id=2057432534]
-layout_mode = 2
-
-[node name="ETC" type="TextureButton" parent="SettingPanel/TextureRect/MarginContainer/VBoxContainer" unique_id=1252881921]
-layout_mode = 2
-size_flags_vertical = 3
-texture_normal = SubResource("AtlasTexture_6e2fk")
-texture_pressed = SubResource("AtlasTexture_rmpa3")
-stretch_mode = 5
-
-[node name="GetDiabetes" type="Label" parent="SettingPanel/TextureRect/MarginContainer/VBoxContainer/ETC" unique_id=1168617779]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -117.92084
-offset_top = -16.066986
-offset_right = 117.92084
-offset_bottom = 16.066986
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
-theme_override_colors/font_outline_color = Color(0.6086708, 2.7482658e-05, 0.46281356, 1)
-theme_override_fonts/font = ExtResource("1_v2r2l")
-theme_override_font_sizes/font_size = 20
-text = "press me for a cookie!"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Play" type="TextureButton" parent="SettingPanel/TextureRect/MarginContainer/VBoxContainer" unique_id=1125752070]
-layout_mode = 2
-size_flags_vertical = 3
-texture_normal = SubResource("AtlasTexture_murdv")
-texture_pressed = SubResource("AtlasTexture_i40s5")
-stretch_mode = 5
-
-[node name="Button" type="Button" parent="SettingPanel/TextureRect/MarginContainer/VBoxContainer" unique_id=825880203]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=888592400]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 55
-text = "test123"
+size_flags_vertical = 4
+offset_transform_enabled = true
 
-[connection signal="pressed" from="SettingPanel/TextureRect/MarginContainer/VBoxContainer/ETC" to="." method="_on_texture_button_pressed"]
-[connection signal="pressed" from="SettingPanel/TextureRect/MarginContainer/VBoxContainer/Play" to="." method="_on_texture_button_pressed"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=1210945477]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-10, 0)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer" unique_id=155770468]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="Heal" type="Button" parent="MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1097910641]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -10)
+text = "heal"
+
+[node name="Feed" type="Button" parent="MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1189783337]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 10)
+text = "Feed"
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=1169496045]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(19, 0)
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer2" unique_id=2113293804]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="Trek" type="Button" parent="MarginContainer/HBoxContainer/MarginContainer2/VBoxContainer2" unique_id=1393246773]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -10)
+toggle_mode = true
+text = "Trek?"
+
+[node name="Scavenge" type="Button" parent="MarginContainer/HBoxContainer/MarginContainer2/VBoxContainer2" unique_id=2128120819]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 10)
+text = "Scavenge"
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/MarginContainer2/VBoxContainer2/Trek" to="." method="_on_trek_pressed"]

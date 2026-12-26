@@ -1,3 +1,4 @@
 extends Node
 
-signal start_button_pressed
+signal trek(toggled: bool)
+signal start_game(toggled: bool)

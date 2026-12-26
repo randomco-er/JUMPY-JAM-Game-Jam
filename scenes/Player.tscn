@@ -21,6 +21,7 @@ size = Vector2(20, 125)
 
 [node name="Player" type="CharacterBody2D" unique_id=1086700576 groups=["Player"]]
 script = ExtResource("1_g2els")
+player = null
 foo = ExtResource("2_qhqgy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2005128486]
