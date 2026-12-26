@@ -2,7 +2,6 @@ extends Node
 
 # signals
 signal invChange(inventory)
-signal itemTossed(item_id: StringName)
 
 # const
 const item_ref = {
