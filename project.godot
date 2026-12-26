@@ -30,6 +30,7 @@ Player=""
 
 [gui]
 
+timers/tooltip_delay_sec=0.0
 common/auto_focus_strategy=1
 theme/default_font_multichannel_signed_distance_field=true
 

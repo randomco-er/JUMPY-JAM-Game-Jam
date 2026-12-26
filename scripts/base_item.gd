@@ -2,6 +2,7 @@ extends RigidBody2D
 
 # export vars
 @export var item_data: ItemData
+@export var icon: Texture2D
 @export var quantity: int = 1
 
 # variables
@@ -14,7 +15,6 @@ var player_body: CharacterBody2D
 func _ready() -> void:
 	# initialize icon, name, and texture
 	item_icon = item_data.icon
-	item_name = item_data.name
 	$Icon.texture = item_icon
 
 func _unhandled_input(event: InputEvent) -> void:
