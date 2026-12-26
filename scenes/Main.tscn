@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cv5vaev8wv44d" path="res://scenes/Player.tscn" id="3_rarhs"]
 [ext_resource type="Script" uid="uid://dnwchh3w8wyen" path="res://scripts/world_drop_area.gd" id="3_vcsgt"]
 [ext_resource type="Texture2D" uid="uid://bv2t8kpcv8ryt" path="res://art/Sprout Lands - UI Pack - Basic pack/emojis-free/Emoji_Spritesheet_Free.png" id="4_c01mt"]
-[ext_resource type="PackedScene" uid="uid://culb0ree88qgj" path="res://scenes/InGameUI.tscn" id="5_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://dagebks3qogln" path="res://scenes/InGameUI.tscn" id="5_vcsgt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
 size = Vector2(850, 66)
