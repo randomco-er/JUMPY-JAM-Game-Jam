@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bpjausuruomr1" path="res://scenes/Inventory.tscn" id="2_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://cv5vaev8wv44d" path="res://scenes/Player.tscn" id="3_rarhs"]
 [ext_resource type="Resource" uid="uid://b3evfdg1jb12v" path="res://items/snow_ball.tres" id="3_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://dagebks3qogln" path="res://scenes/InGameUI.tscn" id="5_vcsgt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
 size = Vector2(850, 66)
@@ -116,5 +117,9 @@ resize_font_to_fit = true
 
 [node name="Inventory" parent="UserInterface" unique_id=23899331 instance=ExtResource("2_vcsgt")]
 visible = false
+
+[node name="InGameUI" parent="UserInterface" unique_id=117901110 instance=ExtResource("5_vcsgt")]
+offset_left = -2.0
+offset_right = -6.0
 
 [connection signal="stamina_changed" from="Player" to="." method="_on_player_stamina_changed"]

@@ -5,6 +5,9 @@ const item_template: PackedScene = preload("res://scenes/InventoryItem.tscn")
 
 # godot built ins
 func _ready() -> void:	
+	
+	GameState.start_button_pressed.connect(start_game_scene)
+
 	# instantiate items
 	for i in range(5):
 		const base_item: PackedScene = preload("res://scenes/BaseItem.tscn")
@@ -17,3 +20,7 @@ func _ready() -> void:
 # links to stamina changed signal, see player.gd
 func _on_player_stamina_changed(stamina: int) -> void:
 	$"UserInterface/StaminaLabel".text = "Stamina: " + str(stamina)
+	
+func start_game_scene():
+	print("Main received the button press!")
+	
