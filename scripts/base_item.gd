@@ -2,6 +2,7 @@ extends RigidBody2D
 
 # export vars
 @export var item_data: ItemData
+@export var icon: Texture2D
 @export var quantity: int = 1
 
 # variables

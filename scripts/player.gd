@@ -7,22 +7,16 @@ signal stamina_changed(stamina: float)
 const MAX_STAMINA: float = 100.0
 const STAMINA_DRAIN: float = 10.0
 
-# exported vars
-@export var player: Dictionary = {
-	"Stamina": 100.0,
-	"Walk Speed": 400.0,
-	"Sprint Speed": 600.0,
-	"Jump Speed": -400.0,
-}
+# export vars
+@export var walk_speed: float = 400.0
+@export var sprint_speed: float = 600.0
+@export var jump_velocity: float = -400.0
+@export var stamina: float = 100.0
+@export var facing = 0
 
 # variables
-var walk_speed: float = player["Walk Speed"]
-var sprint_speed: float = player["Sprint Speed"]
-var jump_velocity: float = player["Jump Speed"]
-var stamina: float = player["Stamina"]
-var current_speed: float = 400.0
 var ledge_jump = false
-var facing = 0
+var current_speed: float = 400.0
 
 # godot built-ins
 func _ready() -> void:

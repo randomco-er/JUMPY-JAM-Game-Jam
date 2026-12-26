@@ -1,44 +1,27 @@
 extends Control
 
-# const
-const CARD_MARGINS = Vector2(5, 5)
-const COLUMNS = 4
-
 # onready vars
 @onready var inventory_home: Vector2 = position
-@onready var item_container: Control = $"BackdropContainer/MarginContainer/Inventory"
 
-# export vars
-@export var columns = 4
-@export var move_time = 0.25
-
-@export var foo: ItemData
+var data_bk
 
 # variables
 var inventory_open: bool = true
 var inventory_tween: Tween
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	visible = false
-	toggle_inventory()
-	
-	# connecting inventory data outside of current scene (no ui option?)
-	#BackpackState.invChange.connect(_on_inventory_change)
-	
-	BackpackState.add_item(foo, 5)
-
-#func _on_inventory_change(inventory) -> void:
-#	clear_inventory()
-#	for item in inventory.values():
-#		for i in item.amount:
-#			InventoryItem.setup(item_container, item.itemData)
-
-func clear_inventory() -> void:
-	# get all children in the item_container and delete on next safe frame
-	for child: Node in item_container.get_children():
-		child.queue_free()
 		
+func _ready() -> void:
+	toggle_inventory()
+	BackpackState.invChange.connect(_on_inventory_change)
+	BackpackState.add_item(preload("res://items/snow_ball.tres"), 5)
+		
+func _on_inventory_change(inventory: Dictionary) -> void:
+	var slots: Array = $Backpack/MarginContainer/GridContainer.get_children()
+
+	for i in range(slots.size()):
+		var inventory_slot = i
+		slots[i].item = inventory.get(inventory_slot, null)
+		slots[i].update_ui()
+
 func toggle_inventory() -> void:
 	inventory_open = not inventory_open # toggle inventory_open setting
 	
@@ -61,6 +44,15 @@ func toggle_inventory() -> void:
 		var offscreen: Vector2 = inventory_home + Vector2(position.x, size.y)
 		inventory_tween.tween_property(self, "position", offscreen, 0.25)
 		inventory_tween.tween_callback(func(): visible = false)
+		
+func _notification(what: int) -> void:
+	if what == Node.NOTIFICATION_DRAG_BEGIN:
+		data_bk = get_viewport().gui_get_drag_data()
+	if what == Node.NOTIFICATION_DRAG_END:
+		if not is_drag_successful():
+			if data_bk:
+				data_bk.icon.show()
+				data_bk = null
 		
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory_toggle"):

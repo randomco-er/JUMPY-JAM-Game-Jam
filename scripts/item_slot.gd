@@ -1,19 +1,24 @@
 extends Panel
 
 @onready var icon: TextureRect = $Icon
-var data_bk
+@export var item: ItemData
+@export var index: int
 
-func _notification(what: int) -> void:
-	if what == Node.NOTIFICATION_DRAG_BEGIN:
-		data_bk = get_viewport().gui_get_drag_data()
-	if what == Node.NOTIFICATION_DRAG_END:
-		if not is_drag_successful():
-			if data_bk:
-				data_bk.show()
-				data_bk = null
+func _ready() -> void:
+	update_ui()
+	
+func update_ui() -> void:
+	if item == null:
+		icon.texture = null
+		tooltip_text = ""
+		return
+
+	icon.texture = item.icon
+	icon.show()
+	tooltip_text = item.name
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
-	if icon.texture == null:
+	if not item:
 		return
 		
 	var preview = duplicate()
@@ -24,15 +29,17 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 	c.modulate = Color(c.modulate, 0.5)
 	set_drag_preview(c)
 	icon.hide()
-	
-	return icon
+	return self
 
 func _can_drop_data(_at_position: Vector2, _data: Variant) -> bool:
 	return true
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
-	var tmp = icon.texture
-	icon.texture = data.texture
-	data.texture = tmp
+	var tmp = item
+	item = data.item
+	data.item = tmp
+	BackpackState.move_slot(data.index, index)
 	icon.show()
-	data.show()
+	data.icon.show()
+	update_ui()
+	data.update_ui()

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b24u7h5mmhwde" path="res://scripts/inventory_handler.gd" id="1_kh8if"]
 [ext_resource type="Resource" uid="uid://b3evfdg1jb12v" path="res://items/snow_ball.tres" id="2_brmsw"]
 [ext_resource type="Script" uid="uid://hrplgc4ehf7f" path="res://scripts/item_slot.gd" id="3_brmsw"]
-[ext_resource type="Texture2D" uid="uid://dvt0hdtj5ivqn" path="res://art/icon.svg" id="4_njucy"]
+[ext_resource type="Resource" uid="uid://mvq5kataiv1b" path="res://items/stick.tres" id="4_njucy"]
 
 [node name="Inventory" type="Control" unique_id=23899331]
 layout_mode = 3
@@ -13,7 +13,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_kh8if")
-foo = ExtResource("2_brmsw")
 metadata/_edit_group_ = true
 
 [node name="Backpack" type="Panel" parent="." unique_id=505363399]
@@ -46,135 +45,159 @@ columns = 4
 custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("3_brmsw")
+item = ExtResource("2_brmsw")
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot" unique_id=828345724]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = 10.0
-offset_right = -10.0
-offset_bottom = -10.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("4_njucy")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="ItemSlot2" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=586663750]
+[node name="ItemSlot2" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=1462691888]
 custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("3_brmsw")
+item = ExtResource("4_njucy")
+index = 1
 
-[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot2" unique_id=1627215827]
+[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot2" unique_id=17617886]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = 10.0
-offset_right = -10.0
-offset_bottom = -10.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="ItemSlot3" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=879263918]
+[node name="ItemSlot3" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=991187857]
 custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("3_brmsw")
+index = 2
 
-[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot3" unique_id=1099579090]
+[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot3" unique_id=22040210]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = 10.0
-offset_right = -10.0
-offset_bottom = -10.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="ItemSlot4" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=331957891]
+[node name="ItemSlot4" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=739456938]
 custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("3_brmsw")
+index = 3
 
-[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot4" unique_id=1068660079]
+[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot4" unique_id=1876511273]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = 10.0
-offset_right = -10.0
-offset_bottom = -10.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="ItemSlot5" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=844490020]
+[node name="ItemSlot5" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=1516668334]
 custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("3_brmsw")
+index = 4
 
-[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot5" unique_id=1742237955]
+[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot5" unique_id=1101952548]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = 10.0
-offset_right = -10.0
-offset_bottom = -10.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="ItemSlot6" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=1661107692]
+[node name="ItemSlot6" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=392308152]
 custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("3_brmsw")
+index = 5
 
-[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot6" unique_id=1254131289]
+[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot6" unique_id=1930005257]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = 10.0
-offset_right = -10.0
-offset_bottom = -10.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="ItemSlot7" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=152841185]
+[node name="ItemSlot7" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=951674024]
 custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("3_brmsw")
+index = 6
 
-[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot7" unique_id=1957834383]
+[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot7" unique_id=166342126]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = 10.0
-offset_right = -10.0
-offset_bottom = -10.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="ItemSlot8" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=1204665351]
+[node name="ItemSlot8" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=1019900677]
 custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("3_brmsw")
+index = 7
 
-[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot8" unique_id=2100096071]
+[node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot8" unique_id=2108270049]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = 10.0
-offset_right = -10.0
-offset_bottom = -10.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
