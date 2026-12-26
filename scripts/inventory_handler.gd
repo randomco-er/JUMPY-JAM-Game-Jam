@@ -12,7 +12,6 @@ var inventory_tween: Tween
 func _ready() -> void:
 	toggle_inventory()
 	BackpackState.invChange.connect(_on_inventory_change)
-	BackpackState.add_item(preload("res://items/snow_ball.tres"), 5)
 		
 func _on_inventory_change(inventory: Dictionary) -> void:
 	var slots: Array = $Backpack/MarginContainer/GridContainer.get_children()

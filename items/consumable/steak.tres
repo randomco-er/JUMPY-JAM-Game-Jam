@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Consumable" format=3 uid="uid://dns78ppjyjkbe"]
+
+[ext_resource type="Script" uid="uid://cvqb8xbiixnyb" path="res://classes/Consumable.gd" id="1_5wn0m"]
+[ext_resource type="Texture2D" uid="uid://6v3xeyovvxr2" path="res://art/items/consumable/steak.jpg" id="1_rwutr"]
+
+[resource]
+script = ExtResource("1_5wn0m")
+feed = 35.0
+name = &"Steak"
+icon = ExtResource("1_rwutr")
+metadata/_custom_type_script = "uid://cvqb8xbiixnyb"
