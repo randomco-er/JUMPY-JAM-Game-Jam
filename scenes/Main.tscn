@@ -138,6 +138,5 @@ resize_font_to_fit = true
 visible = false
 
 [node name="InGameUI" parent="UserInterface" unique_id=117901110 instance=ExtResource("5_vcsgt")]
-visible = false
 
 [connection signal="stamina_changed" from="Player" to="." method="_on_player_stamina_changed"]

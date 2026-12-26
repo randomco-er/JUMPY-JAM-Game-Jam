@@ -9,7 +9,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 		pass
 		
-func _on_trek_pressed() -> void:
-	print('trek button pressed')
-	GameState.trek.emit(true)
+
+func _on_scavenge_pressed() -> void:
+	print('scavenge button pressed')
+	GameState.scavenge.emit(true)
 	queue_free()

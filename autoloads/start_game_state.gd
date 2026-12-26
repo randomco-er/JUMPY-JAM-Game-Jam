@@ -1,4 +1,4 @@
 extends Node
 
-signal trek(toggled: bool)
+signal scavenge(toggled: bool)
 signal start_game(toggled: bool)

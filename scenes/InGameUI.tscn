@@ -126,4 +126,4 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, 10)
 text = "Scavenge"
 
-[connection signal="pressed" from="MarginContainer/HBoxContainer/MarginContainer2/VBoxContainer2/Trek" to="." method="_on_trek_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/MarginContainer2/VBoxContainer2/Scavenge" to="." method="_on_scavenge_pressed"]

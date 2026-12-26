@@ -6,7 +6,7 @@ const item_template: PackedScene = preload("res://scenes/InventoryItem.tscn")
 # godot built ins
 func _ready() -> void:	
 	
-	GameState.trek.connect(start_game_scene)
+	GameState.scavenge.connect(start_game_scene)
 
 	# instantiate items
 	for i in range(5):
