@@ -8,14 +8,14 @@ func _ready() -> void:
 	update_ui()
 	
 func update_ui() -> void:
-	if BackpackState.inventory[index] == null:
+	if item == null:
 		icon.texture = null
 		tooltip_text = ""
 		return
 
-	icon.texture = BackpackState.inventory[index].icon
+	icon.texture = item.icon
 	icon.show()
-	tooltip_text = BackpackState.inventory[index].name
+	tooltip_text = item.name
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	if not item:
