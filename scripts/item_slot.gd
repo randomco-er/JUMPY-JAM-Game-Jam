@@ -8,7 +8,9 @@ func _ready() -> void:
 	update_ui()
 	
 func update_ui() -> void:
-	print(item)
+	
+	#print(item)
+	#print('debug')
 	if item == null:
 		icon.texture = null
 		tooltip_text = ""
@@ -17,6 +19,7 @@ func update_ui() -> void:
 	icon.texture = item.icon
 	icon.show()
 	tooltip_text = item.name
+	print(tooltip_text)
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	if not item:

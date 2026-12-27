@@ -39,13 +39,13 @@ func _physics_process(delta: float) -> void:
 		# left and right input mapping, default is arrow keys
 		if Input.is_action_pressed("left"):
 			direction -= 1.0
+			facing = -1.0
 		if Input.is_action_pressed("right"):
 			direction += 1.0
+			facing = 1.0
 			
 			#this comment is a test
-		if direction:
-			facing = direction
-			
+		
 		# validates if moving, holding sprint, and still have stamina left
 		if Input.is_action_pressed("sprint") and direction != 0.0 and stamina > 0.0:
 			# changing current speed; don't use walk_speed player attribute because we don't want that to change

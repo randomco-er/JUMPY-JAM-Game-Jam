@@ -13,13 +13,8 @@ var heal_items = 0
 func _ready() -> void:
 	feedbar.value = PlayerState.hunger
 	healbar.value = PlayerState.health
-	BackpackState.add_item(preload("res://items/feed/mre.tres"), 2)
-	BackpackState.add_item(preload("res://items/stick.tres"), 2)
-	BackpackState.add_item(preload("res://items/weaponry/snow_ball.tres"), 2)
-	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 1)
-	BackpackState.add_item(preload("res://items/heal/med_kit.tres"), 1)
 	load_inventory()
-	print('end of _ready')
+	#print(BackpackState.inventory)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
@@ -48,7 +43,6 @@ func _on_feed_pressed() -> void:
 		$HealthTimer.paused = true
 		if PlayerState.hunger < 100:
 			PlayerState.hunger_change(25.0)
-			print(PlayerState.hunger, " player HUNGER")
 			feedbar.value += 20 #CHANGE TO FOOD VALUE, 25 IS TEMP
 			
 			for index in BackpackState.inventory:

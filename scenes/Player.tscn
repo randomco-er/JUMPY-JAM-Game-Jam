@@ -21,11 +21,6 @@ size = Vector2(20, 125)
 [node name="Player" type="CharacterBody2D" unique_id=1086700576 groups=["Player"]]
 collision_mask = 2
 script = ExtResource("1_g2els")
-walk_speed = null
-sprint_speed = null
-jump_velocity = null
-stamina = null
-facing = null
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2005128486]
 offset = Vector2(0, -50)

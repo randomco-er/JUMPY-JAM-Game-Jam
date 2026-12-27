@@ -5,21 +5,23 @@ extends Control
 
 var data_bk
 
-# variables
+# variables	
 var inventory_open: bool = true
 var inventory_tween: Tween
 		
 func _ready() -> void:
+	_on_inventory_change(BackpackState.inventory)
+	#print('inventory created')
+	#print(BackpackState.inventory)
 	toggle_inventory()
 	BackpackState.invChange.connect(_on_inventory_change)
 		
 func _on_inventory_change(inventory: Dictionary) -> void:
 	var slots: Array = $Backpack/MarginContainer/GridContainer.get_children()
-
+	print(slots)
 	for i in range(slots.size()):
-		var inventory_slot	 = i
+		var inventory_slot = i
 		slots[i].item = inventory.get(inventory_slot, null)
-		print(slots[i].item)
 		slots[i].update_ui()
 
 func toggle_inventory() -> void:

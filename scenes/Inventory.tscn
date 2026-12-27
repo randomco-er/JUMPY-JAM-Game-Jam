@@ -1,15 +1,7 @@
 [gd_scene format=3 uid="uid://bpjausuruomr1"]
 
 [ext_resource type="Script" uid="uid://b24u7h5mmhwde" path="res://scripts/inventory_handler.gd" id="1_kh8if"]
-[ext_resource type="Texture2D" uid="uid://b3os6t75jotg2" path="res://art/items/snow_ball.png" id="3_7uqmy"]
 [ext_resource type="Script" uid="uid://hrplgc4ehf7f" path="res://scripts/item_slot.gd" id="3_brmsw"]
-[ext_resource type="Script" uid="uid://depqnyukkgqhv" path="res://classes/ItemData.gd" id="4_5d712"]
-[ext_resource type="Resource" uid="uid://mvq5kataiv1b" path="res://items/stick.tres" id="4_njucy"]
-
-[sub_resource type="Resource" id="Resource_7f7tj"]
-script = ExtResource("4_5d712")
-name = &"Snow Ball"
-icon = ExtResource("3_7uqmy")
 
 [node name="Inventory" type="Control" unique_id=23899331]
 visible = false
@@ -19,6 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_kh8if")
 metadata/_edit_group_ = true
 
@@ -52,7 +45,6 @@ columns = 4
 custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("3_brmsw")
-item = SubResource("Resource_7f7tj")
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot" unique_id=828345724]
 layout_mode = 1
@@ -65,6 +57,7 @@ offset_right = -15.0
 offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
@@ -72,7 +65,6 @@ stretch_mode = 5
 custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("3_brmsw")
-item = ExtResource("4_njucy")
 index = 1
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot2" unique_id=17617886]
@@ -86,6 +78,7 @@ offset_right = -15.0
 offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
@@ -106,6 +99,7 @@ offset_right = -15.0
 offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
@@ -126,6 +120,7 @@ offset_right = -15.0
 offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
@@ -146,6 +141,7 @@ offset_right = -15.0
 offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
@@ -166,6 +162,7 @@ offset_right = -15.0
 offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
@@ -186,6 +183,7 @@ offset_right = -15.0
 offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
@@ -206,5 +204,6 @@ offset_right = -15.0
 offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
