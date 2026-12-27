@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b7gsowdfuwtm1"]
 
-[ext_resource type="Script" uid="uid://hrplgc4ehf7f" path="res://scripts/item_slot.gd" id="1_xrqkv"]
-[ext_resource type="Resource" uid="uid://b3evfdg1jb12v" path="res://items/snow_ball.tres" id="2_2n1yv"]
-[ext_resource type="Resource" uid="uid://mvq5kataiv1b" path="res://items/stick.tres" id="3_vu8xs"]
+[ext_resource type="Script" uid="uid://c0hebbhwa6o8p" path="res://scripts/ranged_slot.gd" id="1_4w0l1"]
+[ext_resource type="Script" uid="uid://b8wwo03uk633v" path="res://scripts/throwable_slot.gd" id="1_ndj5e"]
+[ext_resource type="Script" uid="uid://r0tb4tke1da8" path="res://scripts/melee_slot.gd" id="2_ycoti"]
 
 [node name="Hotbar" type="Control" unique_id=1020417137]
 layout_mode = 3
@@ -44,8 +44,8 @@ columns = 4
 [node name="RangedWeapon" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=1003075191]
 custom_minimum_size = Vector2(87, 87)
 layout_mode = 2
-script = ExtResource("1_xrqkv")
-item = ExtResource("2_2n1yv")
+script = ExtResource("1_4w0l1")
+index = 8
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/RangedWeapon" unique_id=1042596020]
 layout_mode = 1
@@ -64,9 +64,8 @@ stretch_mode = 5
 [node name="MeleeWeapon" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=602191811]
 custom_minimum_size = Vector2(87, 87)
 layout_mode = 2
-script = ExtResource("1_xrqkv")
-item = ExtResource("3_vu8xs")
-index = 1
+script = ExtResource("2_ycoti")
+index = 8
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/MeleeWeapon" unique_id=836004897]
 layout_mode = 1
@@ -85,8 +84,8 @@ stretch_mode = 5
 [node name="Throwable" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=381563567]
 custom_minimum_size = Vector2(87, 87)
 layout_mode = 2
-script = ExtResource("1_xrqkv")
-index = 2
+script = ExtResource("1_ndj5e")
+index = 8
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/Throwable" unique_id=1092225851]
 layout_mode = 1

@@ -35,11 +35,20 @@ func _can_drop_data(_at_position: Vector2, _data: Variant) -> bool:
 	return true
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
-	var tmp = item
-	item = data.item
-	data.item = tmp
-	BackpackState.move_slot(data.index, index)
-	icon.show()
-	data.icon.show()
+	if data.index == 8:
+		BackpackState.add_item(data.item, 1, index)
+		if data.item is Throwable:
+			HotbarState.set_throwable_slot(null)
+		elif data.item is MeleeWeapon:
+			HotbarState.set_melee_slot(null)
+		elif data.item is RangedWeapon:
+			HotbarState.set_ranged_slot(null)
+		data.item = null
+	else:
+		var tmp = item
+		item = data.item
+		data.item = tmp
+		BackpackState.move_slot(data.index, index)
+	
 	update_ui()
 	data.update_ui()

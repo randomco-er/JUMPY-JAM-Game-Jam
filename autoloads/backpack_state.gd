@@ -3,12 +3,6 @@ extends Node
 # signals
 signal invChange(inventory)
 
-# const
-const item_ref = {
-	"Stick": preload("res://items/stick.tres"),
-	"Snow Ball": preload("res://items/snow_ball.tres"),
-}
-
 # export vars
 @export var max_inventory_size: int = 8
 @export var inventory: Dictionary[int, ItemData] = {
@@ -38,10 +32,9 @@ func move_slot(start_slot: int, target_slot: int):
 func add_item(item: ItemData, amount: int = 1, index = null) -> int:
 	if item == null or amount <= 0:
 		return amount
-
+		
 	var remaining := amount
-	
-	if not index or amount >= 1:
+	if not index:
 		for slot in range(max_inventory_size):
 			if remaining <= 0:
 				break
@@ -50,7 +43,10 @@ func add_item(item: ItemData, amount: int = 1, index = null) -> int:
 				inventory[slot] = item
 				remaining -= 1
 	else:
-		inventory[index] = item
+		print("adding at index", index)
+		if remaining > 0:
+			inventory[index] = item
+			remaining -= 1
 
 	if remaining != amount:
 		invChange.emit(inventory)
@@ -58,6 +54,7 @@ func add_item(item: ItemData, amount: int = 1, index = null) -> int:
 	return remaining
 	
 func remove_item(slot: int) -> bool:
+	print("remove item in slot", slot)
 	if not inventory.has(slot) or inventory[slot] == null:
 		return false
 
