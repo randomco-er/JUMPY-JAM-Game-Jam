@@ -161,6 +161,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/MarginContainer/HBoxContainer/Label/MarginContainer" unique_id=1925047579]
 layout_mode = 2
@@ -331,10 +333,10 @@ offset_transform_enabled = true
 text = "Scavenge"
 
 [node name="HungerTimer" type="Timer" parent="." unique_id=846795975]
-wait_time = 5.0
+wait_time = 3.0
 
 [node name="HealthTimer" type="Timer" parent="." unique_id=1126321043]
-wait_time = 10.0
+wait_time = 5.0
 
 [connection signal="pressed" from="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer/MarginContainer2/Heal" to="." method="_on_heal_pressed"]
 [connection signal="pressed" from="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer/MarginContainer2/Feed" to="." method="_on_feed_pressed"]
