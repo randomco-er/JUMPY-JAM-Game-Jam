@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://jijj4bcwtojs"]
+
+[ext_resource type="Texture2D" uid="uid://bv2t8kpcv8ryt" path="res://art/Sprout Lands - UI Pack - Basic pack/emojis-free/Emoji_Spritesheet_Free.png" id="1_2q6dc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
+size = Vector2(850, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
+size = Vector2(85.5, 637)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0bbpv"]
+size = Vector2(4733, 63)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxtc6"]
+size = Vector2(86, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcsgt"]
+atlas = ExtResource("1_2q6dc")
+region = Rect2(2, 325, 28, 24)
+
+[node name="Level" type="Node2D" unique_id=1139032425]
+
+[node name="Structures" type="Node2D" parent="." unique_id=257331180]
+
+[node name="Platform" type="StaticBody2D" parent="Structures" unique_id=1244554128]
+position = Vector2(-4, -29)
+collision_layer = 2
+collision_mask = 5
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Platform" unique_id=846129544]
+offset_left = 590.0
+offset_top = 382.0
+offset_right = 1440.0
+offset_bottom = 448.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Platform" unique_id=789652022]
+position = Vector2(1015, 415)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="Platform2" type="StaticBody2D" parent="Structures" unique_id=611201823]
+position = Vector2(-887, -239)
+collision_layer = 2
+collision_mask = 5
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Platform2" unique_id=153892455]
+offset_left = 590.0
+offset_top = 382.0
+offset_right = 1440.0
+offset_bottom = 448.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Platform2" unique_id=1727090958]
+position = Vector2(1015, 415)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="Platform3" type="StaticBody2D" parent="Structures" unique_id=1837549771]
+position = Vector2(2111, -433)
+rotation = 1.5707964
+collision_layer = 2
+collision_mask = 5
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Platform3" unique_id=1654261208]
+offset_left = 590.0
+offset_top = 382.0
+offset_right = 1440.0
+offset_bottom = 448.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Platform3" unique_id=730974352]
+position = Vector2(1015, 415)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="Wall" type="StaticBody2D" parent="Structures" unique_id=643130391]
+collision_layer = 2
+collision_mask = 5
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Wall" unique_id=1818766635]
+offset_left = -487.0
+offset_top = -36.0
+offset_right = -402.0
+offset_bottom = 597.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Wall" unique_id=1347059969]
+position = Vector2(-444.75, 282.5)
+shape = SubResource("RectangleShape2D_yqjtg")
+
+[node name="Ground" type="StaticBody2D" parent="Structures" unique_id=2067637913]
+position = Vector2(0, -26)
+collision_layer = 2
+collision_mask = 5
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Ground" unique_id=1773616730]
+offset_left = -496.0
+offset_top = 576.0
+offset_right = 4238.0
+offset_bottom = 648.0
+color = Color(0.24953648, 0.99999994, 0.30150837, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Ground" unique_id=1595090877]
+position = Vector2(1871.5, 607.5)
+shape = SubResource("RectangleShape2D_0bbpv")
+
+[node name="Campfire(WIP)" type="Area2D" parent="Structures" unique_id=1259185257]
+position = Vector2(0, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Campfire(WIP)" unique_id=1556794261]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_nxtc6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Structures/Campfire(WIP)" unique_id=367379837]
+scale = Vector2(2.9166665, 2.9166667)
+texture = SubResource("AtlasTexture_vcsgt")

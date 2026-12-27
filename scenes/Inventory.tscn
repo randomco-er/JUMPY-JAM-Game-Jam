@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bpjausuruomr1"]
 
 [ext_resource type="Script" uid="uid://b24u7h5mmhwde" path="res://scripts/inventory_handler.gd" id="1_kh8if"]
-[ext_resource type="Texture2D" uid="uid://6d8despv88s2" path="res://art/items/snow_ball.png" id="3_7uqmy"]
+[ext_resource type="Texture2D" uid="uid://b3os6t75jotg2" path="res://art/items/snow_ball.png" id="3_7uqmy"]
 [ext_resource type="Script" uid="uid://hrplgc4ehf7f" path="res://scripts/item_slot.gd" id="3_brmsw"]
 [ext_resource type="Script" uid="uid://depqnyukkgqhv" path="res://classes/ItemData.gd" id="4_5d712"]
 [ext_resource type="Resource" uid="uid://mvq5kataiv1b" path="res://items/stick.tres" id="4_njucy"]
