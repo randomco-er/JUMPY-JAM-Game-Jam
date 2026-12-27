@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jijj4bcwtojs"]
 
 [ext_resource type="Texture2D" uid="uid://bv2t8kpcv8ryt" path="res://art/Sprout Lands - UI Pack - Basic pack/emojis-free/Emoji_Spritesheet_Free.png" id="1_2q6dc"]
+[ext_resource type="Script" uid="uid://dxuuwtcjohaw7" path="res://scenes/campfire.gd" id="1_k5jlv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
 size = Vector2(850, 66)
@@ -103,13 +104,17 @@ color = Color(0.24953648, 0.99999994, 0.30150837, 1)
 position = Vector2(1871.5, 607.5)
 shape = SubResource("RectangleShape2D_0bbpv")
 
-[node name="Campfire(WIP)" type="Area2D" parent="Structures" unique_id=1259185257]
+[node name="Campfire(WIP)" type="Area2D" parent="." unique_id=1259185257]
 position = Vector2(0, 500)
+script = ExtResource("1_k5jlv")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Campfire(WIP)" unique_id=1556794261]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Campfire(WIP)" unique_id=1556794261]
 position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_nxtc6")
 
-[node name="Sprite2D" type="Sprite2D" parent="Structures/Campfire(WIP)" unique_id=367379837]
+[node name="Sprite2D" type="Sprite2D" parent="Campfire(WIP)" unique_id=367379837]
 scale = Vector2(2.9166665, 2.9166667)
 texture = SubResource("AtlasTexture_vcsgt")
+
+[connection signal="body_entered" from="Campfire(WIP)" to="Campfire(WIP)" method="_on_body_entered"]
+[connection signal="body_exited" from="Campfire(WIP)" to="Campfire(WIP)" method="_on_body_exited"]
