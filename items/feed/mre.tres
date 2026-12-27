@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemFeed" format=3 uid="uid://dns78ppjyjkbe"]
+
+[ext_resource type="Texture2D" uid="uid://bph288blhvmdw" path="res://art/items/consumable/mre.png" id="1_0gguu"]
+[ext_resource type="Script" uid="uid://bk276ibkmhn0x" path="res://classes/ItemFeed.gd" id="2_pt4vl"]
+
+[resource]
+script = ExtResource("2_pt4vl")
+feed = 35.0
+name = &"MRE"
+icon = ExtResource("1_0gguu")
+metadata/_custom_type_script = "uid://bk276ibkmhn0x"

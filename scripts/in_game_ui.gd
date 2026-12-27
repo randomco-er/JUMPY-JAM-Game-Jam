@@ -13,9 +13,11 @@ var heal_items = 0
 func _ready() -> void:
 	feedbar.value = PlayerState.hunger
 	healbar.value = PlayerState.health
-	print('before adding steak and bandage')
-	BackpackState.add_item(preload("res://items/feed/steak.tres"), 5)
-	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 3)
+	BackpackState.add_item(preload("res://items/feed/mre.tres"), 2)
+	BackpackState.add_item(preload("res://items/stick.tres"), 2)
+	BackpackState.add_item(preload("res://items/weaponry/snow_ball.tres"), 2)
+	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 1)
+	BackpackState.add_item(preload("res://items/heal/med_kit.tres"), 1)
 	load_inventory()
 	print('end of _ready')
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -25,7 +27,6 @@ func _process(delta: float) -> void:
 func load_inventory():
 	feed_items = 0
 	heal_items = 0
-	
 	for item in BackpackState.inventory.values():
 		if item is ItemFeed:
 			feed_items += 1
@@ -70,7 +71,7 @@ func _on_heal_pressed() -> void:
 			
 			for index in BackpackState.inventory:
 				if BackpackState.inventory[index] is ItemHeal:
-					BackpackState.remove_item(index)
+					BackpackState.remove_item(index) 
 					break
 					
 			load_inventory()

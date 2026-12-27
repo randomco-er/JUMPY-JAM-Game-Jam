@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemHeal" format=3 uid="uid://mjnks6ymfg6i"]
+
+[ext_resource type="Texture2D" uid="uid://mm8vwia4a3kl" path="res://art/items/consumable/medkit.png" id="1_q0ltb"]
+[ext_resource type="Script" uid="uid://cvqb8xbiixnyb" path="res://classes/ItemHeal.gd" id="2_dqggc"]
+
+[resource]
+script = ExtResource("2_dqggc")
+heal = 35.0
+name = &"Med Kit"
+icon = ExtResource("1_q0ltb")
+metadata/_custom_type_script = "uid://cvqb8xbiixnyb"

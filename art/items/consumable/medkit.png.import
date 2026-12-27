@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bd7qsg5rdf4ty"
-path="res://.godot/imported/bandage.jpg-346aad7dc5cd63a825b54d96a29bb2fa.ctex"
+uid="uid://mm8vwia4a3kl"
+path="res://.godot/imported/medkit.png-466daa60c8e626207d5ec6e4b9546e89.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/items/consumable/bandage.jpg"
-dest_files=["res://.godot/imported/bandage.jpg-346aad7dc5cd63a825b54d96a29bb2fa.ctex"]
+source_file="res://art/items/consumable/medkit.png"
+dest_files=["res://.godot/imported/medkit.png-466daa60c8e626207d5ec6e4b9546e89.ctex"]
 
 [params]
 

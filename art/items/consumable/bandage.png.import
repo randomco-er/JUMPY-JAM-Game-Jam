@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6v3xeyovvxr2"
-path="res://.godot/imported/steak.jpg-206e70ff0165d07647cef5dcb1b87139.ctex"
+uid="uid://bwebhr01xorsy"
+path="res://.godot/imported/bandage.png-2fc2474a323bb4ec0e1d4331b2e7d720.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/items/consumable/steak.jpg"
-dest_files=["res://.godot/imported/steak.jpg-206e70ff0165d07647cef5dcb1b87139.ctex"]
+source_file="res://art/items/consumable/bandage.png"
+dest_files=["res://.godot/imported/bandage.png-2fc2474a323bb4ec0e1d4331b2e7d720.ctex"]
 
 [params]
 
