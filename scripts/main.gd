@@ -29,8 +29,17 @@ var stamina_instance: Node = null
 
 # godot built ins
 func _ready() -> void:	
+	BackpackState.add_item(preload("res://items/feed/mre.tres"), 2)
+	BackpackState.add_item(preload("res://items/stick.tres"), 2)
+	BackpackState.add_item(preload("res://items/weaponry/snow_ball.tres"), 2)
+	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 1)
+	BackpackState.add_item(preload("res://items/heal/med_kit.tres"), 1)
+	
+	inventory_instance = Inventory.instantiate()
 	ui_instance = UI.instantiate()
+	$HUD.add_child(inventory_instance)
 	$HUD.add_child(ui_instance)
+	
 	GameState.scavenge.connect(start_game_scene)
 	PlayerState.stamina_changed.connect(_on_player_stamina_changed)
 
@@ -54,7 +63,6 @@ func start_game_scene(toggle: bool):
 	level_instance = Level.instantiate()
 	stamina_instance = Stamina.instantiate()
 	worlddroparea_instance = WorldDropArea.instantiate()
-	inventory_instance = Inventory.instantiate()
 	hotbar_instance = Hotbar.instantiate()
 	
 	

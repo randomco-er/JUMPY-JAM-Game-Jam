@@ -5,10 +5,13 @@ extends Panel
 @export var index: int
 
 func _ready() -> void:
+	
 	update_ui()
 	
 func update_ui() -> void:
-	print(item)
+	
+	#print(item)
+	#print('debug')
 	if item == null:
 		icon.texture = null
 		tooltip_text = ""
