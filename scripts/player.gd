@@ -1,7 +1,6 @@
 extends CharacterBody2D
 
 # signals
-signal stamina_changed(stamina: float)
 
 # constants
 const MAX_STAMINA: float = 100.0
@@ -22,8 +21,7 @@ var ready_player = false
 
 # godot built-ins
 func _ready() -> void:
-	GameState.start_game.connect(start_player)
-	
+	pass
 func start_player(toggle: bool):
 	if toggle:
 		ready_player = true
@@ -31,7 +29,7 @@ func start_player(toggle: bool):
 	
 	
 func _physics_process(delta: float) -> void:
-	if ready_player:
+	
 		# local var declaraion
 		# -1 for left, 1 for right
 		var direction: float = 0.0
@@ -58,7 +56,7 @@ func _physics_process(delta: float) -> void:
 			# method of preventing stamina from going below 0
 			stamina = max(0.0, stamina - STAMINA_DRAIN * delta)
 			display_stamina = stamina
-			stamina_changed.emit(display_stamina) # emit after stamina change
+			PlayerState.stamina_changed.emit(display_stamina) # emit after stamina change
 		else:
 			if is_on_floor():
 				current_speed = walk_speed # same as sprint_speed, just walk speed attribute
@@ -69,7 +67,7 @@ func _physics_process(delta: float) -> void:
 					stamina = min(MAX_STAMINA, stamina + STAMINA_DRAIN * delta)
 					
 			display_stamina = min(MAX_STAMINA, stamina + STAMINA_DRAIN * delta)
-			stamina_changed.emit(display_stamina) # emit after stamina change
+			PlayerState.stamina_changed.emit(display_stamina) # emit after stamina change
 					
 		# tracking if recently left floor
 		var was_on_floor = is_on_floor()
@@ -90,7 +88,7 @@ func _physics_process(delta: float) -> void:
 					$LedgeTimer.start()
 					
 				stamina = max(0.0, stamina - STAMINA_DRAIN * 2 * delta)
-				stamina_changed.emit(stamina)
+				PlayerState.stamina_changed.emit(stamina)
 			elif $PushbackTimer.is_stopped(): # user has control of the player
 				if $LeftCheck.is_colliding():
 					velocity.y = -150.0

@@ -14,8 +14,6 @@ var heal_items = 0
 func _ready() -> void:
 	feedbar.value = PlayerState.hunger
 	healbar.value = PlayerState.health
-	'''BackpackState.add_item(preload("res://items/snow_ball.tres"), 1)
-	BackpackState.add_item(preload("res://items/stick.tres"), 1)'''
 	BackpackState.add_item(preload("res://items/feed/steak.tres"), 5)
 	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 3)
 	load_inventory()
