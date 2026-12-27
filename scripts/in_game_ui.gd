@@ -14,9 +14,11 @@ var heal_items = 0
 func _ready() -> void:
 	feedbar.value = PlayerState.hunger
 	healbar.value = PlayerState.health
-	BackpackState.add_item(preload("res://items/feed/mre.tres"), 3)
-	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 3)
-	BackpackState.add_item(preload("res://items/weaponry/snow_ball.tres"), 3)
+	BackpackState.add_item(preload("res://items/feed/mre.tres"), 2)
+	BackpackState.add_item(preload("res://items/stick.tres"), 2)
+	BackpackState.add_item(preload("res://items/weaponry/snow_ball.tres"), 2)
+	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 1)
+	BackpackState.add_item(preload("res://items/heal/med_kit.tres"), 1)
 	load_inventory()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
