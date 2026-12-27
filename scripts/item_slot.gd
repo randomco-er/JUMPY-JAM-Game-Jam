@@ -8,7 +8,7 @@ func _ready() -> void:
 	update_ui()
 	
 func update_ui() -> void:
-	if item == null:
+	if BackpackState.inventory[index] == null:
 		icon.texture = null
 		tooltip_text = ""
 		return

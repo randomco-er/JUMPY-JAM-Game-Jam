@@ -8,9 +8,10 @@ func _ready() -> void:
 	update_ui()
 	
 func update_ui() -> void:
-	if item == null:
+	if HotbarState.hotbar["ranged_weapon"] == null:
 		icon.texture = null
 		tooltip_text = ""
+		item = null
 		return
 
 	icon.texture = item.icon
@@ -35,10 +36,14 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 	return data.item is RangedWeapon
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
-	HotbarState.set_ranged_slot(data.item)
 	var tmp = item
 	item = data.item
 	data.item = tmp
-	BackpackState.remove_item(data.index)
+	
+	if data.item == null:
+		BackpackState.remove_item(data.index)
+
+	HotbarState.set_ranged_slot(item)
+
 	update_ui()
 	data.update_ui()

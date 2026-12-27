@@ -18,4 +18,13 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 
 	get_tree().current_scene.add_child(node)
 	
+	if data.index == 8:
+		if data.item is Throwable:
+			HotbarState.set_throwable_slot(null)
+		elif data.item is MeleeWeapon:
+			HotbarState.set_melee_slot(null)
+		elif data.item is RangedWeapon:
+			HotbarState.set_ranged_slot(null)
+		data.update_ui()
+		return
 	BackpackState.remove_item(data.index)

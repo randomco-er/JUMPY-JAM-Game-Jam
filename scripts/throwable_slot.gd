@@ -8,9 +8,10 @@ func _ready() -> void:
 	update_ui()
 	
 func update_ui() -> void:
-	if item == null:
+	if HotbarState.hotbar["throwable_weapon"] == null:
 		icon.texture = null
 		tooltip_text = ""
+		item = null
 		return
 
 	icon.texture = item.icon
