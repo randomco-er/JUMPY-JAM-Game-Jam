@@ -13,9 +13,9 @@ func update_ui() -> void:
 		tooltip_text = ""
 		return
 
-	icon.texture = item.icon
+	icon.texture = BackpackState.inventory[index].icon
 	icon.show()
-	tooltip_text = item.name
+	tooltip_text = BackpackState.inventory[index].name
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	if not item:
