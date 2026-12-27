@@ -4,6 +4,8 @@ extends Control
 @onready var healbar = %HealBar
 @onready var feednum = %FeedNum
 @onready var healnum = %HealNum
+@onready var trek = %Trek
+@onready var scavenge = %Scavenge
 @onready var inventory = BackpackState.inventory
 
 var feed_items = 0
@@ -21,6 +23,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+	
 func load_inventory():
 	for item in inventory.values():
 		if item is ItemFeed:
@@ -68,18 +71,20 @@ func _on_hunger_timer_timeout() -> void:
 		pass
 	PlayerState.hunger_change(-25)
 	feedbar.value-= 20
-	if feedbar.value == 0:
-		$HealthTimer.paused = false
+	$HealthTimer.paused = false
 
 
 func _on_health_timer_timeout() -> void:
-	
-	PlayerState.health_change(-25)
-	healbar.value-= 15
+	if feedbar.value == 0:
+		PlayerState.health_change(-25)
+		healbar.value-= 15
 
 
 func _on_trek_toggled(toggled_on: bool) -> void:
 	if toggled_on:
+		trek.text = "stop?"
+		scavenge.disabled = true
+		
 		if $HungerTimer.is_stopped():
 			$HungerTimer.start()
 			$HealthTimer.start()
@@ -87,5 +92,7 @@ func _on_trek_toggled(toggled_on: bool) -> void:
 		else:
 			$HungerTimer.paused = false	
 	else:
+		trek.text = "trek?"
+		scavenge.disabled = false
 		$HungerTimer.paused = true
 		$HealthTimer.paused = true
