@@ -7,8 +7,8 @@ const MAX_STAMINA: float = 100.0
 const STAMINA_DRAIN: float = 10.0
 
 # export vars
-@export var walk_speed: float = 400.0
-@export var sprint_speed: float = 600.0
+@export var walk_speed: float = 250.0
+@export var sprint_speed: float = 450
 @export var jump_velocity: float = -400.0
 @export var stamina: float = 100.0
 @export var facing = 0
