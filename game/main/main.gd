@@ -38,6 +38,7 @@ func _ready() -> void:
 	$HUD.add_child(ui_instance)
 	
 	GameState.scavenge.connect(start_game_scene)
+	GameState.end_game.connect(end_game_scene)
 	PlayerState.stamina_changed.connect(_on_player_stamina_changed)
 
 	# instantiate items
@@ -45,6 +46,19 @@ func _ready() -> void:
 # links to stamina changed signal, see player.gd
 func _on_player_stamina_changed(stamina: int) -> void:
 	stamina_instance.get_node("Label").text = "Stamina: " + str(stamina)
+	
+func end_game_scene(toggle: bool):
+	print("Main recieved the end game command! deleting game...")
+	player_instance.queue_free()
+	level_instance.queue_free()
+	stamina_instance.queue_free()
+	worlddroparea_instance.queue_free()
+	hotbar_instance.queue_free()
+	inventory_instance.queue_free()
+	ui_instance = UI.instantiate()
+	
+	$HUD.add_child(ui_instance)
+	
 	
 func start_game_scene(toggle: bool):
 	print("Main received the button press! emitting start_game command ")
