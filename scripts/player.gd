@@ -18,7 +18,6 @@ const STAMINA_DRAIN: float = 10.0
 var ledge_jump = false
 var current_speed: float = 400.0
 var display_stamina: float = 100.0
-var ready_player = false
 
 # godot built-ins
 func _ready() -> void:
@@ -26,12 +25,10 @@ func _ready() -> void:
 	
 func start_player(toggle: bool):
 	if toggle:
-		ready_player = true
 		print('recieved start game command')
 	
 	
 func _physics_process(delta: float) -> void:
-	if ready_player:
 		# local var declaraion
 		# -1 for left, 1 for right
 		var direction: float = 0.0
@@ -47,6 +44,7 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_pressed("right"):
 			direction += 1.0
 			
+			#this comment is a test
 		if direction:
 			facing = direction
 			
@@ -128,3 +126,4 @@ func can_jump():
 	if is_on_floor() or not $"CoyoteTimer".is_stopped():
 		return true
 	return false
+	
