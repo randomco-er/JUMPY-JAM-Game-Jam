@@ -70,7 +70,7 @@ func _physics_process(delta: float) -> void:
 		# tracking if recently left floor
 		var was_on_floor = is_on_floor()
 				
-		
+		'''
 			#ledge jump mechanic
 		if $WallCheck.is_colliding() and not $FloorCheck.is_colliding():
 			if stamina > 0:
@@ -98,7 +98,7 @@ func _physics_process(delta: float) -> void:
 					$PushbackTimer.start() # temporarily givs the script control of the player's velocity
 		
 			#remove below if you want to control jump height via timing of space key
-		
+		'''
 
 		# using is_action_pressed() instead of is_action_just_pressed() so you can hold space
 		if Input.is_action_pressed("space") and can_jump() and ledge_jump == false:

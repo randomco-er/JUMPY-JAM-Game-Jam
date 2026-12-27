@@ -3,9 +3,6 @@
 [ext_resource type="Script" uid="uid://dp72rjnsluboo" path="res://characters/player/player.gd" id="1_jr8aq"]
 [ext_resource type="Texture2D" uid="uid://dvt0hdtj5ivqn" path="res://art/player/icon.svg" id="2_jr8aq"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mdl7e"]
-size = Vector2(144, 0)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_goh83"]
 size = Vector2(128, 128)
 
@@ -28,10 +25,6 @@ offset = Vector2(0, -50)
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1518122707]
 texture = ExtResource("2_jr8aq")
-
-[node name="LedgeGrabCollider" type="CollisionShape2D" parent="." unique_id=1552709392]
-position = Vector2(0, -65)
-shape = SubResource("RectangleShape2D_mdl7e")
 
 [node name="Collider" type="CollisionShape2D" parent="." unique_id=2036212753]
 position = Vector2(0, -0.5)
