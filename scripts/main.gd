@@ -56,9 +56,7 @@ func start_game_scene(toggle: bool):
 	stamina_instance = Stamina.instantiate()
 	worlddroparea_instance = WorldDropArea.instantiate()
 	hotbar_instance = Hotbar.instantiate()
-	stamina_instance = Stamina.instantiate()
-	worlddroparea_instance = WorldDropArea.instantiate()
-	
+	inventory_instance = Inventory.instantiate()
 	
 	
 	add_child(player_instance)
