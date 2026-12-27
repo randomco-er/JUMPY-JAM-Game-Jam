@@ -1,0 +1,361 @@
+[gd_scene format=3 uid="uid://dagebks3qogln"]
+
+[ext_resource type="FontFile" uid="uid://b2e2a7v0bsja8" path="res://art/fonts/Silkscreen-Regular.ttf" id="1_ge3uj"]
+[ext_resource type="Script" uid="uid://dh0qfchthba6v" path="res://UI/UI/UI.gd" id="2_bfe3a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ykpjt"]
+bg_color = Color(0.49, 0.49, 0.49, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v2r2l"]
+bg_color = Color(0.65, 0.65, 0.65, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.6469123, 0.61888754, 0.4330456, 0.5764706)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_isqu3"]
+bg_color = Color(0.54, 0.54, 0.54, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.078431375)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ldle"]
+bg_color = Color(0.49, 0.49, 0.49, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jex0t"]
+bg_color = Color(0.49, 0.49, 0.49, 1)
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 20
+shadow_color = Color(0, 0, 0, 0.078431375)
+shadow_size = 12
+
+[sub_resource type="Theme" id="Theme_ykpjt"]
+default_font = ExtResource("1_ge3uj")
+default_font_size = 90
+Button/styles/disabled = SubResource("StyleBoxFlat_ykpjt")
+Button/styles/hover = SubResource("StyleBoxFlat_v2r2l")
+Button/styles/normal = SubResource("StyleBoxFlat_isqu3")
+Button/styles/pressed = SubResource("StyleBoxFlat_5ldle")
+Label/styles/normal = SubResource("StyleBoxFlat_jex0t")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqr2y"]
+bg_color = Color(0.49, 0.49, 0.49, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_l15r8"]
+font_size = 33
+font_color = Color(1, 0.32, 0.32, 1)
+shadow_size = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i40s5"]
+bg_color = Color(0.49, 0.49, 0.49, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5ldle"]
+font_size = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jq7lu"]
+bg_color = Color(0.49, 0.49, 0.49, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qmdro"]
+font_size = 33
+font_color = Color(0.30729997, 0.7, 0.23799998, 1)
+shadow_size = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4frpn"]
+bg_color = Color(0.49, 0.49, 0.49, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6e2fk"]
+font_size = 30
+
+[node name="InGameUI" type="Control" unique_id=117901110]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ykpjt")
+script = ExtResource("2_bfe3a")
+
+[node name="BG" type="ColorRect" parent="." unique_id=976299280]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.43049985, 0.43049985, 0.43049985, 1)
+
+[node name="MainUINode" type="Control" parent="." unique_id=1258422080]
+layout_mode = 1
+anchor_top = 0.62200004
+anchor_right = 1.0
+anchor_bottom = 0.93200004
+offset_top = -0.056030273
+offset_bottom = 0.063964844
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MainUI" type="HBoxContainer" parent="MainUINode" unique_id=2005752740]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InteractablesContainer" type="MarginContainer" parent="MainUINode/MainUI" unique_id=1433880754]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+offset_transform_enabled = true
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Interactables" type="HBoxContainer" parent="MainUINode/MainUI/InteractablesContainer" unique_id=888592400]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 4
+offset_transform_enabled = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables" unique_id=465397203]
+layout_mode = 2
+
+[node name="Heal" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer" unique_id=1210945477]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+offset_transform_enabled = true
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_right = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal" unique_id=1563464270]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer" unique_id=1225833043]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/MarginContainer" unique_id=1694899199]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/MarginContainer/HBoxContainer" unique_id=122351632]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.84, 0.13440003, 0.13440003, 1)
+theme_override_font_sizes/font_size = 40
+text = " "
+
+[node name="MarginContainer" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/MarginContainer/HBoxContainer/Label" unique_id=1917834533]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/MarginContainer/HBoxContainer/Label/MarginContainer" unique_id=1925047579]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/MarginContainer/HBoxContainer/Label/MarginContainer/HBoxContainer" unique_id=1782036308]
+layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
+theme_override_colors/font_color = Color(1, 0.39999998, 0.39999998, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_jqr2y")
+text = "Health"
+label_settings = SubResource("LabelSettings_l15r8")
+
+[node name="MarginContainer" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/MarginContainer/HBoxContainer/Label/MarginContainer/HBoxContainer" unique_id=207688071]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="HealNum" type="Label" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/MarginContainer/HBoxContainer/Label/MarginContainer/HBoxContainer/MarginContainer" unique_id=1524448466]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-3, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_i40s5")
+text = "0"
+label_settings = SubResource("LabelSettings_5ldle")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer" unique_id=103363427]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer" unique_id=865737757]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HealBar" type="ProgressBar" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer/MarginContainer" unique_id=198720110]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+
+[node name="MarginContainer2" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer" unique_id=1166792188]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_right = 0
+
+[node name="Heal" type="Button" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer/MarginContainer2" unique_id=1097910641]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 50
+text = "+"
+
+[node name="Feed" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer" unique_id=80319086]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+offset_transform_enabled = true
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_right = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed" unique_id=81287323]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer" unique_id=545898352]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/MarginContainer" unique_id=1339985795]
+layout_mode = 2
+size_flags_vertical = 1
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.58598006, 0.83, 0.13280001, 1)
+theme_override_font_sizes/font_size = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/MarginContainer/Label" unique_id=352674289]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/MarginContainer/Label/HBoxContainer" unique_id=971867755]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/MarginContainer/Label/HBoxContainer/MarginContainer" unique_id=992695840]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
+theme_override_colors/font_color = Color(0.37677327, 0.71, 0.085200004, 1)
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxFlat_jq7lu")
+text = "HUNGER"
+label_settings = SubResource("LabelSettings_qmdro")
+
+[node name="MarginContainer2" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/MarginContainer/Label/HBoxContainer" unique_id=240160589]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+
+[node name="FeedNum" type="Label" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/MarginContainer/Label/HBoxContainer/MarginContainer2" unique_id=1587671290]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-3, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_4frpn")
+text = "0"
+label_settings = SubResource("LabelSettings_6e2fk")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer" unique_id=972816203]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_vertical = 4
+offset_transform_enabled = true
+theme_override_constants/separation = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer" unique_id=1912622230]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+
+[node name="FeedBar" type="ProgressBar" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer/MarginContainer" unique_id=670188061]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+
+[node name="MarginContainer2" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer" unique_id=1332266397]
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="Feed" type="Button" parent="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer/MarginContainer2" unique_id=117200454]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 50
+text = "+"
+
+[node name="TrekScavenge" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables" unique_id=1169496045]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+offset_transform_enabled = true
+theme_override_constants/margin_left = 5
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/TrekScavenge" unique_id=2113293804]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/TrekScavenge/VBoxContainer2" unique_id=1253584751]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -5)
+
+[node name="Trek" type="Button" parent="MainUINode/MainUI/InteractablesContainer/Interactables/TrekScavenge/VBoxContainer2/MarginContainer" unique_id=1393246773]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_pressed_color = Color(0.3700197, 0.3700197, 0.3700197, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.29000002, 0.29000002, 1)
+toggle_mode = true
+text = "Trek?"
+
+[node name="MarginContainer2" type="MarginContainer" parent="MainUINode/MainUI/InteractablesContainer/Interactables/TrekScavenge/VBoxContainer2" unique_id=391773013]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+
+[node name="Scavenge" type="Button" parent="MainUINode/MainUI/InteractablesContainer/Interactables/TrekScavenge/VBoxContainer2/MarginContainer2" unique_id=2128120819]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+text = "Scavenge"
+
+[node name="HungerTimer" type="Timer" parent="." unique_id=846795975]
+wait_time = 3.0
+
+[node name="HealthTimer" type="Timer" parent="." unique_id=1126321043]
+wait_time = 5.0
+
+[connection signal="pressed" from="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer/MarginContainer2/Heal" to="." method="_on_heal_pressed"]
+[connection signal="pressed" from="MainUINode/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer/MarginContainer2/Feed" to="." method="_on_feed_pressed"]
+[connection signal="pressed" from="MainUINode/MainUI/InteractablesContainer/Interactables/TrekScavenge/VBoxContainer2/MarginContainer/Trek" to="." method="_on_trek_pressed"]
+[connection signal="toggled" from="MainUINode/MainUI/InteractablesContainer/Interactables/TrekScavenge/VBoxContainer2/MarginContainer/Trek" to="." method="_on_trek_toggled"]
+[connection signal="pressed" from="MainUINode/MainUI/InteractablesContainer/Interactables/TrekScavenge/VBoxContainer2/MarginContainer2/Scavenge" to="." method="_on_scavenge_pressed"]
+[connection signal="timeout" from="HungerTimer" to="." method="_on_hunger_timer_timeout"]
+[connection signal="timeout" from="HealthTimer" to="." method="_on_health_timer_timeout"]

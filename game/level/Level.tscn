@@ -1,0 +1,219 @@
+[gd_scene format=3 uid="uid://jijj4bcwtojs"]
+
+[ext_resource type="Script" uid="uid://dxuuwtcjohaw7" path="res://game/level/campfire/campfire.gd" id="1_sixnl"]
+[ext_resource type="Texture2D" uid="uid://dcmwse3utj7ng" path="res://art/assets/campfire_tilesheet.png" id="2_gygjc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
+size = Vector2(850, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
+size = Vector2(85.5, 637)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0bbpv"]
+size = Vector2(4733, 63)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxtc6"]
+size = Vector2(182, 121)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efkba"]
+atlas = ExtResource("2_gygjc")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v83oo"]
+atlas = ExtResource("2_gygjc")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2v8t3"]
+atlas = ExtResource("2_gygjc")
+region = Rect2(64, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2m4a"]
+atlas = ExtResource("2_gygjc")
+region = Rect2(96, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_al8j2"]
+atlas = ExtResource("2_gygjc")
+region = Rect2(128, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4sqj"]
+atlas = ExtResource("2_gygjc")
+region = Rect2(160, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0e1k"]
+atlas = ExtResource("2_gygjc")
+region = Rect2(192, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3s8n4"]
+atlas = ExtResource("2_gygjc")
+region = Rect2(224, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6b447"]
+atlas = ExtResource("2_gygjc")
+region = Rect2(256, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igl5t"]
+atlas = ExtResource("2_gygjc")
+region = Rect2(288, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2avr6"]
+atlas = ExtResource("2_gygjc")
+region = Rect2(320, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fx03m"]
+atlas = ExtResource("2_gygjc")
+region = Rect2(352, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_355ba"]
+atlas = ExtResource("2_gygjc")
+region = Rect2(384, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8y7e1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efkba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v83oo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2v8t3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2m4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_al8j2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4sqj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0e1k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3s8n4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6b447")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_igl5t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2avr6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fx03m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_355ba")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Level" type="Node2D" unique_id=1139032425]
+
+[node name="Structures" type="Node2D" parent="." unique_id=257331180]
+z_index = 2
+
+[node name="Platform" type="StaticBody2D" parent="Structures" unique_id=1244554128]
+position = Vector2(-4, -29)
+collision_layer = 2
+collision_mask = 5
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Platform" unique_id=846129544]
+offset_left = 590.0
+offset_top = 382.0
+offset_right = 1440.0
+offset_bottom = 448.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Platform" unique_id=789652022]
+position = Vector2(1015, 415)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="Platform2" type="StaticBody2D" parent="Structures" unique_id=611201823]
+position = Vector2(-887, -239)
+collision_layer = 2
+collision_mask = 5
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Platform2" unique_id=153892455]
+offset_left = 590.0
+offset_top = 382.0
+offset_right = 1440.0
+offset_bottom = 448.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Platform2" unique_id=1727090958]
+position = Vector2(1015, 415)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="Platform3" type="StaticBody2D" parent="Structures" unique_id=1837549771]
+position = Vector2(2111, -433)
+rotation = 1.5707964
+collision_layer = 2
+collision_mask = 5
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Platform3" unique_id=1654261208]
+offset_left = 590.0
+offset_top = 382.0
+offset_right = 1440.0
+offset_bottom = 448.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Platform3" unique_id=730974352]
+position = Vector2(1015, 415)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="Wall" type="StaticBody2D" parent="Structures" unique_id=643130391]
+collision_layer = 2
+collision_mask = 5
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Wall" unique_id=1818766635]
+offset_left = -487.0
+offset_top = -36.0
+offset_right = -402.0
+offset_bottom = 597.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Wall" unique_id=1347059969]
+position = Vector2(-444.75, 282.5)
+shape = SubResource("RectangleShape2D_yqjtg")
+
+[node name="Ground" type="StaticBody2D" parent="Structures" unique_id=2067637913]
+position = Vector2(0, -26)
+collision_layer = 2
+collision_mask = 5
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Structures/Ground" unique_id=1773616730]
+offset_left = -496.0
+offset_top = 576.0
+offset_right = 4238.0
+offset_bottom = 648.0
+color = Color(0.24953648, 0.99999994, 0.30150837, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Ground" unique_id=1595090877]
+position = Vector2(1871.5, 607.5)
+shape = SubResource("RectangleShape2D_0bbpv")
+
+[node name="Campfire" type="Area2D" parent="." unique_id=1259185257]
+position = Vector2(0, 500)
+script = ExtResource("1_sixnl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Campfire" unique_id=1556794261]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_nxtc6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Campfire" unique_id=234694912]
+texture_filter = 1
+position = Vector2(0, 5)
+scale = Vector2(5.8958316, 5.895832)
+sprite_frames = SubResource("SpriteFrames_8y7e1")
+frame_progress = 0.35187644
+
+[connection signal="body_entered" from="Campfire" to="Campfire" method="_on_body_entered"]
+[connection signal="body_exited" from="Campfire" to="Campfire" method="_on_body_exited"]

@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cv5vaev8wv44d"]
+
+[ext_resource type="Script" uid="uid://dp72rjnsluboo" path="res://characters/player/player.gd" id="1_jr8aq"]
+[ext_resource type="Texture2D" uid="uid://dvt0hdtj5ivqn" path="res://art/player/icon.svg" id="2_jr8aq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mdl7e"]
+size = Vector2(144, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_goh83"]
+size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qu4a1"]
+size = Vector2(133, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70d11"]
+size = Vector2(20, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cw2d6"]
+size = Vector2(20, 125)
+
+[node name="Player" type="CharacterBody2D" unique_id=1086700576 groups=["Player"]]
+z_index = 1
+collision_mask = 2
+script = ExtResource("1_jr8aq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2005128486]
+offset = Vector2(0, -50)
+zoom = Vector2(2, 2)
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1518122707]
+texture = ExtResource("2_jr8aq")
+
+[node name="LedgeGrabCollider" type="CollisionShape2D" parent="." unique_id=1552709392]
+position = Vector2(0, -65)
+shape = SubResource("RectangleShape2D_mdl7e")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=2036212753]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_goh83")
+
+[node name="WallCheck" type="ShapeCast2D" parent="." unique_id=1259934036]
+position = Vector2(0, -55)
+shape = SubResource("RectangleShape2D_qu4a1")
+target_position = Vector2(0, 105)
+collision_mask = 2
+
+[node name="LeftCheck" type="ShapeCast2D" parent="." unique_id=2016073306]
+position = Vector2(-60, 0)
+shape = SubResource("RectangleShape2D_70d11")
+target_position = Vector2(0, 0)
+collision_mask = 2
+
+[node name="RightCheck" type="ShapeCast2D" parent="." unique_id=824556347]
+position = Vector2(60, 0)
+shape = SubResource("RectangleShape2D_cw2d6")
+target_position = Vector2(0, 0)
+collision_mask = 2
+
+[node name="FloorCheck" type="RayCast2D" parent="." unique_id=758616132]
+target_position = Vector2(0, 76)
+collision_mask = 2
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=1833868428]
+wait_time = 0.1
+one_shot = true
+
+[node name="LedgeTimer" type="Timer" parent="." unique_id=781975192]
+wait_time = 0.2
+one_shot = true
+
+[node name="PushbackTimer" type="Timer" parent="." unique_id=1055558013]
+wait_time = 0.4
+one_shot = true
