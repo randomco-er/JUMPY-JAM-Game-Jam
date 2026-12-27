@@ -17,14 +17,12 @@ const STAMINA_DRAIN: float = 10.0
 var ledge_jump = false
 var current_speed: float = 400.0
 var display_stamina: float = 100.0
-var ready_player = false
 
 # godot built-ins
 func _ready() -> void:
-	pass
+	print(BackpackState.inventory)
 func start_player(toggle: bool):
 	if toggle:
-		ready_player = true
 		print('recieved start game command')
 	
 	
