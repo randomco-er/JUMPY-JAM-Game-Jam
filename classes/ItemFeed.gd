@@ -4,3 +4,4 @@ extends ItemData
 class_name ItemFeed
 
 @export var feed: float
+@export var heals: float

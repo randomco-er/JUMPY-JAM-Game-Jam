@@ -8,7 +8,7 @@ extends RigidBody2D
 # variables
 var item_name: StringName
 var item_icon: Texture2D
-var player_nearby = false
+var within_range = false
 var player_body: CharacterBody2D
 
 # godot built-ins
@@ -16,20 +16,15 @@ func _ready() -> void:
 	# initialize icon, name, and texture
 	item_icon = item_data.icon
 	$Icon.texture = item_icon
-
-func _unhandled_input(event: InputEvent) -> void:
-	if player_nearby and event.is_action_pressed("interact"):
-		var result = BackpackState.add_item(item_data, quantity)
-		quantity = result
-		
-		if result <= 0:
-			queue_free()
+	var size = $Icon.texture.get_size()
+	$Icon.scale = Vector2(64.0 / size.x, 64.0 / size.y)
 
 func _on_detection_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		player_nearby = true
-		player_body = body
+		within_range = true
+		print("in range")
 
 func _on_detection_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		player_nearby = false
+		within_range = false
+		print("not in range")

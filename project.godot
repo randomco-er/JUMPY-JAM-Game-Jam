@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.8", "GL Compatibility")
 BackpackState="*uid://cewewa5x7w6tj"
 PlayerState="*uid://dvh6cq10vjxlw"
 GameState="*uid://csiu7pesuly83"
+HotbarState="*uid://f66voxbtj0b7"
 
 [display]
 
