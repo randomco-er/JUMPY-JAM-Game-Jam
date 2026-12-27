@@ -6,7 +6,6 @@ extends Control
 @onready var healnum = %HealNum
 @onready var trek = %Trek
 @onready var scavenge = %Scavenge
-@onready var inventory = BackpackState.inventory
 
 var feed_items = 0
 var heal_items = 0
@@ -14,20 +13,25 @@ var heal_items = 0
 func _ready() -> void:
 	feedbar.value = PlayerState.hunger
 	healbar.value = PlayerState.health
+	print('before adding steak and bandage')
 	BackpackState.add_item(preload("res://items/feed/steak.tres"), 5)
 	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 3)
 	load_inventory()
-
+	print('end of _ready')
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 	
 func load_inventory():
-	for item in inventory.values():
+	feed_items = 0
+	heal_items = 0
+	
+	for item in BackpackState.inventory.values():
 		if item is ItemFeed:
-			feed_items +=1
-		if item is ItemHeal:
-			heal_items +=1
+			feed_items += 1
+		elif item is ItemHeal:
+			heal_items += 1
+			
 	feednum.text = str(feed_items)
 	healnum.text = str(heal_items)
 	
@@ -45,27 +49,31 @@ func _on_feed_pressed() -> void:
 			PlayerState.hunger_change(25.0)
 			print(PlayerState.hunger, " player HUNGER")
 			feedbar.value += 20 #CHANGE TO FOOD VALUE, 25 IS TEMP
-			feed_items-=1
-			feednum.text = str(feed_items)
-			for index in inventory:
-				var item = inventory[index]
-				if item is ItemFeed:
-					inventory[index] = null
-					return
+			
+			for index in BackpackState.inventory:
+				if BackpackState.inventory[index] is ItemFeed:
+					BackpackState.inventory[index] = null
+					break
+					
+			load_inventory()
 	else:
 		$HealthTimer.paused = false
 			
 
 
 func _on_heal_pressed() -> void:
-	if (healbar.value != 0 or healbar.text != "0") and  healbar.value != 100 and heal_items != 0:
+	if (healbar.value != 0 or healnum.text != "0") and  healbar.value != 100 and heal_items != 0:
 		$HealthTimer.paused = false
 		if PlayerState.health < 100:
 			PlayerState.health_change(20.0)
 			healbar.value += 20 #CHANGE TO HEALTH VALUE, 25 IS TEMP
-			heal_items -=1
-			healnum.text = str(heal_items)
-			print(healbar.value)
+			
+			for index in BackpackState.inventory:
+				if BackpackState.inventory[index] is ItemHeal:
+					BackpackState.inventory[index] = null
+					break
+					
+			load_inventory()
 	else:
 		$HealthTimer.paused = false
 		
