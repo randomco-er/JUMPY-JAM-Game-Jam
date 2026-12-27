@@ -3,26 +3,10 @@
 [ext_resource type="Script" uid="uid://b5unhta204e3v" path="res://scripts/main.gd" id="1_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://bpjausuruomr1" path="res://scenes/Inventory.tscn" id="2_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://b7gsowdfuwtm1" path="res://scenes/Hotbar.tscn" id="3_c01mt"]
+[ext_resource type="PackedScene" uid="uid://y4vinu281l2i" path="res://scenes/Level.tscn" id="3_nxtc6"]
 [ext_resource type="PackedScene" uid="uid://cv5vaev8wv44d" path="res://scenes/Player.tscn" id="3_rarhs"]
 [ext_resource type="Script" uid="uid://dnwchh3w8wyen" path="res://scripts/world_drop_area.gd" id="3_vcsgt"]
-[ext_resource type="Texture2D" uid="uid://bv2t8kpcv8ryt" path="res://art/Sprout Lands - UI Pack - Basic pack/emojis-free/Emoji_Spritesheet_Free.png" id="4_c01mt"]
 [ext_resource type="PackedScene" uid="uid://dagebks3qogln" path="res://scenes/InGameUI.tscn" id="5_vcsgt"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
-size = Vector2(850, 66)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
-size = Vector2(85.5, 637)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0bbpv"]
-size = Vector2(4733, 63)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxtc6"]
-size = Vector2(86, 84)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vcsgt"]
-atlas = ExtResource("4_c01mt")
-region = Rect2(2, 325, 28, 24)
 
 [node name="Main" type="Node2D" unique_id=874594812]
 script = ExtResource("1_vcsgt")
@@ -30,99 +14,7 @@ script = ExtResource("1_vcsgt")
 [node name="Player" parent="." unique_id=48403491 instance=ExtResource("3_rarhs")]
 collision_mask = 2
 
-[node name="Structures" type="Node" parent="." unique_id=1463737952]
-
-[node name="Platform" type="StaticBody2D" parent="Structures" unique_id=1224649487]
-position = Vector2(-4, -29)
-collision_layer = 2
-collision_mask = 5
-metadata/_edit_group_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Structures/Platform" unique_id=2113361914]
-offset_left = 590.0
-offset_top = 382.0
-offset_right = 1440.0
-offset_bottom = 448.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Platform" unique_id=1746189547]
-position = Vector2(1015, 415)
-shape = SubResource("RectangleShape2D_lnu2h")
-
-[node name="Platform2" type="StaticBody2D" parent="Structures" unique_id=828869984]
-position = Vector2(-887, -239)
-collision_layer = 2
-collision_mask = 5
-metadata/_edit_group_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Structures/Platform2" unique_id=405637701]
-offset_left = 590.0
-offset_top = 382.0
-offset_right = 1440.0
-offset_bottom = 448.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Platform2" unique_id=1411964624]
-position = Vector2(1015, 415)
-shape = SubResource("RectangleShape2D_lnu2h")
-
-[node name="Platform3" type="StaticBody2D" parent="Structures" unique_id=1007121152]
-position = Vector2(2111, -433)
-rotation = 1.5707964
-collision_layer = 2
-collision_mask = 5
-metadata/_edit_group_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Structures/Platform3" unique_id=785065112]
-offset_left = 590.0
-offset_top = 382.0
-offset_right = 1440.0
-offset_bottom = 448.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Platform3" unique_id=885968749]
-position = Vector2(1015, 415)
-shape = SubResource("RectangleShape2D_lnu2h")
-
-[node name="Wall" type="StaticBody2D" parent="Structures" unique_id=959211937]
-collision_layer = 2
-collision_mask = 5
-metadata/_edit_group_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Structures/Wall" unique_id=448338657]
-offset_left = -487.0
-offset_top = -36.0
-offset_right = -402.0
-offset_bottom = 597.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Wall" unique_id=585028194]
-position = Vector2(-444.75, 282.5)
-shape = SubResource("RectangleShape2D_yqjtg")
-
-[node name="Ground" type="StaticBody2D" parent="Structures" unique_id=2018289919]
-position = Vector2(0, -26)
-collision_layer = 2
-collision_mask = 5
-metadata/_edit_group_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Structures/Ground" unique_id=1768049415]
-offset_left = -496.0
-offset_top = 576.0
-offset_right = 4238.0
-offset_bottom = 648.0
-color = Color(0.24953648, 0.99999994, 0.30150837, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Ground" unique_id=1459946908]
-position = Vector2(1871.5, 607.5)
-shape = SubResource("RectangleShape2D_0bbpv")
-
-[node name="Campfire(WIP)" type="Area2D" parent="Structures" unique_id=943967947]
-position = Vector2(0, 500)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/Campfire(WIP)" unique_id=1546743944]
-position = Vector2(0, 5)
-shape = SubResource("RectangleShape2D_nxtc6")
-
-[node name="Sprite2D" type="Sprite2D" parent="Structures/Campfire(WIP)" unique_id=194079887]
-scale = Vector2(2.9166665, 2.9166667)
-texture = SubResource("AtlasTexture_vcsgt")
+[node name="Level" parent="." unique_id=1139032425 instance=ExtResource("3_nxtc6")]
 
 [node name="UserInterface" type="CanvasLayer" parent="." unique_id=715308977]
 

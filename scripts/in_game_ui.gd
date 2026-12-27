@@ -49,6 +49,11 @@ func _on_feed_pressed() -> void:
 			feedbar.value += 20 #CHANGE TO FOOD VALUE, 25 IS TEMP
 			feed_items-=1
 			feednum.text = str(feed_items)
+			for index in inventory:
+				var item = inventory[index]
+				if item is ItemFeed:
+					inventory[index] = null
+					return
 	else:
 		$HealthTimer.paused = false
 			
