@@ -5,6 +5,7 @@ extends Panel
 @export var index: int
 
 func _ready() -> void:
+	
 	update_ui()
 	
 func update_ui() -> void:

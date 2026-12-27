@@ -36,6 +36,7 @@ func _ready() -> void:
 	BackpackState.add_item(preload("res://items/heal/med_kit.tres"), 1)
 	
 	ui_instance = UI.instantiate()
+	$HUD.add_child(inventory_instance)
 	$HUD.add_child(ui_instance)
 	
 	GameState.scavenge.connect(start_game_scene)
@@ -52,7 +53,8 @@ func start_game_scene(toggle: bool):
 	ui_instance.queue_free()
 	player_instance = Player.instantiate()
 	level_instance = Level.instantiate()
-	inventory_instance = Inventory.instantiate()
+	stamina_instance = Stamina.instantiate()
+	worlddroparea_instance = WorldDropArea.instantiate()
 	hotbar_instance = Hotbar.instantiate()
 	stamina_instance = Stamina.instantiate()
 	worlddroparea_instance = WorldDropArea.instantiate()
