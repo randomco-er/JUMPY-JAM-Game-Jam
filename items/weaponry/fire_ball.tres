@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Throwable" format=3 uid="uid://bluuk7i5rgbdl"]
+
+[ext_resource type="Texture2D" uid="uid://6d8despv88s2" path="res://art/items/snow_ball.png" id="1_3ntxu"]
+[ext_resource type="Script" uid="uid://hj0m0olqa5k" path="res://classes/Throwables.gd" id="2_7cqfe"]
+
+[resource]
+script = ExtResource("2_7cqfe")
+damage = 15.0
+attack_range = 1000.0
+attack_speed = 1.0
+name = &"Fire Ball"
+icon = ExtResource("1_3ntxu")
+metadata/_custom_type_script = "uid://hj0m0olqa5k"

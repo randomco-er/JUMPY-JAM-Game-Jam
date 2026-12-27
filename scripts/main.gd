@@ -2,6 +2,7 @@ extends Node2D
 	
 func _ready() -> void:
 	BackpackState.add_item(preload("res://items/weaponry/snow_ball.tres"), 2)
+	BackpackState.add_item(preload("res://items/weaponry/fire_ball.tres"), 2)
 	BackpackState.add_item(preload("res://items/stick.tres"), 1)
 	BackpackState.add_item(preload("res://items/consumable/steak.tres"), 1)
 	

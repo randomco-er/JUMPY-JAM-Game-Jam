@@ -31,19 +31,37 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 	icon.hide()
 	return self
 
-func _can_drop_data(_at_position: Vector2, _data: Variant) -> bool:
+func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
+	if data.index == 8:
+		return item == null or item.get_script() == data.item.get_script()
 	return true
+
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	if data.index == 8:
-		BackpackState.add_item(data.item, 1, index)
-		if data.item is Throwable:
-			HotbarState.set_throwable_slot(null)
-		elif data.item is MeleeWeapon:
-			HotbarState.set_melee_slot(null)
-		elif data.item is RangedWeapon:
-			HotbarState.set_ranged_slot(null)
-		data.item = null
+		if item != null and data.item != null and item.get_script() == data.item.get_script():
+			var tmp = item
+			item = data.item
+			data.item = tmp
+			
+			if data.item is Throwable:
+				HotbarState.set_throwable_slot(tmp)
+			elif data.item is MeleeWeapon:
+				HotbarState.set_melee_slot(tmp)
+			elif data.item is RangedWeapon:
+				HotbarState.set_ranged_slot(tmp)
+			
+		else:
+			BackpackState.add_item(data.item, 1, index)
+
+			if data.item is Throwable:
+				HotbarState.set_throwable_slot(null)
+			elif data.item is MeleeWeapon:
+				HotbarState.set_melee_slot(null)
+			elif data.item is RangedWeapon:
+				HotbarState.set_ranged_slot(null)
+
+			data.item = null
 	else:
 		var tmp = item
 		item = data.item

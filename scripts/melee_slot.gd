@@ -35,4 +35,10 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 	return data.item is MeleeWeapon
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
-	pass
+	HotbarState.set_melee_slot(data.item)
+	var tmp = item
+	item = data.item
+	data.item = tmp
+	BackpackState.remove_item(data.index)
+	update_ui()
+	data.update_ui()

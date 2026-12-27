@@ -35,10 +35,14 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 	return data.item is Throwable
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
-	HotbarState.set_throwable_slot(data.item)
 	var tmp = item
 	item = data.item
 	data.item = tmp
-	BackpackState.remove_item(data.index)
+	
+	if data.item == null:
+		BackpackState.remove_item(data.index)
+
+	HotbarState.set_throwable_slot(item)
+
 	update_ui()
 	data.update_ui()

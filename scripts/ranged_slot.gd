@@ -36,7 +36,9 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	HotbarState.set_ranged_slot(data.item)
-	BackpackState.remove_item(data.index)
-	icon.texture = data.icon
+	var tmp = item
 	item = data.item
+	data.item = tmp
+	BackpackState.remove_item(data.index)
 	update_ui()
+	data.update_ui()
