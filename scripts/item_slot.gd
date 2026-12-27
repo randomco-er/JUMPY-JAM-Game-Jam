@@ -8,6 +8,7 @@ func _ready() -> void:
 	update_ui()
 	
 func update_ui() -> void:
+	print(item)
 	if item == null:
 		icon.texture = null
 		tooltip_text = ""

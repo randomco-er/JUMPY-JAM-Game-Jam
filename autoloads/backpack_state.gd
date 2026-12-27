@@ -60,4 +60,5 @@ func remove_item(slot: int) -> bool:
 
 	inventory[slot] = null
 	invChange.emit(inventory)
+	print(inventory)
 	return true

@@ -4,6 +4,8 @@ extends Node
 @export var health: float = 100.0
 @export var hunger: float = 100.0
 
+signal stamina_changed(stamina: float)
+
 '''func damage(amount: float):
 	if amount >= health:
 		health = 0

@@ -12,6 +12,7 @@ name = &"Snow Ball"
 icon = ExtResource("3_7uqmy")
 
 [node name="Inventory" type="Control" unique_id=23899331]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

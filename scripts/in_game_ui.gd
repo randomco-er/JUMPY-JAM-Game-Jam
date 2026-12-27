@@ -19,7 +19,7 @@ func _ready() -> void:
 	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 1)
 	BackpackState.add_item(preload("res://items/heal/med_kit.tres"), 1)
 	load_inventory()
-
+	print('end of _ready')
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
@@ -29,9 +29,10 @@ func load_inventory():
 	heal_items = 0
 	for item in BackpackState.inventory.values():
 		if item is ItemFeed:
-			feed_items +=1
-		if item is ItemHeal:
-			heal_items +=1
+			feed_items += 1
+		elif item is ItemHeal:
+			heal_items += 1
+			
 	feednum.text = str(feed_items)
 	healnum.text = str(heal_items)
 	
