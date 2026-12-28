@@ -8,7 +8,7 @@ const JUMP_SPEED = -400
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var detection: Area2D = $Detection
 @onready var wall_check: RayCast2D = $WallCheck
-@onready var hp : int = 100
+@onready var health : int = 100
 
 var within_range: bool = false
 var within_rangeDAMAGE: bool = false
@@ -18,6 +18,8 @@ func _ready():
 	$DamageTimer.paused = true
 
 func _physics_process(delta: float) -> void:
+	$Control/ProgressBar.value = health
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		sprite.play("falling")
@@ -43,11 +45,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	if within_rangeDAMAGE:
-			print("damage is eligible")
 			$DamageTimer.paused = false
-			print("damage timer is false")
 	else:
-		print("no its not eligible")
 		$DamageTimer.stop()
 		
 	

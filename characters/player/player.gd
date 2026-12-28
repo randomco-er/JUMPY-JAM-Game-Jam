@@ -208,9 +208,9 @@ func _on_throwable_hurt_detected(body: Node, self_instance: RigidBody2D, item_da
 	print(body.name)
 	if body.is_in_group("Player"):
 		PlayerState.health_change(-item_data.damage)
-	elif body.has_meta("health"):
+	elif "Enemy" in body.name:
 		body.health -= item_data.damage
-		
+		print(body.health)
 	if not item_data.retrievable:
 		self_instance.queue_free()
 	hurtbox_instance.queue_free()
