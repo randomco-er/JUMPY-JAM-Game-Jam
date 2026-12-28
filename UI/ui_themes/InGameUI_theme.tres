@@ -1,0 +1,56 @@
+[gd_resource type="Theme" format=3 uid="uid://t2ldksbcehbk"]
+
+[ext_resource type="FontFile" uid="uid://b2e2a7v0bsja8" path="res://art/fonts/Silkscreen-Regular.ttf" id="1_amlv4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ykpjt"]
+bg_color = Color(0.49, 0.49, 0.49, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v2r2l"]
+bg_color = Color(0.65, 0.65, 0.65, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.6469123, 0.61888754, 0.4330456, 0.5764706)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_isqu3"]
+bg_color = Color(0.54, 0.54, 0.54, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.078431375)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ldle"]
+bg_color = Color(0.49, 0.49, 0.49, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jex0t"]
+bg_color = Color(0.49, 0.49, 0.49, 1)
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 20
+shadow_color = Color(0, 0, 0, 0.078431375)
+shadow_size = 12
+
+[resource]
+default_font = ExtResource("1_amlv4")
+default_font_size = 90
+Button/styles/disabled = SubResource("StyleBoxFlat_ykpjt")
+Button/styles/hover = SubResource("StyleBoxFlat_v2r2l")
+Button/styles/normal = SubResource("StyleBoxFlat_isqu3")
+Button/styles/pressed = SubResource("StyleBoxFlat_5ldle")
+Label/styles/normal = SubResource("StyleBoxFlat_jex0t")
