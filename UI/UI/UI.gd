@@ -162,5 +162,4 @@ func _on_journey_timer_timeout() -> void:
 	GameState.progress +=1
 	trek_distance += 1
 	progress.value +=1
-	const DEATH_MESSAGE = preload("uid://b8rp71r6vu5gv")
 	

@@ -66,6 +66,7 @@ func DEATH(_health, text):
 		PlayerState.health = 100
 		PlayerState.hunger = 100
 		GameState.progress = 0
+		GameState.just_scavenged = false
 		
 		var instance = DEATH_MESSAGE.instantiate()
 		instance.get_node("Label").text = text
