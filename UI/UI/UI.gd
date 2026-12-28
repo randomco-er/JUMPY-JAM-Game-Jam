@@ -19,6 +19,7 @@ var heal_items = 0
 var player_speed = PlayerState.player_speed
 var trek_distance = 0
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	feedbar.value = PlayerState.hunger

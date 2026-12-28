@@ -9,7 +9,6 @@ const Inventory: PackedScene = preload("res://UI/inventory/Inventory.tscn")
 
 
 const Player: PackedScene = preload("res://characters/player/Player.tscn")
-const Level: PackedScene = preload("res://game/level/Level.tscn")
 const Stamina: PackedScene = preload("res://UI/UI/status/stamina/stamina_label.tscn")
 const Health : PackedScene = preload("res://UI/UI/status/health/health_label.tscn")
 
@@ -27,7 +26,8 @@ var player_instance: Node = null
 var stamina_instance: Node = null
 var health_instance: Node = null
 
-
+var scene_dir = "res://game/level/levels/"
+var levels = DirAccess.get_files_at("res://game/level/levels/")
 
 # godot built ins
 func _ready() -> void:	
@@ -89,7 +89,7 @@ func start_game_scene(toggle: bool):
 	PlayerState.health_changed.connect(_on_player_health_changed)
 	ui_instance.queue_free()
 	player_instance = Player.instantiate()
-	level_instance = Level.instantiate()
+	level_instance = load(scene_dir.path_join(levels[randi_range(0, levels.size() - 1)])).instantiate()
 	stamina_instance = Stamina.instantiate()
 	health_instance = Health.instantiate()
 	worlddroparea_instance = WorldDropArea.instantiate()
