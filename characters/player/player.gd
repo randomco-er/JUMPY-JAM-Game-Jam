@@ -136,7 +136,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			await get_tree().physics_frame
 
 			var player_shape: CollisionShape2D = $Collider
-			var player_rect = player_shape.shape as RectangleShape2D
+			var player_rect = player_shape.shape
 			if player_rect == null:
 				return
 
@@ -155,7 +155,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				query.exclude = [get_rid()]
 
 				var hit = space_state.intersect_ray(query)
-				while not hit.is_empty() and hit.collider.is_in_group("RaycastSkip"):
+				while not hit.is_empty() and hit.collider.is_in_group("Object"):
 					query.exclude.append(hit.rid)
 					hit = space_state.intersect_ray(query)
 
@@ -172,7 +172,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			hurtbox_instance.global_position = best_hit.position
 
 			var collider: CollisionShape2D = hurtbox_instance.get_node("Collider")
-			var rectangle = collider.shape.duplicate() as RectangleShape2D
+			var rectangle = collider.shape.duplicate()
 			rectangle.size = Vector2.ONE * current_selected_item.attack_range
 			collider.shape = rectangle
 
