@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://jijj4bcwtojs"]
 
 [ext_resource type="Script" uid="uid://dxuuwtcjohaw7" path="res://game/level/campfire/campfire.gd" id="1_sixnl"]
-[ext_resource type="Texture2D" uid="uid://dcmwse3utj7ng" path="res://art/assets/campfire_tilesheet.png" id="2_gygjc"]
+[ext_resource type="Texture2D" uid="uid://dcmwse3utj7ng" path="res://art/assets/spritesheets/campfire_spritesheet.png" id="2_gygjc"]
 [ext_resource type="Texture2D" uid="uid://cabqdvdhb71vs" path="res://art/assets/tilesets/tilemap.png" id="3_gygjc"]
 [ext_resource type="PackedScene" uid="uid://c0sxtg35ginqy" path="res://game/level/crate/Crate.tscn" id="4_efkba"]
 [ext_resource type="Script" uid="uid://depqnyukkgqhv" path="res://classes/ItemData.gd" id="5_o2m4a"]

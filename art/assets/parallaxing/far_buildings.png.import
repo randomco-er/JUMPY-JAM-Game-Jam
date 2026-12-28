@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7ffoji8nt6th"
-path="res://.godot/imported/floor.png-45d139b7c22e0e5744dc1e3d74924e5a.ctex"
+uid="uid://c08p7qcyl3ncr"
+path="res://.godot/imported/far_buildings.png-7b508c8b7734b3ebbc6b7c8780d671bc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/assets/floor.png"
-dest_files=["res://.godot/imported/floor.png-45d139b7c22e0e5744dc1e3d74924e5a.ctex"]
+source_file="res://art/assets/parallaxing/far_buildings.png"
+dest_files=["res://.godot/imported/far_buildings.png-7b508c8b7734b3ebbc6b7c8780d671bc.ctex"]
 
 [params]
 

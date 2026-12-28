@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://doroheenwgy3f"
-path="res://.godot/imported/crate_spritesheet.png-561f9a1053dbb96c45ef6e8c3c30bc35.ctex"
+uid="uid://dcmwse3utj7ng"
+path="res://.godot/imported/campfire_spritesheet.png-53a9554fd342f1c571ea7bf6eeec781c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/assets/crate_spritesheet.png"
-dest_files=["res://.godot/imported/crate_spritesheet.png-561f9a1053dbb96c45ef6e8c3c30bc35.ctex"]
+source_file="res://art/assets/spritesheets/campfire_spritesheet.png"
+dest_files=["res://.godot/imported/campfire_spritesheet.png-53a9554fd342f1c571ea7bf6eeec781c.ctex"]
 
 [params]
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c0sxtg35ginqy"]
 
 [ext_resource type="Script" uid="uid://dihu40rd1l4wn" path="res://game/level/crate/crate.gd" id="1_77ueb"]
-[ext_resource type="Texture2D" uid="uid://doroheenwgy3f" path="res://art/assets/crate_spritesheet.png" id="2_77ueb"]
+[ext_resource type="Texture2D" uid="uid://doroheenwgy3f" path="res://art/assets/spritesheets/crate_spritesheet.png" id="2_77ueb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_77ueb"]
 size = Vector2(48, 16)
