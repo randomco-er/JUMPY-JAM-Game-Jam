@@ -11,6 +11,7 @@ const Inventory: PackedScene = preload("res://UI/inventory/Inventory.tscn")
 const Player: PackedScene = preload("res://characters/player/Player.tscn")
 const Stamina: PackedScene = preload("res://UI/UI/status/stamina/stamina_label.tscn")
 const Health : PackedScene = preload("res://UI/UI/status/health/health_label.tscn")
+const DEATH_MESSAGE = preload("uid://b8rp71r6vu5gv")
 
 
 var mainmenu_instance: Node = null
@@ -45,15 +46,37 @@ func _ready() -> void:
 	GameState.scavenge.connect(start_game_scene)
 	GameState.start_ui.connect(start_ui)
 	GameState.main_menu.connect(start_main_menu)
-
-	# instantiate items
+	
+	PlayerState.health_changed.connect(DEATH)
+	
+func DEATH(_health):
+	if PlayerState.get_health() <= 0:
+		
+		for child in get_children():
+			if child.name == "HUD":
+				for HUD_child in child.get_children():
+					HUD_child.queue_free()
+				continue
+			child.queue_free()
+		for i in range(8):
+			BackpackState.remove_item(i)
+		PlayerState.health = 100
+		PlayerState.hunger = 100
+		GameState.progress = 0
+		
+		var instance = DEATH_MESSAGE.instantiate()
+		$HUD.add_child(instance)
+		await get_tree().create_timer(3).timeout
+		instance.queue_free()
+		_ready()
 	
 # links to stamina changed signal, see player.gd
 func _on_player_stamina_changed(stamina: int) -> void:
 	stamina_instance.get_node("Label").text = "Stamina: " + str(stamina)
 	
 func _on_player_health_changed(health:int):
-	health_instance.get_node("Label").text = "Health: " + str(health)	
+	if health_instance:
+		health_instance.get_node("Label").text = "Health: " + str(health)	
 	
 func start_main_menu(toggle: bool):
 	print('Main recieved the main menu command! starting main menu...')
