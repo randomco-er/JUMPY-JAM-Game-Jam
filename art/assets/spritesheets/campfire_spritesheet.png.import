@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7ffoji8nt6th"
-path="res://.godot/imported/floor.png-45d139b7c22e0e5744dc1e3d74924e5a.ctex"
+uid="uid://dcmwse3utj7ng"
+path="res://.godot/imported/campfire_spritesheet.png-53a9554fd342f1c571ea7bf6eeec781c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/assets/floor.png"
-dest_files=["res://.godot/imported/floor.png-45d139b7c22e0e5744dc1e3d74924e5a.ctex"]
+source_file="res://art/assets/spritesheets/campfire_spritesheet.png"
+dest_files=["res://.godot/imported/campfire_spritesheet.png-53a9554fd342f1c571ea7bf6eeec781c.ctex"]
 
 [params]
 

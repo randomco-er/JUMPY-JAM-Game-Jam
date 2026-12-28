@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxa2o5ljob0n"
-path="res://.godot/imported/overhang.png-0ea8625fe0627e2437ed0ca2dae8c01f.ctex"
+uid="uid://c08p7qcyl3ncr"
+path="res://.godot/imported/far_buildings.png-7b508c8b7734b3ebbc6b7c8780d671bc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/assets/overhang.png"
-dest_files=["res://.godot/imported/overhang.png-0ea8625fe0627e2437ed0ca2dae8c01f.ctex"]
+source_file="res://art/assets/parallaxing/far_buildings.png"
+dest_files=["res://.godot/imported/far_buildings.png-7b508c8b7734b3ebbc6b7c8780d671bc.ctex"]
 
 [params]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cv5vaev8wv44d"]
 
-[ext_resource type="Script" uid="uid://dp72rjnsluboo" path="res://characters/player/player.gd" id="1_jr8aq"]
+[ext_resource type="Script" uid="uid://dp72rjnsluboo" path="res://art/items/consumable/player.gd" id="1_jr8aq"]
 [ext_resource type="Texture2D" uid="uid://be6vnm247lntd" path="res://art/player/walk.png" id="2_ibj0t"]
 [ext_resource type="Texture2D" uid="uid://4trofuj06153" path="res://art/player/idle.png" id="2_jr8aq"]
 [ext_resource type="Texture2D" uid="uid://cquin76udjnuv" path="res://art/player/jump.png" id="4_xoccb"]
