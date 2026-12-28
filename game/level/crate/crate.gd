@@ -28,11 +28,12 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not within_range and not opened:
+	if not within_range or opened:
 		return
 		
 	if event.is_action_pressed("interact"):
 		sprite.play("open")
+		opened = true
 		
 func _on_sprite_animation_finished() -> void:
 	before_item_spew.start()
@@ -45,18 +46,16 @@ func _on_sprite_animation_finished() -> void:
 		var instance = BASE_ITEM.instantiate()
 		instance.item_data = item
 		
-		instance.position = position + Vector2(0, 40)
+		instance.position = position + Vector2(0, -40)
 		instance.linear_velocity = Vector2(randf_range(-250, 250), -500)
 		instance.angular_velocity = randi_range(-15, 15)
 
 		get_parent().add_child(instance)
-		contains.erase(item)
 		item_delay.start()
 		
+	contains.resize(0)
 	before_item_spew.start()
 	await before_item_spew.timeout
-		
-	opened = true
 		
 	if randi_range(0, 100) == 69:
 		tween = create_tween()

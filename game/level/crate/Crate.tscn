@@ -1,62 +1,30 @@
 [gd_scene format=3 uid="uid://c0sxtg35ginqy"]
 
 [ext_resource type="Script" uid="uid://dihu40rd1l4wn" path="res://game/level/crate/crate.gd" id="1_77ueb"]
-[ext_resource type="Texture2D" uid="uid://dcmwse3utj7ng" path="res://art/assets/campfire_tilesheet.png" id="1_dschb"]
+[ext_resource type="Texture2D" uid="uid://doroheenwgy3f" path="res://art/assets/crate_spritesheet.png" id="2_77ueb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_77ueb"]
 size = Vector2(48, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0lkbo"]
-atlas = ExtResource("1_dschb")
-region = Rect2(0, 0, 32, 16)
+atlas = ExtResource("2_77ueb")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8exbu"]
-atlas = ExtResource("1_dschb")
-region = Rect2(32, 0, 32, 16)
+atlas = ExtResource("2_77ueb")
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jwysm"]
-atlas = ExtResource("1_dschb")
-region = Rect2(64, 0, 32, 16)
+atlas = ExtResource("2_77ueb")
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j2w1l"]
-atlas = ExtResource("1_dschb")
-region = Rect2(96, 0, 32, 16)
+atlas = ExtResource("2_77ueb")
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u1u2f"]
-atlas = ExtResource("1_dschb")
-region = Rect2(128, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wxmld"]
-atlas = ExtResource("1_dschb")
-region = Rect2(160, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_laj6m"]
-atlas = ExtResource("1_dschb")
-region = Rect2(192, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7gheg"]
-atlas = ExtResource("1_dschb")
-region = Rect2(224, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_clgey"]
-atlas = ExtResource("1_dschb")
-region = Rect2(256, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5iyn4"]
-atlas = ExtResource("1_dschb")
-region = Rect2(288, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_usc3g"]
-atlas = ExtResource("1_dschb")
-region = Rect2(320, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x0fx1"]
-atlas = ExtResource("1_dschb")
-region = Rect2(352, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7ekrf"]
-atlas = ExtResource("1_dschb")
-region = Rect2(384, 0, 32, 16)
+atlas = ExtResource("2_77ueb")
+region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gqey4"]
 animations = [{
@@ -75,34 +43,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_u1u2f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wxmld")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_laj6m")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7gheg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_clgey")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5iyn4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_usc3g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x0fx1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7ekrf")
 }],
 "loop": 0,
 "name": &"open",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [node name="Crate" type="Node2D" unique_id=1467434586]
@@ -115,6 +59,7 @@ metadata/_edit_group_ = true
 shape = SubResource("RectangleShape2D_77ueb")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=820485796]
+position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_gqey4")
 animation = &"open"
 
