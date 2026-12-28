@@ -6,6 +6,10 @@ extends Panel
 
 func _ready() -> void:
 	update_ui()
+	HotbarState.hotbar_changed.connect(_on_hotbar_changed)
+	
+func _on_hotbar_changed():
+	update_ui()
 	
 func update_ui() -> void:
 	if HotbarState.hotbar["melee_weapon"] == null:

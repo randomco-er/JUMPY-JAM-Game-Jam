@@ -3,6 +3,9 @@ extends CharacterBody2D
 # constants
 const MAX_STAMINA: float = 100.0
 const STAMINA_DRAIN: float = 10.0
+const BASE_ITEM = preload("uid://b1rogiwbn7btr")
+const HURTBOX = preload("uid://dpmxgl71g1bhn")
+@onready var melee_weapon_cooldown: Timer = $MeleeWeaponCooldown
 
 # export vars
 @export var walk_speed: float = 250.0
@@ -87,3 +90,73 @@ func can_jump():
 		return true
 	return false
 	
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		var current_selected_item: ItemData = PlayerState.equipped_item
+		if current_selected_item == null:
+			return
+		
+		if current_selected_item is Throwable:
+			HotbarState.set_throwable_slot(null)
+			PlayerState.equipped_item = null
+			var instance: RigidBody2D = BASE_ITEM.instantiate()
+			instance.item_data = current_selected_item
+			instance.position = position + Vector2(50 * facing, 0)
+			instance.linear_velocity = Vector2(500 * facing, -500)
+			instance.angular_velocity = randi_range(-15, 15)
+			instance.get_node("Area2D").body_entered.connect(_on_throwable_body_entered.bind(instance, current_selected_item))
+			get_parent().add_child(instance)
+			
+		if current_selected_item is MeleeWeapon:
+			if not melee_weapon_cooldown.is_stopped():
+				return
+				
+			melee_weapon_cooldown.wait_time = (1 / current_selected_item.attack_speed)
+			melee_weapon_cooldown.start()
+			
+			var hurtbox_instance = HURTBOX.instantiate()
+			hurtbox_instance.position = position + Vector2(current_selected_item.attack_range, 0)
+			
+			var hurtbox_collider = hurtbox_instance.get_node("Collider")
+			var rectangle = hurtbox_collider.shape.duplicate() as RectangleShape2D
+			rectangle.size = Vector2.ONE * current_selected_item.attack_range
+			hurtbox_collider.shape = rectangle
+			
+			
+			hurtbox_instance.body_entered.connect(_on_melee_hurt_detected.bind(current_selected_item, hurtbox_instance))
+			get_parent().add_child(hurtbox_instance)
+			
+		if current_selected_item is RangedWeapon:
+			print("holy shit it's a gun")
+
+func _on_melee_hurt_detected(body: Node, item_data: MeleeWeapon, hurtbox_instance: Area2D):
+	if body.is_in_group("Player"):
+		return
+	elif body.has_meta("health"):
+		body.health -= item_data.damage
+	hurtbox_instance.queue_free()
+
+func _on_throwable_body_entered(body: Node, self_instance: RigidBody2D, item_data: Throwable) -> void:
+	if body.is_in_group("Player"):
+		return
+	
+	var hurtbox_instance = HURTBOX.instantiate()
+	hurtbox_instance.position = self_instance.position
+	
+	var hurtbox_collider = hurtbox_instance.get_node("Collider")
+	var rectangle = hurtbox_collider.shape.duplicate() as RectangleShape2D
+	rectangle.size = Vector2.ONE * item_data.blast_radius * 2.0
+	hurtbox_collider.shape = rectangle
+	
+	hurtbox_instance.body_entered.connect(_on_throwable_hurt_detected.bind(self_instance, item_data, hurtbox_instance))
+	get_parent().call_deferred("add_child", hurtbox_instance)
+
+func _on_throwable_hurt_detected(body: Node, self_instance: RigidBody2D, item_data: Throwable, hurtbox_instance: Area2D):
+	if body.is_in_group("Player"):
+		PlayerState.health_change(-item_data.damage)
+	elif body.has_meta("health"):
+		body.health -= item_data.damage
+		
+	if not item_data.retrievable:
+		self_instance.queue_free()
+	hurtbox_instance.queue_free()

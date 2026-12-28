@@ -1,4 +1,5 @@
 extends Node
+signal hotbar_changed
 
 @export var hotbar: Dictionary = {
 	"ranged_weapon": null,
@@ -17,9 +18,12 @@ func get_throwable_slot():
 
 func set_ranged_slot(item: RangedWeapon):
 	hotbar["ranged_weapon"] = item
+	hotbar_changed.emit()
 
 func set_melee_slot(item: MeleeWeapon):
 	hotbar["melee_weapon"] = item
+	hotbar_changed.emit()
 	
 func set_throwable_slot(item: Throwable):
 	hotbar["throwable_weapon"] = item
+	hotbar_changed.emit()

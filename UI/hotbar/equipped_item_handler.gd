@@ -11,14 +11,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			if not ranged_slot == null:
 				PlayerState.equipped_item = HotbarState.get_ranged_slot()
+				
 	if event.is_action_pressed("equip_melee"):
 		if PlayerState.equipped_item == melee_slot or melee_slot == null:
 			PlayerState.equipped_item = null
 		else:
 			if not melee_slot == null:
 				PlayerState.equipped_item = HotbarState.get_melee_slot()
+				
 	if event.is_action_pressed("equip_throwable"):
-		if PlayerState.equipped_item == throwable_slot or melee_slot == null:
+		if PlayerState.equipped_item == throwable_slot or throwable_slot == null:
 			PlayerState.equipped_item = null
 		else:
 			if not throwable_slot == null:
