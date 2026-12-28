@@ -45,8 +45,23 @@ func _ready() -> void:
 	GameState.scavenge.connect(start_game_scene)
 	GameState.start_ui.connect(start_ui)
 	GameState.main_menu.connect(start_main_menu)
-
-	# instantiate items
+	
+	PlayerState.health_changed.connect(DEATH)
+	
+func DEATH(health):
+	if PlayerState.get_health() <= 0:
+		
+		for child in get_children():
+			if child.name == "HUD":
+				for HUD_child in child.get_children():
+					HUD_child.queue_free()
+				continue
+			child.queue_free()
+		for i in range(8):
+			BackpackState.remove_item(i)
+		PlayerState.health = 100
+		await get_tree().create_timer(3).timeout
+		_ready()
 	
 # links to stamina changed signal, see player.gd
 func _on_player_stamina_changed(stamina: int) -> void:
