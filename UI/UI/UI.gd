@@ -7,6 +7,7 @@ extends Control
 @onready var trek = %Trek
 @onready var progress = %ProgressBar
 @onready var scavenge = %Scavenge
+@onready var player = %Player
 
 var feed_items = 0
 var heal_items = 0
@@ -16,6 +17,7 @@ func _ready() -> void:
 	healbar.value = PlayerState.health
 	progress.value = GameState.progress
 	load_inventory()
+	player.play('idle') #change this to sit or sum idk
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
@@ -94,6 +96,7 @@ func _on_trek_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		trek.text = "stop?"
 		scavenge.disabled = true
+		player.play('huss')
 		if $JourneyTimer.is_stopped():
 			$JourneyTimer.start()
 		else:
@@ -109,6 +112,7 @@ func _on_trek_toggled(toggled_on: bool) -> void:
 	else:
 		trek.text = "trek?"
 		scavenge.disabled = false
+		player.play('idle') #change this to sit or sum
 		$JourneyTimer.paused = true
 		$HungerTimer.paused = true
 		$HealthTimer.paused = true
