@@ -18,10 +18,11 @@ func update_ui() -> void:
 		item = null
 		return
 
-	icon.texture = HotbarState.hotbar["ranged_weapon"].icon
+	item = HotbarState.hotbar["ranged_weapon"]
+	icon.texture = item.icon
 	icon.show()
-	tooltip_text = HotbarState.hotbar["ranged_weapon"].name
-
+	tooltip_text = item.name
+	
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	if not item:
 		return
