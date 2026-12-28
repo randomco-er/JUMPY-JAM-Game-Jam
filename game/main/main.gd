@@ -49,7 +49,7 @@ func _ready() -> void:
 	
 	PlayerState.health_changed.connect(DEATH)
 	
-func DEATH(health):
+func DEATH(_health):
 	if PlayerState.get_health() <= 0:
 		
 		for child in get_children():
@@ -61,6 +61,8 @@ func DEATH(health):
 		for i in range(8):
 			BackpackState.remove_item(i)
 		PlayerState.health = 100
+		PlayerState.hunger = 100
+		GameState.progress = 0
 		
 		var instance = DEATH_MESSAGE.instantiate()
 		$HUD.add_child(instance)
@@ -73,7 +75,8 @@ func _on_player_stamina_changed(stamina: int) -> void:
 	stamina_instance.get_node("Label").text = "Stamina: " + str(stamina)
 	
 func _on_player_health_changed(health:int):
-	health_instance.get_node("Label").text = "Health: " + str(health)	
+	if health_instance:
+		health_instance.get_node("Label").text = "Health: " + str(health)	
 	
 func start_main_menu(toggle: bool):
 	print('Main recieved the main menu command! starting main menu...')
