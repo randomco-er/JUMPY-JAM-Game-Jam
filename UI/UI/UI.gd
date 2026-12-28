@@ -17,6 +17,7 @@ extends Control
 var feed_items = 0
 var heal_items = 0
 var player_speed = PlayerState.player_speed
+var trek_distance = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -31,15 +32,16 @@ func _ready() -> void:
 	ground.scroll_offset = GameState.parallax_layers[3]
 	
 	player.play('idle') #change this to sit or sum idk
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	if GameState.just_scavenged:
+		scavenge.disabled = true
 	
 func load_inventory():
 	feed_items = 0
 	heal_items = 0
 	for item in BackpackState.inventory.values():
 		if item is ItemFeed:
+		
+		
 			feed_items += 1
 		elif item is ItemHeal:
 			heal_items += 1
@@ -50,6 +52,8 @@ func load_inventory():
 func _on_scavenge_pressed() -> void:
 	print('scavenge button pressed')
 	GameState.scavenge.emit(true)
+	GameState.just_scavenged = true
+	trek_distance = 0
 	$JourneyTimer.stop()
 	$HealthTimer.stop()
 	$HungerTimer.stop()
@@ -61,6 +65,8 @@ func _on_feed_pressed() -> void:
 	if (feedbar.value != 0 or feednum.text != "0") and feedbar.value != 100 and feed_items != 0:
 		$HealthTimer.paused = true
 		if PlayerState.hunger < 100:
+		
+		
 			PlayerState.hunger_change(25.0)
 			feedbar.value += 25 #CHANGE TO FOOD VALUE, 25 IS TEMP
 			
@@ -107,6 +113,7 @@ func _on_health_timer_timeout() -> void:
 
 func _on_trek_toggled(toggled_on: bool) -> void:
 	if toggled_on:
+		GameState.just_scavenged = false
 		overhang.autoscroll.x = -0.5 * player_speed
 		farbuilding.autoscroll.x = -3 * player_speed
 		closebuilding.autoscroll.x = -20 * player_speed
@@ -135,15 +142,15 @@ func _on_trek_toggled(toggled_on: bool) -> void:
 			ground.scroll_offset
 		]
 		
-		
-		
 		overhang.autoscroll.x = 0
 		farbuilding.autoscroll.x = 0
 		closebuilding.autoscroll.x = 0
 		ground.autoscroll.x = 0
 		
 		trek.text = "trek?"
-		scavenge.disabled = false
+		if trek_distance >= 5:
+			scavenge.disabled = false
+			
 		player.play('idle') #change this to sit or sum
 		$JourneyTimer.paused = true
 		$HungerTimer.paused = true
@@ -152,6 +159,7 @@ func _on_trek_toggled(toggled_on: bool) -> void:
 
 func _on_journey_timer_timeout() -> void:
 	GameState.progress +=1
+	trek_distance += 1
 	progress.value +=1
 	
 	

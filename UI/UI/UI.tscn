@@ -2,11 +2,11 @@
 
 [ext_resource type="FontFile" uid="uid://b2e2a7v0bsja8" path="res://art/fonts/Silkscreen-Regular.ttf" id="1_ge3uj"]
 [ext_resource type="Script" uid="uid://dh0qfchthba6v" path="res://UI/UI/UI.gd" id="2_bfe3a"]
-[ext_resource type="Texture2D" uid="uid://b65ku5wu8jsc3" path="res://art/assets/close_buildings.png" id="3_bfe3a"]
-[ext_resource type="Texture2D" uid="uid://bxa2o5ljob0n" path="res://art/assets/overhang.png" id="3_nf6p0"]
-[ext_resource type="Texture2D" uid="uid://7ffoji8nt6th" path="res://art/assets/floor.png" id="4_6bpdc"]
+[ext_resource type="Texture2D" uid="uid://b65ku5wu8jsc3" path="res://art/assets/parallaxing/close_buildings.png" id="3_bfe3a"]
+[ext_resource type="Texture2D" uid="uid://bxa2o5ljob0n" path="res://art/assets/parallaxing/overhang.png" id="3_nf6p0"]
+[ext_resource type="Texture2D" uid="uid://7ffoji8nt6th" path="res://art/assets/parallaxing/floor.png" id="4_6bpdc"]
 [ext_resource type="Texture2D" uid="uid://be6vnm247lntd" path="res://art/player/walk.png" id="4_855k3"]
-[ext_resource type="Texture2D" uid="uid://c08p7qcyl3ncr" path="res://art/assets/far_buildings.png" id="4_om6lc"]
+[ext_resource type="Texture2D" uid="uid://c08p7qcyl3ncr" path="res://art/assets/parallaxing/far_buildings.png" id="4_om6lc"]
 [ext_resource type="Texture2D" uid="uid://4trofuj06153" path="res://art/player/idle.png" id="4_ou4wr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ykpjt"]
