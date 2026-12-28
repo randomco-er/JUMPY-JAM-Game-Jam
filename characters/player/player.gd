@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 			stamina = max(0.0, stamina - STAMINA_DRAIN * delta)
 			display_stamina = stamina
 			PlayerState.stamina_changed.emit(display_stamina) # emit after stamina change
-			$Sprite.play("huss")
+			$Sprite.play("huss", 2.0)
 		else:
 			if is_on_floor():
 				current_speed = walk_speed # same as sprint_speed, just walk speed attribute
