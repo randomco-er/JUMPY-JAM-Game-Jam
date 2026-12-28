@@ -9,6 +9,7 @@ const JUMP_SPEED = -400
 @onready var detection: Area2D = $Detection
 
 var within_range: bool = false
+var facing = 1
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -18,7 +19,9 @@ func _physics_process(delta: float) -> void:
 		sprite.play("idle")
 		
 	var direction := (player.global_position - global_position).normalized() as Vector2
-	var facing := direction.x
+	if player_in_view(facing):
+		facing = direction.x
+	
 	if direction and within_range and player_in_view(facing):
 		pass # do the shooting when he gets there
 		
