@@ -32,11 +32,8 @@ var levels = DirAccess.get_files_at("res://game/level/levels/")
 
 # godot built ins
 func _ready() -> void:	
-	BackpackState.add_item(preload("res://items/feed/mre.tres"), 2)
-	BackpackState.add_item(preload("res://items/weaponry/melee/stick.tres"), 2)
-	BackpackState.add_item(preload("res://items/weaponry/throwable/snow_ball.tres"), 2)
+	BackpackState.add_item(preload("res://items/feed/mre.tres"), 1)
 	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 1)
-	BackpackState.add_item(preload("res://items/weaponry/ranged/gun.tres"), 1)
 	
 	mainmenu_instance = MainMenu.instantiate()
 	
@@ -65,6 +62,9 @@ func DEATH(_health, text):
 			BackpackState.remove_item(i)
 		PlayerState.health = 100
 		PlayerState.hunger = 100
+		HotbarState.set_melee_slot(null)
+		HotbarState.set_ranged_slot(null)
+		HotbarState.set_throwable_slot(null)
 		GameState.progress = 0
 		GameState.just_scavenged = false
 		

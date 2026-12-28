@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_wgao6")
-damage = 5.0
+damage = 15.0
 attack_range = 50.0
 attack_speed = 2.0
 name = &"Stick"

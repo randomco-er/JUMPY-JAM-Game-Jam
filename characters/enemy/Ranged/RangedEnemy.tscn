@@ -189,6 +189,7 @@ mouse_filter = 2
 theme_override_fonts/font = ExtResource("5_l5bdu")
 theme_override_styles/fill = SubResource("StyleBoxFlat_l5bdu")
 show_percentage = false
+
 [node name="ShootCooldown" type="Timer" parent="." unique_id=1558604321]
 wait_time = 2.0
 one_shot = true

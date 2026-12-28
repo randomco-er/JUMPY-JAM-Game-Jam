@@ -111,55 +111,56 @@ func _on_health_timer_timeout() -> void:
 		PlayerState.health_change(-15)
 		healbar.value-= 15
 
-
-func _on_trek_toggled(toggled_on: bool) -> void:
-	if toggled_on:
-		GameState.just_scavenged = false
-		overhang.autoscroll.x = -0.5 * player_speed
-		farbuilding.autoscroll.x = -3 * player_speed
-		closebuilding.autoscroll.x = -20 * player_speed
-		ground.autoscroll.x = -50 * player_speed
-		
-		trek.text = "stop?"
-		scavenge.disabled = true
-		player.play('huss')
-		if $JourneyTimer.is_stopped():
-			$JourneyTimer.start()
-		else:
-			$JourneyTimer.paused = false
-			
-		
-		if $HungerTimer.is_stopped():
-			$HungerTimer.start()
-			$HealthTimer.start()
-			$HealthTimer.paused = true
-		else:
-			$HungerTimer.paused = false	
+func _on_trek_pressed() -> void:
+	GameState.just_scavenged = false
+	overhang.autoscroll.x = -0.5 * player_speed
+	farbuilding.autoscroll.x = -3 * player_speed
+	closebuilding.autoscroll.x = -20 * player_speed
+	ground.autoscroll.x = -50 * player_speed
+	
+	trek.text = "moving..."
+	trek.disabled = true
+	scavenge.disabled = true
+	player.play('huss')
+	if $JourneyTimer.is_stopped():
+		$JourneyTimer.start()
 	else:
-		GameState.parallax_layers = [
-			overhang.scroll_offset,
-			farbuilding.scroll_offset,
-			closebuilding.scroll_offset,
-			ground.scroll_offset
-		]
+		$JourneyTimer.paused = false
 		
-		overhang.autoscroll.x = 0
-		farbuilding.autoscroll.x = 0
-		closebuilding.autoscroll.x = 0
-		ground.autoscroll.x = 0
-		
-		trek.text = "trek?"
-		if trek_distance >= 5:
-			scavenge.disabled = false
-			
-		player.play('idle') #change this to sit or sum
-		$JourneyTimer.paused = true
-		$HungerTimer.paused = true
+	if $HungerTimer.is_stopped():
+		$HungerTimer.start()
+		$HealthTimer.start()
 		$HealthTimer.paused = true
+	else:
+		$HungerTimer.paused = false	
 
+	var next_progress := GameState.progress + 5
+	while GameState.progress != next_progress:
+		await get_tree().process_frame
+
+	GameState.parallax_layers = [
+		overhang.scroll_offset,
+		farbuilding.scroll_offset,
+		closebuilding.scroll_offset,
+		ground.scroll_offset
+	]
+	
+	overhang.autoscroll.x = 0
+	farbuilding.autoscroll.x = 0
+	closebuilding.autoscroll.x = 0
+	ground.autoscroll.x = 0
+	
+	trek.text = "trek?"
+	trek.disabled = false
+	if trek_distance >= 5:
+		scavenge.disabled = false
+		
+	player.play('idle') #change this to sit or sum
+	$JourneyTimer.paused = true
+	$HungerTimer.paused = true
+	$HealthTimer.paused = true
 
 func _on_journey_timer_timeout() -> void:
 	GameState.progress +=1
 	trek_distance += 1
 	progress.value +=1
-	
