@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b1rogiwbn7btr"]
 
 [ext_resource type="Script" uid="uid://cp3mtuqv12lyq" path="res://game/baseitem/base_item.gd" id="1_1ti1l"]
-[ext_resource type="Script" uid="uid://jkqtuobymogm" path="res://game/shaders/icon.gd" id="2_hn25r"]
+[ext_resource type="Script" uid="uid://jkqtuobymogm" path="res://game/baseitem/icon.gd" id="2_hn25r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_goh83"]
 radius = 32.0
