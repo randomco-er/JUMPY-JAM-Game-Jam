@@ -7,6 +7,7 @@ const JUMP_SPEED = -400
 @onready var player := get_tree().get_first_node_in_group("Player") as CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var detection: Area2D = $Detection
+var alerted = false
 
 var within_range: bool = false
 var facing = 1
