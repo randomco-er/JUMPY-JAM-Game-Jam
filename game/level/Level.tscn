@@ -7,8 +7,9 @@
 [ext_resource type="Resource" uid="uid://dns78ppjyjkbe" path="res://items/feed/mre.tres" id="6_al8j2"]
 [ext_resource type="Resource" uid="uid://mjnks6ymfg6i" path="res://items/heal/med_kit.tres" id="7_o4sqj"]
 [ext_resource type="Resource" uid="uid://bas1wjatgkmjw" path="res://items/heal/bandage.tres" id="8_j0e1k"]
-[ext_resource type="Resource" uid="uid://mvq5kataiv1b" path="res://items/weaponry/melee/stick.tres" id="9_3s8n4"]
+[ext_resource type="Resource" uid="uid://hqllt6aq6ljm" path="res://items/weaponry/melee/stick.tres" id="9_3s8n4"]
 [ext_resource type="Resource" uid="uid://c3ieywsjav2r5" path="res://items/weaponry/throwable/snow_ball.tres" id="10_6b447"]
+[ext_resource type="PackedScene" uid="uid://bkjey64tomki4" path="res://characters/enemy/enemy.tscn" id="10_j0e1k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_co6nu"]
 texture = ExtResource("3_gygjc")
@@ -119,3 +120,8 @@ contains = Array[ExtResource("5_o2m4a")]([ExtResource("8_j0e1k"), ExtResource("9
 position = Vector2(-1496, 520)
 scale = Vector2(5, 5)
 contains = Array[ExtResource("5_o2m4a")]([ExtResource("9_3s8n4")])
+
+[node name="Enemy" parent="." unique_id=780499704 instance=ExtResource("10_j0e1k")]
+scale = Vector2(5, 5)
+collision_layer = 8
+collision_mask = 2
