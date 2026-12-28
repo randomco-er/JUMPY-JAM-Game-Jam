@@ -11,6 +11,7 @@ const Inventory: PackedScene = preload("res://UI/inventory/Inventory.tscn")
 const Player: PackedScene = preload("res://characters/player/Player.tscn")
 const Stamina: PackedScene = preload("res://UI/UI/status/stamina/stamina_label.tscn")
 const Health : PackedScene = preload("res://UI/UI/status/health/health_label.tscn")
+const DEATH_MESSAGE = preload("uid://b8rp71r6vu5gv")
 
 
 var mainmenu_instance: Node = null
@@ -60,7 +61,11 @@ func DEATH(health):
 		for i in range(8):
 			BackpackState.remove_item(i)
 		PlayerState.health = 100
+		
+		var instance = DEATH_MESSAGE.instantiate()
+		$HUD.add_child(instance)
 		await get_tree().create_timer(3).timeout
+		instance.queue_free()
 		_ready()
 	
 # links to stamina changed signal, see player.gd
