@@ -6,6 +6,10 @@ extends Panel
 
 func _ready() -> void:
 	update_ui()
+	HotbarState.hotbar_changed.connect(_on_hotbar_changed)
+	
+func _on_hotbar_changed():
+	update_ui()
 	
 func update_ui() -> void:
 	if HotbarState.hotbar["throwable_weapon"] == null:
@@ -13,10 +17,10 @@ func update_ui() -> void:
 		tooltip_text = ""
 		item = null
 		return
-
-	icon.texture = HotbarState.hotbar["throwable_weapon"].icon
+	item = HotbarState.hotbar["throwable_weapon"]
+	icon.texture = item.icon
 	icon.show()
-	tooltip_text = HotbarState.hotbar["throwable_weapon"].name
+	tooltip_text = item.name
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	if not item:

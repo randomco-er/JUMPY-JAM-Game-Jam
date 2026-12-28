@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://del7clnrfqd1q"
-path="res://.godot/imported/stick.png-6c4d06dd02bf45265c8b65ca4ac65c89.ctex"
+path="res://.godot/imported/stick.png-87e644546c12a102bec92cefbd6b4537.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/items/miscitems/stick.png"
-dest_files=["res://.godot/imported/stick.png-6c4d06dd02bf45265c8b65ca4ac65c89.ctex"]
+source_file="res://art/items/weaponry/melee/stick.png"
+dest_files=["res://.godot/imported/stick.png-87e644546c12a102bec92cefbd6b4537.ctex"]
 
 [params]
 

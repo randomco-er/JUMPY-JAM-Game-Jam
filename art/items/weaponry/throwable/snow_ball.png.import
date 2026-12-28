@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcmwse3utj7ng"
-path="res://.godot/imported/campfire_tilesheet.png-5ce08300dec9f83a4d328191a482bb39.ctex"
+uid="uid://b3os6t75jotg2"
+path="res://.godot/imported/snow_ball.png-293b9fdb6b3426458f37a08dfb3fb632.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/assets/campfire_tilesheet.png"
-dest_files=["res://.godot/imported/campfire_tilesheet.png-5ce08300dec9f83a4d328191a482bb39.ctex"]
+source_file="res://art/items/weaponry/throwable/snow_ball.png"
+dest_files=["res://.godot/imported/snow_ball.png-293b9fdb6b3426458f37a08dfb3fb632.ctex"]
 
 [params]
 

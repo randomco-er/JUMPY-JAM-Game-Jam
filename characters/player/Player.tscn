@@ -165,3 +165,9 @@ shape = SubResource("RectangleShape2D_goh83")
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=1833868428]
 wait_time = 0.1
 one_shot = true
+
+[node name="MeleeWeaponCooldown" type="Timer" parent="." unique_id=1340462339]
+one_shot = true
+
+[node name="RangedWeaponCooldown" type="Timer" parent="." unique_id=804165916]
+one_shot = true

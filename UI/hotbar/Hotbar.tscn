@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b7gsowdfuwtm1"]
 
+[ext_resource type="Script" uid="uid://bovjyxwprb4eq" path="res://UI/hotbar/equipped_item_handler.gd" id="1_0h6ua"]
 [ext_resource type="Script" uid="uid://c0hebbhwa6o8p" path="res://UI/hotbar/ranged_slot.gd" id="1_0t6gk"]
 [ext_resource type="Script" uid="uid://r0tb4tke1da8" path="res://UI/hotbar/melee_slot.gd" id="2_0h6ua"]
 [ext_resource type="Script" uid="uid://b8wwo03uk633v" path="res://UI/hotbar/throwable_slot.gd" id="3_pixiy"]
@@ -12,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("1_0h6ua")
 
 [node name="Backpack" type="Panel" parent="." unique_id=100641088]
 layout_mode = 1

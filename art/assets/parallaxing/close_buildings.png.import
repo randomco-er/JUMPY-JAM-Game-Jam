@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b65ku5wu8jsc3"
-path="res://.godot/imported/close_buildings.png-142e5a0b5ee408a2cea6f1d4b4c91197.ctex"
+path="res://.godot/imported/close_buildings.png-61184b4e9ae8a223d2ac09d47698ddbc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/assets/close_buildings.png"
-dest_files=["res://.godot/imported/close_buildings.png-142e5a0b5ee408a2cea6f1d4b4c91197.ctex"]
+source_file="res://art/assets/parallaxing/close_buildings.png"
+dest_files=["res://.godot/imported/close_buildings.png-61184b4e9ae8a223d2ac09d47698ddbc.ctex"]
 
 [params]
 

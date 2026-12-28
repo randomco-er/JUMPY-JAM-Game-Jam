@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MeleeWeapon" format=3 uid="uid://hqllt6aq6ljm"]
+
+[ext_resource type="Texture2D" uid="uid://del7clnrfqd1q" path="res://art/items/weaponry/melee/stick.png" id="1_e4lk6"]
+[ext_resource type="Script" uid="uid://6nwhmkjw8cpy" path="res://classes/Melee.gd" id="1_wgao6"]
+
+[resource]
+script = ExtResource("1_wgao6")
+damage = 5.0
+attack_range = 50.0
+attack_speed = 2.0
+name = &"Stick"
+icon = ExtResource("1_e4lk6")
+metadata/_custom_type_script = "uid://6nwhmkjw8cpy"

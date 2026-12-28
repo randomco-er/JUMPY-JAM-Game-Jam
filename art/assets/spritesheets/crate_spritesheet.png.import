@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3os6t75jotg2"
-path="res://.godot/imported/snow_ball.png-cdb6688bf9ea3b105aae71b6d08c02db.ctex"
+uid="uid://doroheenwgy3f"
+path="res://.godot/imported/crate_spritesheet.png-61c5fd70ae160b077b59e1be307a22bb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/items/miscitems/snow_ball.png"
-dest_files=["res://.godot/imported/snow_ball.png-cdb6688bf9ea3b105aae71b6d08c02db.ctex"]
+source_file="res://art/assets/spritesheets/crate_spritesheet.png"
+dest_files=["res://.godot/imported/crate_spritesheet.png-61c5fd70ae160b077b59e1be307a22bb.ctex"]
 
 [params]
 

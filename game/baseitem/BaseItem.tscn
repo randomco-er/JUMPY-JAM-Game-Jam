@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://b1rogiwbn7btr"]
 
 [ext_resource type="Script" uid="uid://cp3mtuqv12lyq" path="res://game/baseitem/base_item.gd" id="1_1ti1l"]
-[ext_resource type="Script" uid="uid://jkqtuobymogm" path="res://game/shaders/icon.gd" id="2_hn25r"]
+[ext_resource type="Script" uid="uid://jkqtuobymogm" path="res://game/baseitem/icon.gd" id="2_hn25r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_goh83"]
 radius = 32.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_al0if"]
+radius = 40.792156
+
 [node name="Item" type="RigidBody2D" unique_id=2001060923]
 collision_layer = 4
-collision_mask = 6
+collision_mask = 2
 script = ExtResource("1_1ti1l")
 
 [node name="Collider" type="CollisionShape2D" parent="." unique_id=247104211]
@@ -16,3 +19,10 @@ shape = SubResource("CircleShape2D_goh83")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1951554093]
 script = ExtResource("2_hn25r")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=734741051]
+collision_layer = 4
+collision_mask = 3
+
+[node name="Collider" type="CollisionShape2D" parent="Area2D" unique_id=779689644]
+shape = SubResource("CircleShape2D_al0if")

@@ -30,10 +30,10 @@ var stamina_instance: Node = null
 # godot built ins
 func _ready() -> void:	
 	BackpackState.add_item(preload("res://items/feed/mre.tres"), 2)
-	BackpackState.add_item(preload("res://items/weaponry/stick.tres"), 2)
-	BackpackState.add_item(preload("res://items/weaponry/snow_ball.tres"), 2)
+	BackpackState.add_item(preload("res://items/weaponry/melee/stick.tres"), 2)
+	BackpackState.add_item(preload("res://items/weaponry/throwable/snow_ball.tres"), 2)
 	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 1)
-	BackpackState.add_item(preload("res://items/heal/med_kit.tres"), 1)
+	BackpackState.add_item(preload("res://items/weaponry/ranged/gun.tres"), 1)
 	
 	mainmenu_instance = MainMenu.instantiate()
 	$HUD.add_child(mainmenu_instance)

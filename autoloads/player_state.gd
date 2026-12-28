@@ -4,15 +4,10 @@ extends Node
 @export var health: float = 100.0
 @export var hunger: float = 100.0
 @export var player_speed: int = 1 #USE WHEN THE PLAYER HAS A VEHICLE TO MOVE THE BG FASTER
-signal stamina_changed(stamina: float)
+@export var equipped_item: ItemData
 
-'''func damage(amount: float):
-	if amount >= health:
-		health = 0
-		return false
-		
-	health -= amount
-	return true'''
+signal stamina_changed(stamina: float)
+	
 func is_alive():
 	return health > 0
 	
