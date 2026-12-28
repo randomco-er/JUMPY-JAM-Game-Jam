@@ -99,7 +99,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		if current_selected_item is Throwable:
 			HotbarState.set_throwable_slot(null)
-			PlayerState.equipped_item = null
+			PlayerState.dequip()
 			var instance: RigidBody2D = BASE_ITEM.instantiate()
 			instance.item_data = current_selected_item
 			instance.position = position + Vector2(50 * facing, 0)

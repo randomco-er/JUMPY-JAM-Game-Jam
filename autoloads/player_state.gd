@@ -9,6 +9,16 @@ extends Node
 signal stamina_changed(stamina: float)
 signal health_changed(health: float)
 
+signal equipped(item: ItemData)
+	
+func equip(item: ItemData):
+	equipped_item = item
+	equipped.emit(item)
+	
+func dequip():
+	equipped_item = null
+	equipped.emit(null)
+	
 func is_alive():
 	return health > 0
 	
