@@ -12,6 +12,7 @@ const JUMP_SPEED = -400
 
 var within_range: bool = false
 var within_rangeDAMAGE: bool = false
+var alerted : bool = false
 
 func _ready():
 	$DamageTimer.start()
@@ -32,7 +33,7 @@ func _physics_process(delta: float) -> void:
 
 	var direction := (player.global_position - global_position).normalized() as Vector2
 	
-	if direction and within_range and player_in_view(facing):
+	if direction and (alerted or (within_range and player_in_view(facing))) :
 		velocity.x = direction.x * SPEED
 		sprite.play("huss", 1.5)
 	else:
@@ -45,7 +46,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	if within_rangeDAMAGE:
-			$DamageTimer.paused = false
+		$DamageTimer.paused = false
 	else:
 		$DamageTimer.stop()
 		

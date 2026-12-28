@@ -125,7 +125,11 @@ contains = Array[ExtResource("5_o2m4a")]([ExtResource("9_3s8n4")])
 [node name="ChasingEnemy" parent="." unique_id=780499704 instance=ExtResource("10_j0e1k")]
 position = Vector2(1575.9999, 656)
 scale = Vector2(5, 5)
-collision_layer = 8
+collision_mask = 2
+
+[node name="ChasingEnemy2" parent="." unique_id=1244043386 instance=ExtResource("10_j0e1k")]
+position = Vector2(1672, 656.00006)
+scale = Vector2(5, 5)
 collision_mask = 2
 
 [node name="Ranged" parent="." unique_id=453826179 instance=ExtResource("11_3s8n4")]

@@ -211,6 +211,9 @@ func _on_throwable_hurt_detected(body: Node, self_instance: RigidBody2D, item_da
 	elif "Enemy" in body.name:
 		body.health -= item_data.damage
 		print(body.health)
+		body.alerted = true
 	if not item_data.retrievable:
 		self_instance.queue_free()
 	hurtbox_instance.queue_free()
+	await get_tree().create_timer(2).timeout
+	body.alerted = false
