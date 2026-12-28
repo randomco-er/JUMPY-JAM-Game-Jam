@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://jijj4bcwtojs"]
 
-[ext_resource type="Script" uid="uid://dxuuwtcjohaw7" path="res://game/level/campfire/campfire.gd" id="1_sixnl"]
-[ext_resource type="Texture2D" uid="uid://dcmwse3utj7ng" path="res://art/assets/spritesheets/campfire_spritesheet.png" id="2_gygjc"]
+[ext_resource type="PackedScene" uid="uid://cfsmhw4w33mjq" path="res://game/level/campfire/campfire.tscn" id="1_o4sqj"]
 [ext_resource type="Texture2D" uid="uid://cabqdvdhb71vs" path="res://art/assets/tilesets/tilemap.png" id="3_gygjc"]
 [ext_resource type="PackedScene" uid="uid://c0sxtg35ginqy" path="res://game/level/crate/Crate.tscn" id="4_efkba"]
 [ext_resource type="Script" uid="uid://depqnyukkgqhv" path="res://classes/ItemData.gd" id="5_o2m4a"]
@@ -10,108 +9,6 @@
 [ext_resource type="Resource" uid="uid://bas1wjatgkmjw" path="res://items/heal/bandage.tres" id="8_j0e1k"]
 [ext_resource type="Resource" uid="uid://mvq5kataiv1b" path="res://items/weaponry/stick.tres" id="9_3s8n4"]
 [ext_resource type="Resource" uid="uid://c3ieywsjav2r5" path="res://items/weaponry/snow_ball.tres" id="10_6b447"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxtc6"]
-size = Vector2(33.666668, 18.333344)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_efkba"]
-atlas = ExtResource("2_gygjc")
-region = Rect2(0, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_v83oo"]
-atlas = ExtResource("2_gygjc")
-region = Rect2(32, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2v8t3"]
-atlas = ExtResource("2_gygjc")
-region = Rect2(64, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o2m4a"]
-atlas = ExtResource("2_gygjc")
-region = Rect2(96, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_al8j2"]
-atlas = ExtResource("2_gygjc")
-region = Rect2(128, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o4sqj"]
-atlas = ExtResource("2_gygjc")
-region = Rect2(160, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j0e1k"]
-atlas = ExtResource("2_gygjc")
-region = Rect2(192, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3s8n4"]
-atlas = ExtResource("2_gygjc")
-region = Rect2(224, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6b447"]
-atlas = ExtResource("2_gygjc")
-region = Rect2(256, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_igl5t"]
-atlas = ExtResource("2_gygjc")
-region = Rect2(288, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2avr6"]
-atlas = ExtResource("2_gygjc")
-region = Rect2(320, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fx03m"]
-atlas = ExtResource("2_gygjc")
-region = Rect2(352, 0, 32, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_355ba"]
-atlas = ExtResource("2_gygjc")
-region = Rect2(384, 0, 32, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_8y7e1"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_efkba")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_v83oo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2v8t3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_o2m4a")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_al8j2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_o4sqj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j0e1k")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3s8n4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6b447")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_igl5t")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2avr6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fx03m")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_355ba")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_co6nu"]
 texture = ExtResource("3_gygjc")
@@ -191,22 +88,8 @@ sources/0 = SubResource("TileSetAtlasSource_co6nu")
 
 [node name="Level" type="Node2D" unique_id=1139032425]
 
-[node name="Campfire" type="Area2D" parent="." unique_id=1259185257]
+[node name="Campfire" parent="." unique_id=22683593 instance=ExtResource("1_o4sqj")]
 position = Vector2(120, 736)
-scale = Vector2(5, 5)
-script = ExtResource("1_sixnl")
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Campfire" unique_id=1556794261]
-position = Vector2(0.5, 3.8333359)
-shape = SubResource("RectangleShape2D_nxtc6")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Campfire" unique_id=234694912]
-texture_filter = 1
-position = Vector2(0, 5)
-sprite_frames = SubResource("SpriteFrames_8y7e1")
-frame = 2
-frame_progress = 0.28862217
 
 [node name="TileMapLayers" type="Node" parent="." unique_id=485670995]
 
@@ -236,6 +119,3 @@ contains = Array[ExtResource("5_o2m4a")]([ExtResource("8_j0e1k"), ExtResource("9
 position = Vector2(-1496, 520)
 scale = Vector2(5, 5)
 contains = Array[ExtResource("5_o2m4a")]([ExtResource("9_3s8n4")])
-
-[connection signal="body_entered" from="Campfire" to="Campfire" method="_on_body_entered"]
-[connection signal="body_exited" from="Campfire" to="Campfire" method="_on_body_exited"]
