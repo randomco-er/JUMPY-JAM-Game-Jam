@@ -7,7 +7,16 @@ extends Panel
 func _ready() -> void:
 	update_ui()
 	HotbarState.hotbar_changed.connect(_on_hotbar_changed)
+	PlayerState.equipped.connect(_on_player_equipped)
 	
+func _on_player_equipped(equipped_item: ItemData):
+	if equipped_item == null or equipped_item != item:
+		remove_theme_stylebox_override("panel")
+	elif equipped_item == item:
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("#0d0d0d")
+		add_theme_stylebox_override("panel", style)
+		
 func _on_hotbar_changed():
 	update_ui()
 	

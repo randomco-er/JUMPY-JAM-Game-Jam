@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://b8wwo03uk633v" path="res://UI/hotbar/throwable_slot.gd" id="3_pixiy"]
 
 [node name="Hotbar" type="Control" unique_id=1020417137]
+z_index = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

@@ -7,6 +7,15 @@ extends Node
 @export var equipped_item: ItemData
 
 signal stamina_changed(stamina: float)
+signal equipped(item: ItemData)
+	
+func equip(item: ItemData):
+	equipped_item = item
+	equipped.emit(item)
+	
+func dequip():
+	equipped_item = null
+	equipped.emit(null)
 	
 func is_alive():
 	return health > 0
