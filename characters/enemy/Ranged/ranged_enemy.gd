@@ -10,6 +10,7 @@ const JUMP_SPEED = -400
 
 var within_range: bool = false
 var facing = 1
+var health = 100
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -29,7 +30,10 @@ func _physics_process(delta: float) -> void:
 	sprite.flip_h = facing < 0
 
 	move_and_slide()
-
+	
+	if health <=0:
+		queue_free()
+		
 func _on_detection_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		within_range = true

@@ -50,6 +50,9 @@ func _physics_process(delta: float) -> void:
 	else:
 		$DamageTimer.stop()
 		
+	if health <=0:
+		queue_free()
+		
 	
 	
 func _on_detection_body_entered(body: Node2D) -> void:

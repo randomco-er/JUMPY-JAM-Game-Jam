@@ -7,6 +7,7 @@ const BASE_ITEM = preload("uid://b1rogiwbn7btr")
 const HURTBOX = preload("uid://dpmxgl71g1bhn")
 @onready var melee_weapon_cooldown: Timer = $MeleeWeaponCooldown
 @onready var ranged_weapon_cooldown: Timer = $RangedWeaponCooldown
+@onready var render_image = $item
 
 # export vars
 @export var walk_speed: float = 250.0
@@ -19,6 +20,10 @@ const HURTBOX = preload("uid://dpmxgl71g1bhn")
 var current_speed: float = 400.0
 var display_stamina: float = 100.0
 	
+	
+func _ready():
+	pass
+
 func _physics_process(delta: float) -> void:
 		# local var declaraion
 		# -1 for left, 1 for right
@@ -36,9 +41,13 @@ func _physics_process(delta: float) -> void:
 			$Sprite.flip_h = false
 			
 		if velocity.x == 0:
-			$Sprite.play("idle")
+			if PlayerState.equipped_item != null:
+				if PlayerState.equipped_item.resource_path.get_file() == "gun.tres":
+					$Sprite.play("idlegun")
+			else:
+				$Sprite.play("idle")
 		else:
-			$Sprite.play("huss")
+				$Sprite.play("huss")
 			
 			
 		# validates if moving, holding sprint, and still have stamina left
@@ -82,7 +91,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = current_speed * direction
 			
 		move_and_slide()	 
-		
+			
 		if was_on_floor and not is_on_floor():
 			$CoyoteTimer.start()
 			
@@ -185,9 +194,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_hurt_detected(body: Node, item_data: ItemData, hurtbox_instance: Area2D):
 	if body.is_in_group("Player"):
 		return
-	elif body.has_meta("health"):
+	elif "health" in body:
 		body.health -= item_data.damage
-	hurtbox_instance.queue_free()
+		if "alerted" in body:
+			body.alerted = true
 
 func _on_throwable_body_entered(body: Node, self_instance: RigidBody2D, item_data: Throwable) -> void:
 	if body.is_in_group("Player"):

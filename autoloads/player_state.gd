@@ -10,6 +10,8 @@ signal stamina_changed(stamina: float)
 signal health_changed(health: float)
 
 signal equipped(item: ItemData)
+signal render_image(item: ItemData)
+
 	
 func equip(item: ItemData):
 	equipped_item = item

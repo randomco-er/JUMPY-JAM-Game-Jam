@@ -11,7 +11,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			if not ranged_slot == null:
 				PlayerState.equip(HotbarState.get_ranged_slot())
-				
+				PlayerState.render_image.emit(PlayerState.equipped_item)
+		
 	if event.is_action_pressed("equip_melee"):
 		if PlayerState.equipped_item == melee_slot or melee_slot == null:
 			PlayerState.dequip()
