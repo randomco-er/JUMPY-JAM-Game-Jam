@@ -6,7 +6,7 @@
 
 [node name="Hurtbox" type="Area2D" unique_id=121933104]
 collision_layer = 4
-collision_mask = 3
+collision_mask = 11
 script = ExtResource("1_5f3x3")
 metadata/_edit_group_ = true
 
