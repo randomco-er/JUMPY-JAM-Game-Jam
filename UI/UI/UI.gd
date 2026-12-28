@@ -16,7 +16,6 @@ func _ready() -> void:
 	healbar.value = PlayerState.health
 	progress.value = GameState.progress
 	load_inventory()
-	print("feedbar.value when instantiated: ", feedbar.value)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
@@ -39,7 +38,6 @@ func _on_scavenge_pressed() -> void:
 	$JourneyTimer.stop()
 	$HealthTimer.stop()
 	$HungerTimer.stop()
-	print('feedbar value when deleted: ', feedbar.value)
 	queue_free()
 
 

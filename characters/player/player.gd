@@ -21,6 +21,8 @@ var display_stamina: float = 100.0
 # godot built-ins
 func _ready() -> void:
 	print(BackpackState.inventory)
+	
+	
 func start_player(toggle: bool):
 	if toggle:
 		print('recieved start game command')
@@ -32,20 +34,27 @@ func _physics_process(delta: float) -> void:
 		var direction: float = 0.0
 		
 		# apply gravity if in air, otherwise gravity would build up
-		if not is_on_floor():
-			velocity += get_gravity() * delta
+		
+		
 		
 			
 		# left and right input mapping, default is arrow keys
 		if Input.is_action_pressed("left"):
 			direction -= 1.0
 			facing = -1.0
+			$Sprite.flip_h = true
+			
 		if Input.is_action_pressed("right"):
 			direction += 1.0
 			facing = 1.0
+			$Sprite.flip_h = false
 			
-			#this comment is a test
-		
+		if velocity.x == 0:
+			$Sprite.play("idle")
+		else:
+			$Sprite.play("huss")
+			
+			
 		# validates if moving, holding sprint, and still have stamina left
 		if Input.is_action_pressed("sprint") and direction != 0.0 and stamina > 0.0:
 			# changing current speed; don't use walk_speed player attribute because we don't want that to change
@@ -55,6 +64,7 @@ func _physics_process(delta: float) -> void:
 			stamina = max(0.0, stamina - STAMINA_DRAIN * delta)
 			display_stamina = stamina
 			PlayerState.stamina_changed.emit(display_stamina) # emit after stamina change
+			$Sprite.play("huss")
 		else:
 			if is_on_floor():
 				current_speed = walk_speed # same as sprint_speed, just walk speed attribute
@@ -67,6 +77,10 @@ func _physics_process(delta: float) -> void:
 			display_stamina = min(MAX_STAMINA, stamina + STAMINA_DRAIN * delta)
 			PlayerState.stamina_changed.emit(display_stamina) # emit after stamina change
 					
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+			$Sprite.play('jump')
+			
 		# tracking if recently left floor
 		var was_on_floor = is_on_floor()
 				
@@ -111,8 +125,8 @@ func _physics_process(delta: float) -> void:
 			ledge_jump = false
 			
 		# horizontal movement
-		if $PushbackTimer.is_stopped() and $LedgeTimer.is_stopped(): # if the pushback is done, we hand back control to the user
-			velocity.x = current_speed * direction
+		
+		velocity.x = current_speed * direction
 			
 		move_and_slide()	 
 		
