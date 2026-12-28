@@ -7,8 +7,8 @@
 [ext_resource type="Resource" uid="uid://dns78ppjyjkbe" path="res://items/feed/mre.tres" id="6_al8j2"]
 [ext_resource type="Resource" uid="uid://mjnks6ymfg6i" path="res://items/heal/med_kit.tres" id="7_o4sqj"]
 [ext_resource type="Resource" uid="uid://bas1wjatgkmjw" path="res://items/heal/bandage.tres" id="8_j0e1k"]
-[ext_resource type="Resource" uid="uid://mvq5kataiv1b" path="res://items/weaponry/stick.tres" id="9_3s8n4"]
-[ext_resource type="Resource" uid="uid://c3ieywsjav2r5" path="res://items/weaponry/snow_ball.tres" id="10_6b447"]
+[ext_resource type="Resource" uid="uid://mvq5kataiv1b" path="res://items/weaponry/melee/stick.tres" id="9_3s8n4"]
+[ext_resource type="Resource" uid="uid://c3ieywsjav2r5" path="res://items/weaponry/throwable/snow_ball.tres" id="10_6b447"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_co6nu"]
 texture = ExtResource("3_gygjc")

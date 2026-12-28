@@ -1,7 +1,5 @@
 extends CharacterBody2D
 
-# signals
-
 # constants
 const MAX_STAMINA: float = 100.0
 const STAMINA_DRAIN: float = 10.0
