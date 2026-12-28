@@ -25,7 +25,6 @@ HotbarState="*uid://f66voxbtj0b7"
 [display]
 
 window/stretch/mode="viewport"
-window/stretch/aspect="expand"
 
 [global_group]
 
