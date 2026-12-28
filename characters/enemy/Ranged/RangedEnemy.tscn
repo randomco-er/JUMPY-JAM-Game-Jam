@@ -1,79 +1,79 @@
-[gd_scene format=3 uid="uid://bkjey64tomki4"]
+[gd_scene format=3 uid="uid://brm817f3p0a4m"]
 
-[ext_resource type="Script" uid="uid://bioiq2r2uptgp" path="res://characters/enemy/enemy.gd" id="1_427j3"]
-[ext_resource type="Texture2D" uid="uid://cquin76udjnuv" path="res://art/player/jump.png" id="1_iuxou"]
-[ext_resource type="Texture2D" uid="uid://be6vnm247lntd" path="res://art/player/walk.png" id="2_427j3"]
-[ext_resource type="Texture2D" uid="uid://4trofuj06153" path="res://art/player/idle.png" id="3_fxr07"]
+[ext_resource type="Script" uid="uid://c30e1faslhk6u" path="res://characters/enemy/Ranged/ranged_enemy.gd" id="1_taq2m"]
+[ext_resource type="Texture2D" uid="uid://cquin76udjnuv" path="res://art/player/jump.png" id="2_ksiev"]
+[ext_resource type="Texture2D" uid="uid://be6vnm247lntd" path="res://art/player/walk.png" id="3_8a4ld"]
+[ext_resource type="Texture2D" uid="uid://4trofuj06153" path="res://art/player/idle.png" id="4_p5fnt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tlrvp"]
-atlas = ExtResource("2_427j3")
+atlas = ExtResource("3_8a4ld")
 region = Rect2(0, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_03nx6"]
-atlas = ExtResource("2_427j3")
+atlas = ExtResource("3_8a4ld")
 region = Rect2(24, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yeuqv"]
-atlas = ExtResource("2_427j3")
+atlas = ExtResource("3_8a4ld")
 region = Rect2(48, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2vq4o"]
-atlas = ExtResource("2_427j3")
+atlas = ExtResource("3_8a4ld")
 region = Rect2(72, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iavur"]
-atlas = ExtResource("2_427j3")
+atlas = ExtResource("3_8a4ld")
 region = Rect2(96, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k40fn"]
-atlas = ExtResource("2_427j3")
+atlas = ExtResource("3_8a4ld")
 region = Rect2(120, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ueybh"]
-atlas = ExtResource("2_427j3")
+atlas = ExtResource("3_8a4ld")
 region = Rect2(144, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vwt86"]
-atlas = ExtResource("3_fxr07")
+atlas = ExtResource("4_p5fnt")
 region = Rect2(0, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2e6xf"]
-atlas = ExtResource("3_fxr07")
+atlas = ExtResource("4_p5fnt")
 region = Rect2(24, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xmf1p"]
-atlas = ExtResource("3_fxr07")
+atlas = ExtResource("4_p5fnt")
 region = Rect2(48, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0sx34"]
-atlas = ExtResource("3_fxr07")
+atlas = ExtResource("4_p5fnt")
 region = Rect2(72, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cpahb"]
-atlas = ExtResource("3_fxr07")
+atlas = ExtResource("4_p5fnt")
 region = Rect2(96, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjdgg"]
-atlas = ExtResource("3_fxr07")
+atlas = ExtResource("4_p5fnt")
 region = Rect2(120, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i8mso"]
-atlas = ExtResource("3_fxr07")
+atlas = ExtResource("4_p5fnt")
 region = Rect2(144, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u3102"]
-atlas = ExtResource("3_fxr07")
+atlas = ExtResource("4_p5fnt")
 region = Rect2(168, 0, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tcgho"]
-atlas = ExtResource("3_fxr07")
+atlas = ExtResource("4_p5fnt")
 region = Rect2(192, 0, 24, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lav6a"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_iuxou")
+"texture": ExtResource("2_ksiev")
 }],
 "loop": 1,
 "name": &"falling",
@@ -142,10 +142,12 @@ animations = [{
 size = Vector2(11, 26)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_427j3"]
-radius = 90.02222
+radius = 176.18172
 
-[node name="Enemy" type="CharacterBody2D" unique_id=780499704]
-script = ExtResource("1_427j3")
+[node name="Ranged" type="CharacterBody2D" unique_id=780499704]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_taq2m")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1931710924]
 position = Vector2(-0.5, -3)
@@ -159,10 +161,6 @@ shape = SubResource("RectangleShape2D_kog20")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=137043304]
 shape = SubResource("CircleShape2D_427j3")
-
-[node name="WallCheck" type="RayCast2D" parent="." unique_id=1768373864]
-target_position = Vector2(25, 0)
-collision_mask = 2
 
 [connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]
 [connection signal="body_exited" from="Detection" to="." method="_on_detection_body_exited"]

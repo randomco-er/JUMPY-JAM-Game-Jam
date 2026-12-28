@@ -40,7 +40,6 @@ func _on_detection_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		within_range = true
 
-
 func _on_detection_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		within_range = false
