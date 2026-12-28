@@ -47,11 +47,14 @@ func _ready() -> void:
 	GameState.start_ui.connect(start_ui)
 	GameState.main_menu.connect(start_main_menu)
 	
-	PlayerState.health_changed.connect(DEATH)
+	PlayerState.health_changed.connect(DEATH.bind("YOU DIED"))
 	
-func DEATH(_health):
-	if PlayerState.get_health() <= 0:
-		
+func _process(delta: float) -> void:
+	if GameState.progress >= 101:
+		DEATH(100, "YOU WIN")
+	
+func DEATH(_health, text):
+	if PlayerState.get_health() <= 0 or GameState.progress >= 101:
 		for child in get_children():
 			if child.name == "HUD":
 				for HUD_child in child.get_children():
@@ -65,6 +68,7 @@ func DEATH(_health):
 		GameState.progress = 0
 		
 		var instance = DEATH_MESSAGE.instantiate()
+		instance.get_node("Label").text = text
 		$HUD.add_child(instance)
 		await get_tree().create_timer(3).timeout
 		instance.queue_free()
