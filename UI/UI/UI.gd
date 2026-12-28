@@ -134,7 +134,6 @@ func _on_trek_toggled(toggled_on: bool) -> void:
 			closebuilding.scroll_offset,
 			ground.scroll_offset
 		]
-		print(GameState.parallax_layers)
 		
 		
 		

@@ -313,10 +313,10 @@ texture = ExtResource("4_6bpdc")
 [node name="Player" type="AnimatedSprite2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage" unique_id=333898006]
 unique_name_in_owner = true
 texture_filter = 1
-position = Vector2(576, 370)
+position = Vector2(591.00006, 370)
 scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_ge3uj")
-animation = &"huss"
+animation = &"idle"
 
 [node name="MainUINode" type="Control" parent="VBoxContainer" unique_id=1258422080]
 layout_mode = 2
