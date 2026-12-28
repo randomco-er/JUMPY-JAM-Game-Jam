@@ -89,7 +89,7 @@ theme_override_constants/margin_top = 30
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 120
+theme_override_font_sizes/font_size = 90
 theme_override_styles/normal = SubResource("StyleBoxFlat_h65sm")
 text = "[titl   ]"
 horizontal_alignment = 1
@@ -194,5 +194,6 @@ Licensed under the SIL Open Font License, Version 1.1 (OFL-1.1).
 Inspired by elements of \"Brother's Vow\" and \"GIrls' Last Tour\""
 autowrap_mode = 3
 
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="Credits/Label/VBoxContainer/MarginContainer/HBoxContainer/X" to="." method="_on_x_pressed"]

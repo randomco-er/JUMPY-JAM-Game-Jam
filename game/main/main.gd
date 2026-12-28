@@ -1,6 +1,7 @@
 extends Node2D
 
 # constants
+const MainMenu: PackedScene = preload("res://UI/UI/main_menu/main_menu.tscn")
 const UI: PackedScene = preload("res://UI/UI/UI.tscn")
 const WorldDropArea: PackedScene = preload("res://game/baseitem/world_drop_area.tscn")
 const Hotbar: PackedScene = preload("res://UI/hotbar/Hotbar.tscn")
@@ -12,7 +13,7 @@ const Level: PackedScene = preload("res://game/level/Level.tscn")
 const Stamina: PackedScene = preload("res://UI/UI/stamina_label.tscn")
 
 
-
+var mainmenu_instance: Node = null
 var ui_instance: Node = null
 var worlddroparea_instance: Node = null
 var hotbar_instance: Node = null
@@ -34,11 +35,13 @@ func _ready() -> void:
 	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 1)
 	BackpackState.add_item(preload("res://items/heal/med_kit.tres"), 1)
 	
-	ui_instance = UI.instantiate()
-	$HUD.add_child(ui_instance)
+	mainmenu_instance = MainMenu.instantiate()
+	$HUD.add_child(mainmenu_instance)
+	
 	
 	GameState.scavenge.connect(start_game_scene)
-	GameState.end_game.connect(end_game_scene)
+	GameState.start_ui.connect(start_ui)
+	GameState.main_menu.connect(start_main_menu)
 	PlayerState.stamina_changed.connect(_on_player_stamina_changed)
 
 	# instantiate items
@@ -47,21 +50,33 @@ func _ready() -> void:
 func _on_player_stamina_changed(stamina: int) -> void:
 	stamina_instance.get_node("Label").text = "Stamina: " + str(stamina)
 	
-func end_game_scene(toggle: bool):
-	print("Main recieved the end game command! deleting game...")
-	player_instance.queue_free()
-	level_instance.queue_free()
-	stamina_instance.queue_free()
-	worlddroparea_instance.queue_free()
-	hotbar_instance.queue_free()
-	inventory_instance.queue_free()
+func start_main_menu(toggle: bool):
+	print('Main recieved the main menu command! starting main menu...')
+	if ui_instance != null:
+		ui_instance.queue_free()
+	mainmenu_instance = MainMenu.instantiate()
+	
+	$HUD.add_child(mainmenu_instance)
+	
+func start_ui(toggle: bool):
+	print("Main recieved the start ui command! starting ui...")
+	if player_instance != null:
+		player_instance.queue_free()
+		level_instance.queue_free()
+		stamina_instance.queue_free()
+		worlddroparea_instance.queue_free()
+		hotbar_instance.queue_free()
+		inventory_instance.queue_free()
+		
+	if mainmenu_instance != null:
+		mainmenu_instance.queue_free()
 	ui_instance = UI.instantiate()
 	
 	$HUD.add_child(ui_instance)
 	
 	
 func start_game_scene(toggle: bool):
-	print("Main received the button press! emitting start_game command ")
+	print("Main received the start game scene command! starting game.. ")
 	ui_instance.queue_free()
 	player_instance = Player.instantiate()
 	level_instance = Level.instantiate()

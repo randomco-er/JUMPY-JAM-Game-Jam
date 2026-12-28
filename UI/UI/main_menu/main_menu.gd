@@ -18,3 +18,7 @@ func _on_credits_button_pressed() -> void:
 
 func _on_x_pressed() -> void:
 	credits.hide()
+
+
+func _on_start_button_pressed() -> void:
+	GameState.start_ui.emit(true)
