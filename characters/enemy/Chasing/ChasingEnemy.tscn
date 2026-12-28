@@ -148,6 +148,8 @@ radius = 90.02222
 size = Vector2(8, 6)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=780499704]
+collision_layer = 8
+collision_mask = 3
 script = ExtResource("1_e1580")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1931710924]

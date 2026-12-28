@@ -205,6 +205,7 @@ func _on_throwable_body_entered(body: Node, self_instance: RigidBody2D, item_dat
 	get_parent().call_deferred("add_child", hurtbox_instance)
 
 func _on_throwable_hurt_detected(body: Node, self_instance: RigidBody2D, item_data: Throwable, hurtbox_instance: Area2D):
+	print(body.name)
 	if body.is_in_group("Player"):
 		PlayerState.health_change(-item_data.damage)
 	elif body.has_meta("health"):
