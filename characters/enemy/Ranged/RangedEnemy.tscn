@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cquin76udjnuv" path="res://art/player/jump.png" id="2_ksiev"]
 [ext_resource type="Texture2D" uid="uid://be6vnm247lntd" path="res://art/player/walk.png" id="3_8a4ld"]
 [ext_resource type="Texture2D" uid="uid://dkdqjo1tds27r" path="res://art/player/idlegun.png" id="4_taq2m"]
+[ext_resource type="FontFile" uid="uid://b2e2a7v0bsja8" path="res://art/fonts/Silkscreen-Regular.ttf" id="5_l5bdu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tlrvp"]
 atlas = ExtResource("3_8a4ld")
@@ -144,6 +145,9 @@ size = Vector2(11, 26)
 [sub_resource type="CircleShape2D" id="CircleShape2D_427j3"]
 radius = 176.18172
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l5bdu"]
+bg_color = Color(0.94, 0.018799981, 0.018799981, 1)
+
 [node name="Ranged" type="CharacterBody2D" unique_id=780499704]
 collision_layer = 8
 collision_mask = 6
@@ -161,6 +165,30 @@ shape = SubResource("RectangleShape2D_kog20")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=137043304]
 shape = SubResource("CircleShape2D_427j3")
+
+[node name="DamageTimer" type="Timer" parent="." unique_id=557342111]
+
+[node name="Control" type="Control" parent="." unique_id=477141495]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -15.0
+offset_top = -20.0
+offset_right = 15.0
+offset_bottom = -15.0
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Control" unique_id=856620641]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("5_l5bdu")
+theme_override_styles/fill = SubResource("StyleBoxFlat_l5bdu")
+show_percentage = false
 
 [connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]
 [connection signal="body_exited" from="Detection" to="." method="_on_detection_body_exited"]

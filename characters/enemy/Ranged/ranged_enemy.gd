@@ -7,13 +7,14 @@ const JUMP_SPEED = -400
 @onready var player := get_tree().get_first_node_in_group("Player") as CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var detection: Area2D = $Detection
+@onready var health = 100
 var alerted = false
 
 var within_range: bool = false
 var facing = 1
-var health = 100
 
 func _physics_process(delta: float) -> void:
+	$Control/ProgressBar.value = health
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		sprite.play("falling")
