@@ -19,6 +19,33 @@ corner_detail = 10
 shadow_color = Color(0, 0, 0, 0.078431375)
 shadow_size = 12
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hs7nd"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.078431375)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yc0tk"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 10
+
 [node name="MainMenu" type="Control" unique_id=147611598]
 layout_mode = 3
 anchors_preset = 15
@@ -70,27 +97,102 @@ vertical_alignment = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=207625732]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 22
+size_flags_vertical = 4
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2" unique_id=629513296]
 layout_mode = 2
+size_flags_horizontal = 4
 
-[node name="Start" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=439475522]
+[node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=439475522]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("1_yc0tk")
 theme_override_colors/font_color = Color(0.26, 0.26, 0.26, 1)
 theme_override_colors/font_hover_color = Color(0.84, 0.84, 0.84, 1)
-text = "START"
+theme_override_font_sizes/font_size = 40
+text = " START "
 
-[node name="Credits" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=359545288]
+[node name="CreditsButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=698690591]
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("1_yc0tk")
 theme_override_colors/font_color = Color(0.26, 0.26, 0.26, 1)
 theme_override_colors/font_hover_color = Color(0.84, 0.84, 0.84, 1)
-text = "Credits"
+theme_override_font_sizes/font_size = 40
+text = " CREDITs "
+
+[node name="Credits" type="Control" parent="." unique_id=224301123]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -386.75
+offset_top = -292.25
+offset_right = 386.75
+offset_bottom = 292.25
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Credits" unique_id=1702960189]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Credits/Label" unique_id=1059268858]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Credits/Label/VBoxContainer" unique_id=1324565398]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Credits/Label/VBoxContainer/MarginContainer" unique_id=1552353549]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Credits/Label/VBoxContainer/MarginContainer/HBoxContainer" unique_id=342079714]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "CREDITs"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="X" type="Button" parent="Credits/Label/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1382866616]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.09599999, 0.09599999, 1)
+theme_override_colors/font_hover_color = Color(0.84, 0.21, 0.21, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_hs7nd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yc0tk")
+text = "X"
+
+[node name="Label" type="Label" parent="Credits/Label/VBoxContainer" unique_id=303718625]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
+text = "
+Silkscreen Font
+Copyright 2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen)
+Licensed under the SIL Open Font License, Version 1.1 (OFL-1.1).
+
+
+Inspired by elements of \"Brother's Vow\" and \"GIrls' Last Tour\""
+autowrap_mode = 3
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="Credits/Label/VBoxContainer/MarginContainer/HBoxContainer/X" to="." method="_on_x_pressed"]
