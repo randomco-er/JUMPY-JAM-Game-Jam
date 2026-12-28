@@ -32,7 +32,7 @@ func _ready() -> void:
 	BackpackState.add_item(preload("res://items/weaponry/melee/stick.tres"), 2)
 	BackpackState.add_item(preload("res://items/weaponry/throwable/snow_ball.tres"), 2)
 	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 1)
-	BackpackState.add_item(preload("res://items/heal/med_kit.tres"), 1)
+	BackpackState.add_item(preload("res://items/weaponry/ranged/gun.tres"), 1)
 	
 	ui_instance = UI.instantiate()
 	$HUD.add_child(ui_instance)

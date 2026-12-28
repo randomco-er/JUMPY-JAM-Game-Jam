@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RangedWeapon" format=3 uid="uid://83t2dcwkbkjs"]
+
+[ext_resource type="Texture2D" uid="uid://mm8vwia4a3kl" path="res://art/items/consumable/medkit.png" id="1_ex1gi"]
+[ext_resource type="Script" uid="uid://basg7safqt3it" path="res://classes/RangedWeapon.gd" id="1_lwriw"]
+
+[resource]
+script = ExtResource("1_lwriw")
+max_chamber = 15
+in_chamber = 15
+recoil = 15.0
+damage = 50.0
+attack_speed = 30.0
+name = &"Gun"
+icon = ExtResource("1_ex1gi")
+metadata/_custom_type_script = "uid://basg7safqt3it"

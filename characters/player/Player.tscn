@@ -168,3 +168,6 @@ one_shot = true
 
 [node name="MeleeWeaponCooldown" type="Timer" parent="." unique_id=1340462339]
 one_shot = true
+
+[node name="RangedWeaponCooldown" type="Timer" parent="." unique_id=804165916]
+one_shot = true
