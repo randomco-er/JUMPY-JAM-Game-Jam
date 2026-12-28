@@ -6,8 +6,7 @@
 [ext_resource type="Script" uid="uid://depqnyukkgqhv" path="res://classes/ItemData.gd" id="5_o2m4a"]
 [ext_resource type="Resource" uid="uid://dns78ppjyjkbe" path="res://items/feed/mre.tres" id="6_al8j2"]
 [ext_resource type="Resource" uid="uid://mjnks6ymfg6i" path="res://items/heal/med_kit.tres" id="7_o4sqj"]
-[ext_resource type="Resource" uid="uid://bas1wjatgkmjw" path="res://items/heal/bandage.tres" id="8_j0e1k"]
-[ext_resource type="Resource" uid="uid://mvq5kataiv1b" path="res://items/weaponry/melee/stick.tres" id="9_3s8n4"]
+[ext_resource type="Resource" uid="uid://hqllt6aq6ljm" path="res://items/weaponry/melee/stick.tres" id="8_al8j2"]
 [ext_resource type="Resource" uid="uid://c3ieywsjav2r5" path="res://items/weaponry/throwable/snow_ball.tres" id="10_6b447"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_co6nu"]
@@ -113,9 +112,8 @@ contains = Array[ExtResource("5_o2m4a")]([ExtResource("6_al8j2"), ExtResource("6
 [node name="Crate2" parent="." unique_id=627904074 instance=ExtResource("4_efkba")]
 position = Vector2(2568.0002, 600)
 scale = Vector2(5, 5)
-contains = Array[ExtResource("5_o2m4a")]([ExtResource("8_j0e1k"), ExtResource("9_3s8n4"), ExtResource("10_6b447"), ExtResource("10_6b447")])
+contains = Array[ExtResource("5_o2m4a")]([ExtResource("10_6b447"), ExtResource("10_6b447"), ExtResource("8_al8j2")])
 
 [node name="Crate3" parent="." unique_id=868416755 instance=ExtResource("4_efkba")]
 position = Vector2(-1496, 520)
 scale = Vector2(5, 5)
-contains = Array[ExtResource("5_o2m4a")]([ExtResource("9_3s8n4")])
