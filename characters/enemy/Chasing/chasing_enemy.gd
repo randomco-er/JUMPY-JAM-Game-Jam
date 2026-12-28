@@ -10,6 +10,10 @@ const JUMP_SPEED = -400
 @onready var wall_check: RayCast2D = $WallCheck
 
 var within_range: bool = false
+var within_rangeDAMAGE: bool = false
+
+func _ready():
+	pass
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -35,17 +39,38 @@ func _physics_process(delta: float) -> void:
 		sprite.flip_h = velocity.x < 1
 
 	move_and_slide()
-
+	
+	if within_rangeDAMAGE:
+		$DamageTimer.start()
+	else:
+		$DamageTimer.stop()
+		
+	
+	
 func _on_detection_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		within_range = true
-		PlayerState.health_change(-10)
 
 func _on_detection_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		within_range = false
+		
 
 func player_in_view(facing):
 	var forward := Vector2.RIGHT.rotated(global_rotation) * facing as Vector2
 	var to_player := global_position.direction_to(player.global_position) as Vector2
 	return forward.dot(to_player) > -0.3 as bool
+
+
+func _on_damage_timer_timeout() -> void:
+	if within_rangeDAMAGE:
+		PlayerState.health_change(-10)
+
+
+func _on_damage_body_entered(body: Node2D) -> void:
+		PlayerState.health_change(-10)
+		within_rangeDAMAGE = true
+
+
+func _on_damage_body_exited(body: Node2D) -> void:
+	within_rangeDAMAGE = false
