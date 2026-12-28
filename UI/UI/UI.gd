@@ -5,6 +5,7 @@ extends Control
 @onready var feednum = %FeedNum
 @onready var healnum = %HealNum
 @onready var trek = %Trek
+@onready var progress = %ProgressBar
 @onready var scavenge = %Scavenge
 
 var feed_items = 0
@@ -13,8 +14,9 @@ var heal_items = 0
 func _ready() -> void:
 	feedbar.value = PlayerState.hunger
 	healbar.value = PlayerState.health
+	progress.value = GameState.progress
 	load_inventory()
-	#print(BackpackState.inventory)
+	print("feedbar.value when instantiated: ", feedbar.value)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
@@ -34,6 +36,10 @@ func load_inventory():
 func _on_scavenge_pressed() -> void:
 	print('scavenge button pressed')
 	GameState.scavenge.emit(true)
+	$JourneyTimer.stop()
+	$HealthTimer.stop()
+	$HungerTimer.stop()
+	print('feedbar value when deleted: ', feedbar.value)
 	queue_free()
 
 
@@ -43,7 +49,7 @@ func _on_feed_pressed() -> void:
 		$HealthTimer.paused = true
 		if PlayerState.hunger < 100:
 			PlayerState.hunger_change(25.0)
-			feedbar.value += 20 #CHANGE TO FOOD VALUE, 25 IS TEMP
+			feedbar.value += 25 #CHANGE TO FOOD VALUE, 25 IS TEMP
 			
 			for index in BackpackState.inventory:
 				if BackpackState.inventory[index] is ItemFeed:
@@ -75,14 +81,14 @@ func _on_heal_pressed() -> void:
 func _on_hunger_timer_timeout() -> void:
 	if feedbar.value == 0:
 		pass
-	PlayerState.hunger_change(-25)
+	PlayerState.hunger_change(-20)
 	feedbar.value-= 20
 	$HealthTimer.paused = false
 
 
 func _on_health_timer_timeout() -> void:
 	if feedbar.value == 0:
-		PlayerState.health_change(-25)
+		PlayerState.health_change(-15)
 		healbar.value-= 15
 
 
@@ -90,6 +96,11 @@ func _on_trek_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		trek.text = "stop?"
 		scavenge.disabled = true
+		if $JourneyTimer.is_stopped():
+			$JourneyTimer.start()
+		else:
+			$JourneyTimer.paused = false
+			
 		
 		if $HungerTimer.is_stopped():
 			$HungerTimer.start()
@@ -100,5 +111,12 @@ func _on_trek_toggled(toggled_on: bool) -> void:
 	else:
 		trek.text = "trek?"
 		scavenge.disabled = false
+		$JourneyTimer.paused = true
 		$HungerTimer.paused = true
 		$HealthTimer.paused = true
+
+
+func _on_journey_timer_timeout() -> void:
+	GameState.progress +=1
+	progress.value +=1
+	
