@@ -8,6 +8,7 @@ const JUMP_SPEED = -400
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var detection: Area2D = $Detection
 @onready var wall_check: RayCast2D = $WallCheck
+@onready var hp : int = 100
 
 var within_range: bool = false
 var within_rangeDAMAGE: bool = false
@@ -52,10 +53,8 @@ func _physics_process(delta: float) -> void:
 	
 	
 func _on_detection_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Player"):
 		within_range = true
 func _on_detection_body_exited(body: Node2D) -> void:
-	if body.is_in_group("Player"):
 		within_range = false
 		
 
@@ -74,10 +73,8 @@ func _on_damage_body_entered(body: Node2D) -> void:
 		PlayerState.health_change(-10)
 		within_rangeDAMAGE = true
 		$DamageTimer.start()
-		print('player detected')
 
 
 func _on_damage_body_exited(body: Node2D) -> void:
 	within_rangeDAMAGE = false
-	print('player out')
 	

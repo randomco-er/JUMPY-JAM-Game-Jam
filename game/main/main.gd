@@ -38,6 +38,7 @@ func _ready() -> void:
 	BackpackState.add_item(preload("res://items/weaponry/ranged/gun.tres"), 1)
 	
 	mainmenu_instance = MainMenu.instantiate()
+	
 	$HUD.add_child(mainmenu_instance)
 	
 	
