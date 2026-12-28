@@ -17,7 +17,7 @@ var ui_instance: Node = null
 var worlddroparea_instance: Node = null
 var hotbar_instance: Node = null
 var inventory_instance: Node = null
-
+var saved_scroll_offset: Vector2 = Vector2.ZERO
 
 
 var level_instance: Node = null

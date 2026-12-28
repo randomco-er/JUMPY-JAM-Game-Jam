@@ -13,6 +13,7 @@ extends Control
 @onready var closebuilding = %CloseBuilding
 @onready var ground = %Ground
 
+
 var feed_items = 0
 var heal_items = 0
 var player_speed = PlayerState.player_speed
@@ -23,6 +24,12 @@ func _ready() -> void:
 	healbar.value = PlayerState.health
 	progress.value = GameState.progress
 	load_inventory()
+	
+	overhang.scroll_offset = GameState.parallax_layers[0]
+	farbuilding.scroll_offset = GameState.parallax_layers[1]
+	closebuilding.scroll_offset = GameState.parallax_layers[2]
+	ground.scroll_offset = GameState.parallax_layers[3]
+	
 	player.play('idle') #change this to sit or sum idk
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -121,6 +128,16 @@ func _on_trek_toggled(toggled_on: bool) -> void:
 		else:
 			$HungerTimer.paused = false	
 	else:
+		GameState.parallax_layers = [
+			overhang.scroll_offset,
+			farbuilding.scroll_offset,
+			closebuilding.scroll_offset,
+			ground.scroll_offset
+		]
+		print(GameState.parallax_layers)
+		
+		
+		
 		overhang.autoscroll.x = 0
 		farbuilding.autoscroll.x = 0
 		closebuilding.autoscroll.x = 0
@@ -137,4 +154,5 @@ func _on_trek_toggled(toggled_on: bool) -> void:
 func _on_journey_timer_timeout() -> void:
 	GameState.progress +=1
 	progress.value +=1
+	
 	
