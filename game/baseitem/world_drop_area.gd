@@ -1,6 +1,6 @@
 extends Control
 
-const BASE_ITEM = preload("res://game/baseitem//BaseItem.tscn")
+const BASE_ITEM = preload("res://game/baseitem/BaseItem.tscn")
 
 func _can_drop_data(_at_position: Vector2, _data: Variant) -> bool:
 	return true
