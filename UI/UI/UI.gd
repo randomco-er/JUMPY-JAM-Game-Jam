@@ -8,9 +8,14 @@ extends Control
 @onready var progress = %ProgressBar
 @onready var scavenge = %Scavenge
 @onready var player = %Player
+@onready var overhang = %Overhang
+@onready var farbuilding = %FarBuilding
+@onready var closebuilding = %CloseBuilding
+@onready var ground = %Ground
 
 var feed_items = 0
 var heal_items = 0
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	feedbar.value = PlayerState.hunger
@@ -94,6 +99,11 @@ func _on_health_timer_timeout() -> void:
 
 func _on_trek_toggled(toggled_on: bool) -> void:
 	if toggled_on:
+		overhang.autoscroll.x = -0.5
+		farbuilding.autoscroll.x = -3
+		closebuilding.autoscroll.x = -20
+		ground.autoscroll.x = -50
+		
 		trek.text = "stop?"
 		scavenge.disabled = true
 		player.play('huss')
@@ -110,6 +120,11 @@ func _on_trek_toggled(toggled_on: bool) -> void:
 		else:
 			$HungerTimer.paused = false	
 	else:
+		overhang.autoscroll.x = 0
+		farbuilding.autoscroll.x = 0
+		closebuilding.autoscroll.x = 0
+		ground.autoscroll.x = 0
+		
 		trek.text = "trek?"
 		scavenge.disabled = false
 		player.play('idle') #change this to sit or sum

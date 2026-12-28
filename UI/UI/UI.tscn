@@ -3,7 +3,10 @@
 [ext_resource type="FontFile" uid="uid://b2e2a7v0bsja8" path="res://art/fonts/Silkscreen-Regular.ttf" id="1_ge3uj"]
 [ext_resource type="Script" uid="uid://dh0qfchthba6v" path="res://UI/UI/UI.gd" id="2_bfe3a"]
 [ext_resource type="Texture2D" uid="uid://b65ku5wu8jsc3" path="res://art/assets/close_buildings.png" id="3_bfe3a"]
+[ext_resource type="Texture2D" uid="uid://bxa2o5ljob0n" path="res://art/assets/overhang.png" id="3_nf6p0"]
+[ext_resource type="Texture2D" uid="uid://7ffoji8nt6th" path="res://art/assets/floor.png" id="4_6bpdc"]
 [ext_resource type="Texture2D" uid="uid://be6vnm247lntd" path="res://art/player/walk.png" id="4_855k3"]
+[ext_resource type="Texture2D" uid="uid://c08p7qcyl3ncr" path="res://art/assets/far_buildings.png" id="4_om6lc"]
 [ext_resource type="Texture2D" uid="uid://4trofuj06153" path="res://art/player/idle.png" id="4_ou4wr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ykpjt"]
@@ -184,6 +187,9 @@ animations = [{
 "speed": 15.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nf6p0"]
+bg_color = Color(0.58012515, 0, 0.1354922, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqr2y"]
 bg_color = Color(0.49, 0.49, 0.49, 1)
 
@@ -245,44 +251,68 @@ size_flags_vertical = 3
 
 [node name="SubViewport" type="SubViewportContainer" parent="VBoxContainer/Subviewport" unique_id=785912350]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 1.289025
-offset_bottom = -0.06604004
+anchor_bottom = 1.0
+offset_bottom = 162.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 2
 stretch = true
-metadata/_edit_use_anchors_ = true
 
 [node name="SubViewport" type="SubViewport" parent="VBoxContainer/Subviewport/SubViewport" unique_id=1592645457]
 handle_input_locally = false
-size = Vector2i(1152, 415)
+size = Vector2i(1152, 484)
 render_target_update_mode = 4
 
 [node name="Stage" type="Node2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport" unique_id=867405289]
 
-[node name="Parallax2D" type="Parallax2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage" unique_id=989635305]
+[node name="Overhang" type="Parallax2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage" unique_id=707865637]
+unique_name_in_owner = true
+scroll_scale = Vector2(-0.1, -0.1)
+repeat_size = Vector2(1150, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage/Parallax2D" unique_id=698585444]
+[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage/Overhang" unique_id=897361309]
+texture_filter = 1
+position = Vector2(576, 225)
+scale = Vector2(5, 3.3384614)
+texture = ExtResource("3_nf6p0")
+
+[node name="FarBuilding" type="Parallax2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage" unique_id=944504216]
+unique_name_in_owner = true
+repeat_size = Vector2(1150, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage/FarBuilding" unique_id=9803273]
+texture_filter = 1
+position = Vector2(576, 350)
+scale = Vector2(5, 5)
+texture = ExtResource("4_om6lc")
+
+[node name="CloseBuilding" type="Parallax2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage" unique_id=989635305]
+unique_name_in_owner = true
+repeat_size = Vector2(1150, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage/CloseBuilding" unique_id=698585444]
 texture_filter = 1
 position = Vector2(-2.5043478, 0)
 scale = Vector2(5.0086956, 5)
 texture = ExtResource("3_bfe3a")
 offset = Vector2(115.5, 52)
 
-[node name="Parallax2D2" type="Parallax2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage" unique_id=944504216]
+[node name="Ground" type="Parallax2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage" unique_id=693305209]
+unique_name_in_owner = true
+repeat_size = Vector2(1150, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage/Parallax2D2" unique_id=9803273]
-
-[node name="Parallax2D3" type="Parallax2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage" unique_id=707865637]
-
-[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage/Parallax2D3" unique_id=897361309]
+[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage/Ground" unique_id=1378307931]
+texture_filter = 1
+position = Vector2(576, 250)
+scale = Vector2(5, 5)
+texture = ExtResource("4_6bpdc")
 
 [node name="Player" type="AnimatedSprite2D" parent="VBoxContainer/Subviewport/SubViewport/SubViewport/Stage" unique_id=333898006]
 unique_name_in_owner = true
 texture_filter = 1
-position = Vector2(576, 379)
+position = Vector2(576, 370)
 scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_ge3uj")
 animation = &"huss"
@@ -311,6 +341,7 @@ theme_override_constants/margin_right = 10
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
+theme_override_styles/fill = SubResource("StyleBoxFlat_nf6p0")
 
 [node name="MainUI" type="HBoxContainer" parent="VBoxContainer/MainUINode/VBoxContainer" unique_id=2005752740]
 layout_mode = 2
