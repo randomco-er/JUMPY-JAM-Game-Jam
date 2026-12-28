@@ -145,7 +145,7 @@ size = Vector2(11, 26)
 radius = 90.02222
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1580"]
-size = Vector2(18, 26)
+size = Vector2(8, 6)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=780499704]
 script = ExtResource("1_e1580")
@@ -166,7 +166,7 @@ shape = SubResource("CircleShape2D_427j3")
 [node name="Damage" type="Area2D" parent="." unique_id=690121214]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Damage" unique_id=544989434]
-position = Vector2(9, 0)
+position = Vector2(4, 4)
 shape = SubResource("RectangleShape2D_e1580")
 
 [node name="WallCheck" type="RayCast2D" parent="." unique_id=1768373864]
