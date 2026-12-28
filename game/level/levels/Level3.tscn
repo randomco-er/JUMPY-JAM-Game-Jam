@@ -127,32 +127,26 @@ scale = Vector2(5, 5)
 contains = Array[ExtResource("6_in7eb")]([ExtResource("8_grkhw"), ExtResource("7_1n74c"), ExtResource("11_hlfqg")])
 
 [node name="Enemy" parent="." unique_id=780499704 instance=ExtResource("4_4iff5")]
-visible = false
 position = Vector2(-1119.9999, 1135.9999)
 scale = Vector2(5, 5)
 
 [node name="Enemy2" parent="." unique_id=833327540 instance=ExtResource("4_4iff5")]
-visible = false
 position = Vector2(-1207.9999, 1135.9999)
 scale = Vector2(5, 5)
 
 [node name="Enemy3" parent="." unique_id=39309597 instance=ExtResource("4_4iff5")]
-visible = false
 position = Vector2(-1391.9999, 1207.9999)
 scale = Vector2(5, 5)
 
 [node name="Ranged" parent="." unique_id=353043505 instance=ExtResource("3_n4hu3")]
-visible = false
 position = Vector2(-1719.9999, 1215.9999)
 scale = Vector2(5, 5)
 
 [node name="Ranged2" parent="." unique_id=1240151787 instance=ExtResource("3_n4hu3")]
-visible = false
 position = Vector2(-1576.0001, 1216.0001)
 scale = Vector2(5, 5)
 
 [node name="Enemy4" parent="." unique_id=1599158154 instance=ExtResource("4_4iff5")]
-visible = false
 position = Vector2(-959.99994, 1055.9999)
 scale = Vector2(5, 5)
 
