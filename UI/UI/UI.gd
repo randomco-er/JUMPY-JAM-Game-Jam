@@ -15,6 +15,7 @@ extends Control
 
 var feed_items = 0
 var heal_items = 0
+var player_speed = PlayerState.player_speed
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -99,10 +100,10 @@ func _on_health_timer_timeout() -> void:
 
 func _on_trek_toggled(toggled_on: bool) -> void:
 	if toggled_on:
-		overhang.autoscroll.x = -0.5
-		farbuilding.autoscroll.x = -3
-		closebuilding.autoscroll.x = -20
-		ground.autoscroll.x = -50
+		overhang.autoscroll.x = -0.5 * player_speed
+		farbuilding.autoscroll.x = -3 * player_speed
+		closebuilding.autoscroll.x = -20 * player_speed
+		ground.autoscroll.x = -50 * player_speed
 		
 		trek.text = "stop?"
 		scavenge.disabled = true
