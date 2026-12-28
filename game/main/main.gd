@@ -45,8 +45,6 @@ func _ready() -> void:
 	GameState.scavenge.connect(start_game_scene)
 	GameState.start_ui.connect(start_ui)
 	GameState.main_menu.connect(start_main_menu)
-	PlayerState.stamina_changed.connect(_on_player_stamina_changed)
-	PlayerState.health_changed.connect(_on_player_health_changed)
 
 	# instantiate items
 	
@@ -68,6 +66,8 @@ func start_main_menu(toggle: bool):
 func start_ui(toggle: bool):
 	print("Main recieved the start ui command! starting ui...")
 	if player_instance != null:
+		PlayerState.stamina_changed.disconnect(_on_player_stamina_changed)
+		PlayerState.health_changed.disconnect(_on_player_health_changed)
 		player_instance.queue_free()
 		level_instance.queue_free()
 		stamina_instance.queue_free()
@@ -85,6 +85,8 @@ func start_ui(toggle: bool):
 	
 func start_game_scene(toggle: bool):
 	print("Main received the start game scene command! starting game.. ")
+	PlayerState.stamina_changed.connect(_on_player_stamina_changed)
+	PlayerState.health_changed.connect(_on_player_health_changed)
 	ui_instance.queue_free()
 	player_instance = Player.instantiate()
 	level_instance = Level.instantiate()
@@ -103,3 +105,5 @@ func start_game_scene(toggle: bool):
 	$HUD.add_child(health_instance)
 	$HUD.add_child(inventory_instance)
 	$HUD.add_child(hotbar_instance)
+	
+	health_instance.get_node("Label").text = "Health: " + str(int(PlayerState.health))	
