@@ -142,7 +142,7 @@ animations = [{
 size = Vector2(11, 26)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_427j3"]
-radius = 176.18172
+radius = 104.0
 
 [node name="Ranged" type="CharacterBody2D" unique_id=780499704]
 collision_layer = 8
@@ -161,6 +161,10 @@ shape = SubResource("RectangleShape2D_kog20")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=137043304]
 shape = SubResource("CircleShape2D_427j3")
+
+[node name="ShootCooldown" type="Timer" parent="." unique_id=1558604321]
+wait_time = 2.0
+one_shot = true
 
 [connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]
 [connection signal="body_exited" from="Detection" to="." method="_on_detection_body_exited"]
