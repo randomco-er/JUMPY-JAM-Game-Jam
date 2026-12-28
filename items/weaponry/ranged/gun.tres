@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="RangedWeapon" format=3 uid="uid://83t2dcwkbkjs"]
 
-[ext_resource type="Texture2D" uid="uid://bmcwi8k0crkc3" path="res://art/items/weaponry/ranged/gun.png" id="1_ex1gi"]
+[ext_resource type="Texture2D" uid="uid://mm8vwia4a3kl" path="res://art/items/consumable/medkit.png" id="1_ex1gi"]
 [ext_resource type="Script" uid="uid://basg7safqt3it" path="res://classes/RangedWeapon.gd" id="1_lwriw"]
 
 [resource]
