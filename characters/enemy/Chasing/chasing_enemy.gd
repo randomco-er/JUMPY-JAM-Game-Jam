@@ -39,6 +39,7 @@ func _physics_process(delta: float) -> void:
 func _on_detection_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		within_range = true
+		PlayerState.health_change(-10)
 
 func _on_detection_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Player"):

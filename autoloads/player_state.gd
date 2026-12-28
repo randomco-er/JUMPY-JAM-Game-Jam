@@ -7,7 +7,8 @@ extends Node
 @export var equipped_item: ItemData
 
 signal stamina_changed(stamina: float)
-	
+signal health_changed(health: float)
+
 func is_alive():
 	return health > 0
 	
@@ -23,6 +24,7 @@ func health_change(amount: float):
 		health = 100
 	if health <0:
 		health = 0
+	PlayerState.health_changed.emit(health)
 		
 
 func hunger_change(amount: float):

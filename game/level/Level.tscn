@@ -115,7 +115,7 @@ contains = Array[ExtResource("5_o2m4a")]([ExtResource("6_al8j2"), ExtResource("6
 [node name="Crate2" parent="." unique_id=627904074 instance=ExtResource("4_efkba")]
 position = Vector2(2568.0002, 600)
 scale = Vector2(5, 5)
-contains = Array[ExtResource("5_o2m4a")]([ExtResource("10_6b447"), ExtResource("10_6b447"), ExtResource("8_al8j2")])
+contains = Array[ExtResource("5_o2m4a")]([ExtResource("8_j0e1k"), ExtResource("9_3s8n4"), ExtResource("10_6b447"), ExtResource("10_6b447")])
 
 [node name="Crate3" parent="." unique_id=868416755 instance=ExtResource("4_efkba")]
 position = Vector2(-1496, 520)

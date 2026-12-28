@@ -10,7 +10,8 @@ const Inventory: PackedScene = preload("res://UI/inventory/Inventory.tscn")
 
 const Player: PackedScene = preload("res://characters/player/Player.tscn")
 const Level: PackedScene = preload("res://game/level/Level.tscn")
-const Stamina: PackedScene = preload("res://UI/UI/stamina_label.tscn")
+const Stamina: PackedScene = preload("res://UI/UI/status/stamina/stamina_label.tscn")
+const Health : PackedScene = preload("res://UI/UI/status/health/health_label.tscn")
 
 
 var mainmenu_instance: Node = null
@@ -24,6 +25,7 @@ var saved_scroll_offset: Vector2 = Vector2.ZERO
 var level_instance: Node = null
 var player_instance: Node = null
 var stamina_instance: Node = null
+var health_instance: Node = null
 
 
 
@@ -43,12 +45,16 @@ func _ready() -> void:
 	GameState.start_ui.connect(start_ui)
 	GameState.main_menu.connect(start_main_menu)
 	PlayerState.stamina_changed.connect(_on_player_stamina_changed)
+	PlayerState.health_changed.connect(_on_player_health_changed)
 
 	# instantiate items
 	
 # links to stamina changed signal, see player.gd
 func _on_player_stamina_changed(stamina: int) -> void:
 	stamina_instance.get_node("Label").text = "Stamina: " + str(stamina)
+	
+func _on_player_health_changed(health:int):
+	health_instance.get_node("Label").text = "Health: " + str(health)	
 	
 func start_main_menu(toggle: bool):
 	print('Main recieved the main menu command! starting main menu...')
@@ -64,6 +70,7 @@ func start_ui(toggle: bool):
 		player_instance.queue_free()
 		level_instance.queue_free()
 		stamina_instance.queue_free()
+		health_instance.queue_free()
 		worlddroparea_instance.queue_free()
 		hotbar_instance.queue_free()
 		inventory_instance.queue_free()
@@ -81,6 +88,7 @@ func start_game_scene(toggle: bool):
 	player_instance = Player.instantiate()
 	level_instance = Level.instantiate()
 	stamina_instance = Stamina.instantiate()
+	health_instance = Health.instantiate()
 	worlddroparea_instance = WorldDropArea.instantiate()
 	hotbar_instance = Hotbar.instantiate()
 	inventory_instance = Inventory.instantiate()
@@ -91,5 +99,6 @@ func start_game_scene(toggle: bool):
 	
 	$HUD.add_child(worlddroparea_instance)
 	$HUD.add_child(stamina_instance)
+	$HUD.add_child(health_instance)
 	$HUD.add_child(inventory_instance)
 	$HUD.add_child(hotbar_instance)

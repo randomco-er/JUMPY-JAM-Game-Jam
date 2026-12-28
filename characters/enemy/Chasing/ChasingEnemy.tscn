@@ -164,5 +164,8 @@ shape = SubResource("CircleShape2D_427j3")
 target_position = Vector2(25, 0)
 collision_mask = 2
 
+[node name="DamageTimer" type="Timer" parent="." unique_id=699503727]
+wait_time = 2.0
+
 [connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]
 [connection signal="body_exited" from="Detection" to="." method="_on_detection_body_exited"]
