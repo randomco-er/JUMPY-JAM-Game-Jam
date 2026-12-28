@@ -62,6 +62,7 @@ func DEATH(_health, text):
 			BackpackState.remove_item(i)
 		PlayerState.health = 100
 		PlayerState.hunger = 100
+		PlayerState.dequip()
 		HotbarState.set_melee_slot(null)
 		HotbarState.set_ranged_slot(null)
 		HotbarState.set_throwable_slot(null)
