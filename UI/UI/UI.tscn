@@ -566,7 +566,6 @@ theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
 theme_override_colors/font_pressed_color = Color(0.3700197, 0.3700197, 0.3700197, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 0.29000002, 0.29000002, 1)
 theme_override_font_sizes/font_size = 60
-toggle_mode = true
 text = "Trek?"
 
 [node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/MainUINode/VBoxContainer/MainUI/InteractablesContainer/Interactables/TrekScavenge/VBoxContainer2" unique_id=391773013]
@@ -594,7 +593,6 @@ wait_time = 5.0
 [connection signal="pressed" from="VBoxContainer/MainUINode/VBoxContainer/MainUI/InteractablesContainer/Interactables/VBoxContainer/Heal/VBoxContainer/HBoxContainer/MarginContainer2/Heal" to="." method="_on_heal_pressed"]
 [connection signal="pressed" from="VBoxContainer/MainUINode/VBoxContainer/MainUI/InteractablesContainer/Interactables/VBoxContainer/Feed/VBoxContainer/HBoxContainer/MarginContainer2/Feed" to="." method="_on_feed_pressed"]
 [connection signal="pressed" from="VBoxContainer/MainUINode/VBoxContainer/MainUI/InteractablesContainer/Interactables/TrekScavenge/VBoxContainer2/MarginContainer/Trek" to="." method="_on_trek_pressed"]
-[connection signal="toggled" from="VBoxContainer/MainUINode/VBoxContainer/MainUI/InteractablesContainer/Interactables/TrekScavenge/VBoxContainer2/MarginContainer/Trek" to="." method="_on_trek_toggled"]
 [connection signal="pressed" from="VBoxContainer/MainUINode/VBoxContainer/MainUI/InteractablesContainer/Interactables/TrekScavenge/VBoxContainer2/MarginContainer2/Scavenge" to="." method="_on_scavenge_pressed"]
 [connection signal="timeout" from="HungerTimer" to="." method="_on_hunger_timer_timeout"]
 [connection signal="timeout" from="HealthTimer" to="." method="_on_health_timer_timeout"]

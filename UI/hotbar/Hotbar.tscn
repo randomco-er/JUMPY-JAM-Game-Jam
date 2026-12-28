@@ -65,6 +65,23 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Label" type="Label" parent="Backpack/MarginContainer/GridContainer/RangedWeapon" unique_id=1726837123]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 12
+text = "Ranged"
+horizontal_alignment = 1
+vertical_alignment = 2
+
 [node name="MeleeWeapon" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=602191811]
 custom_minimum_size = Vector2(87, 87)
 layout_mode = 2
@@ -85,6 +102,23 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Label2" type="Label" parent="Backpack/MarginContainer/GridContainer/MeleeWeapon" unique_id=1401905344]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 12
+text = "Melee"
+horizontal_alignment = 1
+vertical_alignment = 2
+
 [node name="Throwable" type="Panel" parent="Backpack/MarginContainer/GridContainer" unique_id=381563567]
 custom_minimum_size = Vector2(87, 87)
 layout_mode = 2
@@ -104,3 +138,20 @@ grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Label2" type="Label" parent="Backpack/MarginContainer/GridContainer/Throwable" unique_id=1647997111]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 11
+text = "Throwable"
+horizontal_alignment = 1
+vertical_alignment = 2
