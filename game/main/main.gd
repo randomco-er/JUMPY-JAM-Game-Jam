@@ -28,7 +28,11 @@ var stamina_instance: Node = null
 var health_instance: Node = null
 
 var scene_dir = "res://game/level/levels/"
-var levels = DirAccess.get_files_at("res://game/level/levels/")
+const LEVELS: Array[PackedScene] = [
+	preload("res://game/level/levels/Level1.tscn"),
+	preload("res://game/level/levels/Level2.tscn"),
+	preload("res://game/level/levels/Level3.tscn")
+]
 
 # godot built ins
 func _ready() -> void:	
@@ -118,7 +122,8 @@ func start_game_scene(toggle: bool):
 	PlayerState.health_changed.connect(_on_player_health_changed)
 	ui_instance.queue_free()
 	player_instance = Player.instantiate()
-	level_instance = load(scene_dir.path_join(levels[randi_range(0, levels.size() - 1)])).instantiate()
+	var level_scene = LEVELS.pick_random()
+	level_instance = level_scene.instantiate()
 	stamina_instance = Stamina.instantiate()
 	health_instance = Health.instantiate()
 	worlddroparea_instance = WorldDropArea.instantiate()
