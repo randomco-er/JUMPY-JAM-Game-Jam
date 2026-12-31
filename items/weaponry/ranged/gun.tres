@@ -10,6 +10,6 @@ in_chamber = 15
 recoil = 15.0
 damage = 50.0
 attack_speed = 30.0
-name = &"Gun"
+name = &"The Eviscerator"
 icon = ExtResource("1_ex1gi")
 metadata/_custom_type_script = "uid://basg7safqt3it"
