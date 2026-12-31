@@ -213,7 +213,6 @@ layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=439475522]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -224,7 +223,6 @@ theme_override_font_sizes/font_size = 40
 text = " START "
 
 [node name="CreditsButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=698690591]
-visible = false
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -236,7 +234,6 @@ theme_override_font_sizes/font_size = 40
 text = " CREDITs "
 
 [node name="ControlsButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=830850049]
-visible = false
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -250,7 +247,6 @@ text = "CONTROLs
 
 [node name="Credits" type="Control" parent="." unique_id=224301123]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -291,7 +287,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 3.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_x2k4v")
-text = "CREDITs"
+text = "Controls"
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -22,8 +22,11 @@ var display_stamina: float = 100.0
 	
 	
 func _ready():
-	pass
-
+	var level = GameState.level_scene.instantiate()
+	var spawn = level.get_node('Spawn')
+	position = spawn.position
+	level.queue_free()
+	
 func _physics_process(delta: float) -> void:
 		# local var declaraion
 		# -1 for left, 1 for right
