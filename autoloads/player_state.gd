@@ -8,7 +8,6 @@ extends Node
 
 signal stamina_changed(stamina: float)
 signal health_changed(health: float)
-
 signal equipped(item: ItemData)
 signal render_image(item: ItemData)
 
@@ -32,10 +31,11 @@ func get_hunger():
 	
 func health_change(amount: float):
 	health += amount
-	if health > 100:
-		health = 100
+	#if health > 100:
+		#health = 100
 	if health <0:
 		health = 0
+	print(health)
 	PlayerState.health_changed.emit(health)
 		
 

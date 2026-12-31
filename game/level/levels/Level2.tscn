@@ -139,7 +139,7 @@ scale = Vector2(5, 5)
 contains = Array[ExtResource("6_64f50")]([ExtResource("7_n601d"), ExtResource("8_m8e2d"), ExtResource("9_l8x2p")])
 
 [node name="Crate2" parent="." unique_id=1689887337 instance=ExtResource("5_b4qrn")]
-position = Vector2(-2776, -600.00006)
+position = Vector2(-2776, -600)
 scale = Vector2(5, 5)
 contains = Array[ExtResource("6_64f50")]([ExtResource("10_33375")])
 

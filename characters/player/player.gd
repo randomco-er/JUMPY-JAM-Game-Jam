@@ -20,7 +20,8 @@ const HURTBOX = preload("uid://dpmxgl71g1bhn")
 var current_speed: float = 400.0
 var display_stamina: float = 100.0
 	
-	
+
+
 func _ready():
 	var level = GameState.level_scene.instantiate()
 	var spawn = level.get_node('Spawn')
@@ -89,10 +90,17 @@ func _physics_process(delta: float) -> void:
 		# if releasing prematurely, cut vertical velocity to allow for falling quicker
 		if Input.is_action_just_released("space") and velocity.y < 0.0:
 			velocity.y = 0.0
+		
+		if Input.is_action_pressed("god_mode(TESTING ONLY)"):
+			current_speed = 800.0
+			jump_velocity = -800.0
+			stamina = 10000.0
+			PlayerState.health = 100000.0
 			
 		# horizontal movement
 		velocity.x = current_speed * direction
-			
+		
+		
 		move_and_slide()	 
 			
 		if was_on_floor and not is_on_floor():
