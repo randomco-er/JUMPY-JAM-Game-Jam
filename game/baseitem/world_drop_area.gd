@@ -20,6 +20,8 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	
 	if data.from.container == &"hotbar":
 		var item_data = BackpackState.containers.hotbar[data.from.index]
+		if item_data == PlayerState.equipped_item:
+			PlayerState.dequip()
 		if item_data is Throwable:
 			var ranged_slot = BackpackState.containers.hotbar[0]
 			if PlayerState.equipped_item == ranged_slot:

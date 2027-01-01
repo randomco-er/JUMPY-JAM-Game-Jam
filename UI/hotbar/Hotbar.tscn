@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b7gsowdfuwtm1"]
 
 [ext_resource type="Script" uid="uid://bovjyxwprb4eq" path="res://UI/hotbar/equipped_item_handler.gd" id="1_0h6ua"]
-[ext_resource type="Script" uid="uid://c25f1nleqk30t" path="res://UI/hotbar/hotbar_slot.gd" id="2_10yv4"]
+[ext_resource type="Script" uid="uid://hrplgc4ehf7f" path="res://UI/inventory/item_slot.gd" id="2_10yv4"]
 
 [node name="Hotbar" type="Control" unique_id=1020417137]
 z_index = 1
@@ -47,6 +47,7 @@ columns = 4
 custom_minimum_size = Vector2(87, 87)
 layout_mode = 2
 script = ExtResource("2_10yv4")
+inv_container = &"hotbar"
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/RangedWeapon" unique_id=1042596020]
 layout_mode = 1
@@ -84,6 +85,7 @@ custom_minimum_size = Vector2(87, 87)
 layout_mode = 2
 script = ExtResource("2_10yv4")
 index = 1
+inv_container = &"hotbar"
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/MeleeWeapon" unique_id=836004897]
 layout_mode = 1
@@ -121,6 +123,7 @@ custom_minimum_size = Vector2(87, 87)
 layout_mode = 2
 script = ExtResource("2_10yv4")
 index = 2
+inv_container = &"hotbar"
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/Throwable" unique_id=1092225851]
 layout_mode = 1

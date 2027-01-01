@@ -1,8 +1,9 @@
 extends Panel
 
 @export var index: int
+@export var inv_container: StringName
 @onready var icon: TextureRect = $Icon
-@onready var location = {&"container": &"inventory", &"index": index}
+@onready var location = {&"container": inv_container, &"index": index}
 
 func _ready() -> void:
 	BackpackState.changed.connect(update_ui)
