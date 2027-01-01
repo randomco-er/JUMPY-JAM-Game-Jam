@@ -25,7 +25,7 @@ func _ready() -> void:
 	feedbar.value = PlayerState.hunger
 	healbar.value = PlayerState.health
 	progress.value = GameState.progress
-	load_inventory()
+	#load_inventory()
 	
 	overhang.scroll_offset = GameState.parallax_layers[0]
 	farbuilding.scroll_offset = GameState.parallax_layers[1]
@@ -36,18 +36,18 @@ func _ready() -> void:
 	if GameState.just_scavenged:
 		scavenge.disabled = true
 	
-func load_inventory():
-	feed_items = 0
-	heal_items = 0
-	for item in BackpackState.inventory.values():
-		if item is ItemFeed:
-		
-		
-			feed_items += 1
-		elif item is ItemHeal:
-			heal_items += 1
-			
-	feednum.text = str(feed_items)
+#func load_inventory():
+#	feed_items = 0
+#	heal_items = 0
+#	for item in BackpackState.inventory.values():
+#		if item is ItemFeed:
+#		
+#		
+#			feed_items += 1
+#		elif item is ItemHeal:
+#			heal_items += 1
+#			
+#	feednum.text = str(feed_items)
 	healnum.text = str(heal_items)
 	
 func _on_scavenge_pressed() -> void:
@@ -76,7 +76,7 @@ func _on_feed_pressed() -> void:
 					BackpackState.remove_item(index) 
 					break
 					
-			load_inventory()
+			#load_inventory()
 	else:
 		$HealthTimer.paused = false
 			
@@ -94,7 +94,7 @@ func _on_heal_pressed() -> void:
 					BackpackState.remove_item(index) 
 					break
 					
-			load_inventory()
+			#load_inventory()
 	else:
 		$HealthTimer.paused = false
 		

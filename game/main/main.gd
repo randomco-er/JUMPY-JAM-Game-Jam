@@ -38,6 +38,9 @@ const LEVELS: Array[PackedScene] = [
 func _ready() -> void:	
 	BackpackState.add_item(preload("res://items/feed/mre.tres"), 1)
 	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 1)
+	BackpackState.add_item(preload("res://items/weaponry/throwable/snow_ball.tres"), 1)
+	BackpackState.add_item(preload("res://items/weaponry/ranged/gun.tres"), 1)
+	BackpackState.add_item(preload("res://items/weaponry/melee/stick.tres"), 1)
 	
 	mainmenu_instance = MainMenu.instantiate()
 	
@@ -48,37 +51,37 @@ func _ready() -> void:
 	GameState.start_ui.connect(start_ui)
 	GameState.main_menu.connect(start_main_menu)
 	
-	PlayerState.health_changed.connect(DEATH.bind("YOU DIED"))
+	#PlayerState.health_changed.connect(DEATH.bind("YOU DIED"))
 	
-func _process(delta: float) -> void:
-	if GameState.progress >= 101:
-		DEATH(100, "YOU WIN")
+#func _process(delta: float) -> void:
+#	if GameState.progress >= 101:
+#		DEATH(100, "YOU WIN")
 	
-func DEATH(_health, text):
-	if PlayerState.get_health() <= 0 or GameState.progress >= 101:
-		for child in get_children():
-			if child.name == "HUD":
-				for HUD_child in child.get_children():
-					HUD_child.queue_free()
-				continue
-			child.queue_free()
-		for i in range(8):
-			BackpackState.remove_item(i)
-		PlayerState.health = 100
-		PlayerState.hunger = 100
-		PlayerState.dequip()
-		HotbarState.set_melee_slot(null)
-		HotbarState.set_ranged_slot(null)
-		HotbarState.set_throwable_slot(null)
-		GameState.progress = 0
-		GameState.just_scavenged = false
+#func DEATH(_health, text):
+#	if PlayerState.get_health() <= 0 or GameState.progress >= 101:
+#		for child in get_children():
+#			if child.name == "HUD":
+#				for HUD_child in child.get_children():
+#					HUD_child.queue_free()
+#				continue
+#			child.queue_free()
+#		for i in range(8):
+#			BackpackState.remove_item(i)
+#		PlayerState.health = 100
+#		PlayerState.hunger = 100
+#		PlayerState.dequip()
+#		HotbarState.set_melee_slot(null)
+#		HotbarState.set_ranged_slot(null)
+#		HotbarState.set_throwable_slot(null)
+#		GameState.progress = 0
+#		GameState.just_scavenged = false
 		
-		var instance = DEATH_MESSAGE.instantiate()
-		instance.get_node("Label").text = text
-		$HUD.add_child(instance)
-		await get_tree().create_timer(3).timeout
-		instance.queue_free()
-		_ready()
+		#var instance = DEATH_MESSAGE.instantiate()
+		#instance.get_node("Label").text = text
+		#$HUD.add_child(instance)
+		#await get_tree().create_timer(3).timeout
+		#instance.queue_free()
+		#_ready()
 	
 # links to stamina changed signal, see player.gd
 func _on_player_stamina_changed(stamina: int) -> void:

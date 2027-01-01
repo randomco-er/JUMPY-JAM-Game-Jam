@@ -1,63 +1,85 @@
 extends Node
 
 # signals
-signal invChange(inventory)
+signal changed(container: StringName, index: int)
 
-# export vars
-@export var max_inventory_size: int = 8
-@export var inventory: Dictionary[int, ItemData] = {
-	0: null,
-	1: null,
-	2: null,
-	3: null,
-	4: null,
-	5: null,
-	6: null,
-	7: null
+var containers: Dictionary[StringName, Dictionary] = {
+	&"inventory": {
+		0: null,
+		1: null,
+		2: null,
+		3: null,
+		4: null,
+		5: null,
+		6: null,
+		7: null
+	},
+	&"hotbar": {
+		0: null,
+		1: null,
+		2: null,
+	}
 }
 
-func get_total_items() -> int:
-	var total := 0
-	for slot in range(1, max_inventory_size + 1):
-		if inventory.get(slot) != null:
-			total += 1
-	return total
-
-func move_slot(start_slot: int, target_slot: int):
+func move_slot(start, target):
+	if start == null:
+		return
+	if start[&"container"] == target[&"container"] and start[&"container"] == &"hotbar":
+		return
+		
+	var from_c = start[&"container"]
+	var from_i = start[&"index"]
+	var to_c = target[&"container"]
+	var to_i = target[&"index"]
+		
+	if from_c != to_c and from_c == &"inventory":
+		# hotbar to inventory switch or vice versa
+		print(to_i)
+		print(containers[from_c][from_i] is RangedWeapon)
+		match to_i:
+			0:
+				if not containers[from_c][from_i] is RangedWeapon:
+					return
+			1:
+				if not containers[from_c][from_i] is MeleeWeapon:
+					return
+			2:
+				if not containers[from_c][from_i] is Throwable:
+					return
+					
 	var tmp
-	tmp = inventory[start_slot]
-	inventory[start_slot] = inventory[target_slot]
-	inventory[target_slot] = tmp
+	tmp = containers[from_c][from_i]
+	containers[from_c][from_i] = containers[to_c][to_i]
+	containers[to_c][to_i] = tmp
+		
+	changed.emit(from_c, from_i)
+	changed.emit(to_c, to_i)
 
-func add_item(item: ItemData, amount: int = 1, index = null) -> int:
+func add_item(item: ItemData, amount: int = 1) -> int:
 	if item == null or amount <= 0:
 		return amount
 		
 	var remaining := amount
-	if not index:
-		for slot in range(max_inventory_size):
-			if remaining <= 0:
-				break
+	var edited_slot
+	for slot in containers["inventory"].size():
+		if remaining <= 0:
+			break
 
-			if inventory.get(slot) == null:
-				inventory[slot] = item
-				remaining -= 1
-	else:
-		print("adding at index", index)
-		if remaining > 0:
-			inventory[index] = item
+		if containers["inventory"].get(slot) == null:
+			containers["inventory"][slot] = item
+			edited_slot = slot
 			remaining -= 1
 
-	if remaining != amount:
-		invChange.emit(inventory)
+	changed.emit("inventory", edited_slot)
 
 	return remaining
 	
-func remove_item(slot: int) -> bool:
-	print("remove item in slot", slot)
-	if not inventory.has(slot) or inventory[slot] == null:
+func remove_item(slot: Dictionary[StringName, int]) -> bool:
+	var con = slot.keys()[0]
+	var idx = containers[con]
+	if containers[con][idx] == null:
 		return false
 
-	inventory[slot] = null
-	invChange.emit(inventory)
+	containers[con][idx] = null
+	changed.emit(con, idx)
 	return true
