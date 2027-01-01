@@ -74,12 +74,10 @@ func add_item(item: ItemData, amount: int = 1) -> int:
 
 	return remaining
 	
-func remove_item(slot: Dictionary[StringName, int]) -> bool:
-	var con = slot.keys()[0]
-	var idx = containers[con]
-	if containers[con][idx] == null:
+func remove_item(container: StringName, slot: int) -> bool:
+	if containers[container][slot] == null:
 		return false
 
-	containers[con][idx] = null
-	changed.emit(con, idx)
+	containers[container][slot] = null
+	changed.emit(container, slot)
 	return true

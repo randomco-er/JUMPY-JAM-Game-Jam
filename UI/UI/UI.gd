@@ -73,7 +73,7 @@ func _on_feed_pressed() -> void:
 			
 			for index in BackpackState.inventory:
 				if BackpackState.inventory[index] is ItemFeed:
-					BackpackState.remove_item(index) 
+					#BackpackState.remove_item(index) 
 					break
 					
 			#load_inventory()
@@ -91,7 +91,7 @@ func _on_heal_pressed() -> void:
 			
 			for index in BackpackState.inventory:
 				if BackpackState.inventory[index] is ItemHeal:
-					BackpackState.remove_item(index) 
+					#BackpackState.remove_item(index) 
 					break
 					
 			#load_inventory()
