@@ -81,3 +81,22 @@ func remove_item(container: StringName, slot: int) -> bool:
 	containers[container][slot] = null
 	changed.emit(container, slot)
 	return true
+
+func clear() -> void:
+	containers = {
+		&"inventory": {
+			0: null,
+			1: null,
+			2: null,
+			3: null,
+			4: null,
+			5: null,
+			6: null,
+			7: null
+		},
+		&"hotbar": {
+			0: null,
+			1: null,
+			2: null,
+		}
+	}

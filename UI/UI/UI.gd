@@ -25,7 +25,7 @@ func _ready() -> void:
 	feedbar.value = PlayerState.hunger
 	healbar.value = PlayerState.health
 	progress.value = GameState.progress
-	#load_inventory()
+	load_inventory()
 	
 	overhang.scroll_offset = GameState.parallax_layers[0]
 	farbuilding.scroll_offset = GameState.parallax_layers[1]
@@ -36,18 +36,16 @@ func _ready() -> void:
 	if GameState.just_scavenged:
 		scavenge.disabled = true
 	
-#func load_inventory():
-#	feed_items = 0
-#	heal_items = 0
-#	for item in BackpackState.inventory.values():
-#		if item is ItemFeed:
-#		
-#		
-#			feed_items += 1
-#		elif item is ItemHeal:
-#			heal_items += 1
-#			
-#	feednum.text = str(feed_items)
+func load_inventory():
+	feed_items = 0
+	heal_items = 0
+	for item in BackpackState.containers[&"inventory"].values():
+		if item is ItemFeed:
+			feed_items += 1
+		elif item is ItemHeal:
+			heal_items += 1
+			
+	feednum.text = str(feed_items)
 	healnum.text = str(heal_items)
 	
 func _on_scavenge_pressed() -> void:
@@ -71,12 +69,13 @@ func _on_feed_pressed() -> void:
 			PlayerState.hunger_change(25.0)
 			feedbar.value += 25 #CHANGE TO FOOD VALUE, 25 IS TEMP
 			
-			for index in BackpackState.inventory:
-				if BackpackState.inventory[index] is ItemFeed:
-					#BackpackState.remove_item(index) 
+			var inventory_container = BackpackState.containers[&"inventory"]
+			for index in inventory_container:
+				if inventory_container[index] is ItemFeed:
+					BackpackState.remove_item(&"inventory", index) 
 					break
 					
-			#load_inventory()
+			load_inventory()
 	else:
 		$HealthTimer.paused = false
 			
@@ -89,12 +88,13 @@ func _on_heal_pressed() -> void:
 			PlayerState.health_change(20.0)
 			healbar.value += 20 #CHANGE TO HEALTH VALUE, 25 IS TEMP
 			
-			for index in BackpackState.inventory:
-				if BackpackState.inventory[index] is ItemHeal:
-					#BackpackState.remove_item(index) 
+			var inventory_container = BackpackState.containers[&"inventory"]
+			for index in inventory_container:
+				if inventory_container[index] is ItemHeal:
+					BackpackState.remove_item(&"inventory", index) 
 					break
 					
-			#load_inventory()
+			load_inventory()
 	else:
 		$HealthTimer.paused = false
 		
