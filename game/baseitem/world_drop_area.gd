@@ -18,19 +18,22 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 
 	get_tree().current_scene.add_child(node)
 	
-	#if data.index == 8:
-	#	if data.item is Throwable:
-	#		if PlayerState.equipped_item == HotbarState.get_throwable_slot():
-	#			PlayerState.equipped_item = null
-	#		HotbarState.set_throwable_slot(null)
-	#	elif data.item is MeleeWeapon:
-	#		if PlayerState.equipped_item == HotbarState.get_melee_slot():
-	#			PlayerState.equipped_item = null
-	#		HotbarState.set_melee_slot(null)
-	#	elif data.item is RangedWeapon:
-	#		if PlayerState.equipped_item == HotbarState.get_ranged_slot():
-	#			PlayerState.equipped_item = null
-	#		HotbarState.set_ranged_slot(null)
-	#	data.update_ui()
-	#	return
+	if data.from.container == &"hotbar":
+		var item_data = BackpackState.containers.hotbar[data.from.index]
+		if item_data is Throwable:
+			var ranged_slot = BackpackState.containers.hotbar[0]
+			if PlayerState.equipped_item == ranged_slot:
+				PlayerState.equipped_item = null
+			BackpackState.remove_item(&"hotbar", 0)
+		elif item_data is MeleeWeapon:
+			var melee_slot = BackpackState.containers.hotbar[1]
+			if PlayerState.equipped_item == melee_slot:
+				PlayerState.equipped_item = null
+			BackpackState.remove_item(&"hotbar", 1)
+		elif item_data is RangedWeapon:
+			var throwable_slot = BackpackState.containers.hotbar[2]
+			if PlayerState.equipped_item == throwable_slot:
+				PlayerState.equipped_item = null
+			BackpackState.remove_item(&"hotbar", 2)
+	
 	BackpackState.remove_item(data.from.container, data.from.index)
