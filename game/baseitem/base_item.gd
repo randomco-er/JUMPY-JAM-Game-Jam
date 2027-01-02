@@ -36,11 +36,9 @@ func _input(event: InputEvent) -> void:
 	
 	# outline shader
 	if within_range(player.global_position, global_position):
-		print("within range")
-		material = outline_material
+		icon.material = outline_material
 	else:
-		print("not in range")
-		material = null
+		icon.material = null
 	
 	if event is InputEventMouseButton \
 	and event.button_index == MOUSE_BUTTON_LEFT \
