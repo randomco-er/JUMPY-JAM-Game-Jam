@@ -7,7 +7,7 @@ func _can_drop_data(_at_position: Vector2, _data: Variant) -> bool:
 	
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	var node = BASE_ITEM.instantiate()
-	var player = get_tree().current_scene.get_node("Player")
+	var player = get_tree().get_first_node_in_group("Player")
 	
 	node.item_data = BackpackState.containers[data.from.container][data.from.index]
 	var dir_x: float = sign(player.facing) if player.facing != 0.0 else 1.0
@@ -16,7 +16,7 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	node.linear_velocity = Vector2(300 * dir_x, -100)
 	node.angular_velocity = 15.0 * dir_x
 
-	get_tree().current_scene.add_child(node)
+	player.get_parent().add_child(node)
 	
 	if data.from.container == &"hotbar":
 		var item_data = BackpackState.containers.hotbar[data.from.index]
