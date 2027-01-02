@@ -1,13 +1,12 @@
 [gd_scene format=3 uid="uid://b1rogiwbn7btr"]
 
 [ext_resource type="Script" uid="uid://cp3mtuqv12lyq" path="res://game/baseitem/base_item.gd" id="1_1ti1l"]
-[ext_resource type="Script" uid="uid://jkqtuobymogm" path="res://game/baseitem/icon.gd" id="2_hn25r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_goh83"]
 radius = 32.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_al0if"]
-radius = 40.792156
+radius = 48.0
 
 [node name="Item" type="RigidBody2D" unique_id=2001060923]
 collision_layer = 4
@@ -18,11 +17,13 @@ script = ExtResource("1_1ti1l")
 shape = SubResource("CircleShape2D_goh83")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1951554093]
-script = ExtResource("2_hn25r")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=734741051]
+[node name="SelectionRange" type="Area2D" parent="." unique_id=734741051]
 collision_layer = 4
 collision_mask = 11
 
-[node name="Collider" type="CollisionShape2D" parent="Area2D" unique_id=779689644]
+[node name="Collider" type="CollisionShape2D" parent="SelectionRange" unique_id=779689644]
 shape = SubResource("CircleShape2D_al0if")
+
+[connection signal="mouse_entered" from="SelectionRange" to="." method="_on_selection_range_mouse_entered"]
+[connection signal="mouse_exited" from="SelectionRange" to="." method="_on_selection_range_mouse_exited"]
