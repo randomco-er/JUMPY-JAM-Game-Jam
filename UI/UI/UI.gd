@@ -50,7 +50,7 @@ func load_inventory():
 	
 func _on_scavenge_pressed() -> void:
 	print('scavenge button pressed')
-	GameState.scavenge.emit(true)
+	GameState.scavenge.emit()
 	GameState.just_scavenged = true
 	trek_distance = 0
 	$JourneyTimer.stop()
