@@ -114,6 +114,8 @@ func can_jump():
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var current_selected_item : int = PlayerState.equipped_item['index']
+		if current_selected_item == 4:
+			return
 		var hotbar : Dictionary = BackpackState.containers["hotbar"]
 		var item_data : ItemData = hotbar[current_selected_item]
 		weapon_timer.wait_time = item_data.attack_speed

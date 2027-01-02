@@ -150,7 +150,7 @@ bg_color = Color(0.94, 0.018799981, 0.018799981, 1)
 
 [node name="Ranged" type="CharacterBody2D" unique_id=780499704]
 collision_layer = 8
-collision_mask = 6
+collision_mask = 2
 script = ExtResource("1_taq2m")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1931710924]

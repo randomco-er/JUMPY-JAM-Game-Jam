@@ -6,6 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://4trofuj06153" path="res://art/player/idle.png" id="4_66s25"]
 [ext_resource type="FontFile" uid="uid://b2e2a7v0bsja8" path="res://art/fonts/Silkscreen-Regular.ttf" id="5_whjxq"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_427j3"]
+radius = 90.02222
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52sdm"]
+size = Vector2(10, 26)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_tlrvp"]
 atlas = ExtResource("3_slr8w")
 region = Rect2(0, 0, 24, 32)
@@ -142,15 +148,23 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kog20"]
 size = Vector2(11, 26)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_427j3"]
-radius = 90.02222
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1580"]
 bg_color = Color(0.94, 0.018799981, 0.018799981, 1)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=780499704]
 collision_layer = 8
 script = ExtResource("1_e1580")
+
+[node name="Detection" type="Area2D" parent="." unique_id=345423831]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=137043304]
+shape = SubResource("CircleShape2D_427j3")
+
+[node name="Damage" type="Area2D" parent="." unique_id=1053557762]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Damage" unique_id=1622221981]
+position = Vector2(11, 0)
+shape = SubResource("RectangleShape2D_52sdm")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1931710924]
 position = Vector2(-0.5, -3)
@@ -159,11 +173,6 @@ animation = &"idle"
 
 [node name="Collider" type="CollisionShape2D" parent="." unique_id=1312451855]
 shape = SubResource("RectangleShape2D_kog20")
-
-[node name="Detection" type="Area2D" parent="." unique_id=345423831]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=137043304]
-shape = SubResource("CircleShape2D_427j3")
 
 [node name="WallCheck" type="RayCast2D" parent="." unique_id=1768373864]
 target_position = Vector2(25, 0)
