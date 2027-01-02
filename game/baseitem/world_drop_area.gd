@@ -20,7 +20,7 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	
 	if data.from.container == &"hotbar":
 		var item_data = BackpackState.containers.hotbar[data.from.index]
-		if item_data == BackpackState.containers.hotbar[PlayerState.equipped_item.index]:
+		if PlayerState.equipped_item.index <= 3 and item_data == BackpackState.containers.hotbar[PlayerState.equipped_item.index]:
 			PlayerState.dequip()
 	
 	BackpackState.remove_item(data.from.container, data.from.index)
