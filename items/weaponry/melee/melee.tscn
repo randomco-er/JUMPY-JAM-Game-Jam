@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://bgj6w0dpokcso"]
+[gd_scene format=3 uid="uid://pbv807eay2hx"]
 
-[ext_resource type="Script" path="res://items/weaponry/melee/melee.gd" id="1_j8nso"]
+[ext_resource type="Script" uid="uid://3koac702bp46" path="res://items/weaponry/melee/melee.gd" id="1_j8nso"]
 [ext_resource type="Texture2D" uid="uid://del7clnrfqd1q" path="res://art/items/weaponry/melee/stick.png" id="2_52sdm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j8nso"]

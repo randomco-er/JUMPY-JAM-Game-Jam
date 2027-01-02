@@ -28,7 +28,8 @@ func _ready() -> void:
 	
 	# outline shader
 	outline_material = ShaderMaterial.new()
-	outline_material.shader = preload("uid://bpixhfm1ae31e")
+	outline_material.shader =preload("uid://bpixhfm1ae31e")
+	
 	
 	# if pixel is greater than 0.5 opacity, it's solid, used by shader
 	outline_material.set_shader_parameter("alpha_threshold", 0.5)

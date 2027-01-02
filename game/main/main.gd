@@ -35,8 +35,9 @@ const LEVELS: Array[PackedScene] = [
 
 # godot built ins
 func _ready() -> void:	
-	BackpackState.add_item(preload("res://items/feed/mre.tres"), 1)
-	BackpackState.add_item(preload("res://items/heal/bandage.tres"), 1)
+	BackpackState.add_item(preload("uid://dns78ppjyjkbe"), 1)
+	BackpackState.add_item(preload("uid://bas1wjatgkmjw"), 1)
+	BackpackState.add_item(preload("uid://hqllt6aq6ljm"), 1)
 	
 	mainmenu_instance = MainMenu.instantiate()
 	
