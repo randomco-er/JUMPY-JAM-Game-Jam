@@ -6,7 +6,6 @@ const STAMINA_DRAIN: float = 10.0
 const RANGED: PackedScene = preload("uid://c6vi1qd44hv8v")
 const THROWABLE : PackedScene = preload("uid://dawwmj1ocxd5i")
 const MELEE: PackedScene = preload("uid://pbv807eay2hx")
-
 # export vars
 @export var walk_speed: float = 250.0
 @export var sprint_speed: float = 450
@@ -18,6 +17,8 @@ const MELEE: PackedScene = preload("uid://pbv807eay2hx")
 var current_speed: float = 400.0
 var display_stamina: float = 100.0
 	
+
+@onready var ITEM_SLOT: Node2D = %ItemSlot
 
 
 func _ready():
@@ -110,23 +111,34 @@ func can_jump():
 	return false
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		var current_selected_item: ItemData = PlayerState.equipped_item
-		if current_selected_item == null:
-			return
-		if current_selected_item is MeleeWeapon:
+	if event is InputEventMouseButton:
+		var current_selected_item = PlayerState.equipped_item['index']
+		#
+		#if current_selected_item == 0 or ITEM_SLOT.get_children() == []:
+		#	clear_itemslot()
+		#	var range_node = RANGED.instantiate()
+		#	$ItemSlot.add_child(range_node)
+		#	range_node.ranged_attack(current_selected_item, facing)
+			
+		if current_selected_item == 1:
+			if %ItemSlot.get_children() != []:
+				clear_itemslot()
 			var melee_node = MELEE.instantiate()
 			$ItemSlot.add_child(melee_node)
-			melee_node.melee_attack(current_selected_item)
+			melee_node.melee_attack(BackpackState.containers["hotbar"][current_selected_item])
 			print('holding melee')
 			
-		
-		if current_selected_item is Throwable:
-			var throw_node = RANGED.instantiate()
-			$ItemSlot.add_child(throw_node)
-			throw_node.ranged_attack(current_selected_item, facing)
+		#
+		#if current_selected_item == 2 or ITEM_SLOT.get_children() == []:
+		#	clear_itemslot()
+		#	var throw_node = THROWABLE.instantiate()
+		#	$ItemSlot.add_child(throw_node)
+		#	throw_node.ranged_attack(current_selected_item, facing)
 			
-		if current_selected_item is RangedWeapon:
-			var range_node = RANGED.instantiate()
-			$ItemSlot.add_child(range_node)
-			range_node.ranged_attack(current_selected_item, facing)
+			
+		if current_selected_item == 4:
+			clear_itemslot()
+			
+func clear_itemslot():
+	for weapon in ITEM_SLOT.get_children():
+		weapon.queue_free()

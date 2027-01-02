@@ -14,7 +14,6 @@ func _process(delta: float) -> void:
 
 func ranged_attack(current_selected_item: ItemData, facing):
 	
-	HotbarState.set_throwable_slot(null)
 	PlayerState.dequip()
 	var instance: RigidBody2D = BASE_ITEM.instantiate()
 	instance.item_data = current_selected_item
