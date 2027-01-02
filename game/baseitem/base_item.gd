@@ -23,12 +23,7 @@ func _ready() -> void:
 	item_icon = item_data.icon
 	item_name = item_data.name
 	icon.texture = add_transparent_padding(item_icon, 2)
-	var size = icon.texture.get_size()
-	print(item_data)
-	if item_data is RangedWeapon:
-		icon.scale = Vector2(128.0 / size.x, 64.0 / size.y)
-	else:
-		icon.scale = Vector2(64.0 / size.x, 64.0 / size.y)
+	icon.scale = Vector2.ONE * 3
 	
 	# outline shader
 	outline_material = ShaderMaterial.new()

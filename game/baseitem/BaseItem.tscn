@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cp3mtuqv12lyq" path="res://game/baseitem/base_item.gd" id="1_1ti1l"]
 [ext_resource type="Shader" uid="uid://bpixhfm1ae31e" path="res://shaders/item_highlights.gdshader" id="1_al0if"]
+[ext_resource type="Texture2D" uid="uid://b3os6t75jotg2" path="res://art/items/weaponry/throwable/snow_ball.png" id="3_pt3xj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pt3xj"]
 shader = ExtResource("1_al0if")
@@ -24,6 +25,7 @@ script = ExtResource("1_1ti1l")
 shape = SubResource("CircleShape2D_pt3xj")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1951554093]
+texture = ExtResource("3_pt3xj")
 
 [node name="SelectionRange" type="Area2D" parent="." unique_id=734741051]
 collision_layer = 4

@@ -11,7 +11,6 @@ func _can_drop_data(_at_position: Vector2, _data: Variant) -> bool:
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	var node = BASE_ITEM.instantiate()
 	
-	
 	node.item_data = BackpackState.containers[data.from.container][data.from.index]
 	var dir_x: float = sign(player.facing) if player.facing != 0.0 else 1.0
 
