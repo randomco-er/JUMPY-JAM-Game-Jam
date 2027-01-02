@@ -22,7 +22,7 @@ var outline_material: ShaderMaterial
 func _ready() -> void:
 	item_icon = item_data.icon
 	item_name = item_data.name
-	icon.texture = item_icon
+	icon.texture = add_transparent_padding(item_icon, 2)
 	var size = icon.texture.get_size()
 	icon.scale = Vector2(64.0 / size.x, 64.0 / size.y)
 	
@@ -63,3 +63,21 @@ func _on_selection_range_mouse_entered() -> void:
 
 func _on_selection_range_mouse_exited() -> void:
 	hovering = false
+
+func add_transparent_padding(source: Texture2D, padding: int = 2) -> ImageTexture:
+	var original: Image = source.get_image()
+	var padded_image = Image.create_empty(
+		original.get_width() + padding * 2,
+		original.get_height() + padding * 2,
+		false,
+		original.get_format()
+	)
+
+	padded_image.fill(Color(0, 0, 0, 0))
+	padded_image.blit_rect(
+		original,
+		Rect2(Vector2.ZERO, original.get_size()),
+		Vector2(padding, padding)
+	)
+
+	return ImageTexture.create_from_image(padded_image)
