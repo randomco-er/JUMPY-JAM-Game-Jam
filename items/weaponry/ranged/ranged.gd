@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 
 
 
-func ranged_attack(current_selected_item : ItemData, facing:float):
+func ranged_attack(current_selected_item : ItemData, facing: int):
 	if not ranged_weapon_cooldown.is_stopped():
 					return
 

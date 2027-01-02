@@ -112,32 +112,34 @@ func can_jump():
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
-		var current_selected_item = PlayerState.equipped_item['index']
-		#
-		#if current_selected_item == 0 or ITEM_SLOT.get_children() == []:
-		#	clear_itemslot()
-		#	var range_node = RANGED.instantiate()
-		#	$ItemSlot.add_child(range_node)
-		#	range_node.ranged_attack(current_selected_item, facing)
+		var current_selected_item : int = PlayerState.equipped_item['index']
+		var hotbar : Dictionary = BackpackState.containers["hotbar"]
+		
+		#RANGED WEAPONS
+		if current_selected_item == 0 and hotbar[current_selected_item] != null:
+			if %ItemSlot.get_children() != []:
+				clear_itemslot()
+			var ranged_node = RANGED.instantiate()
+			$ItemSlot.add_child(ranged_node)
+			ranged_node.ranged_attack(hotbar[current_selected_item], facing)
 			
-		if current_selected_item == 1:
+		#MELEE WEAPONS
+		if current_selected_item == 1 and hotbar[current_selected_item] != null:
 			if %ItemSlot.get_children() != []:
 				clear_itemslot()
 			var melee_node = MELEE.instantiate()
 			$ItemSlot.add_child(melee_node)
-			melee_node.melee_attack(BackpackState.containers["hotbar"][current_selected_item])
-			print('holding melee')
-			
-		#
-		#if current_selected_item == 2 or ITEM_SLOT.get_children() == []:
-		#	clear_itemslot()
-		#	var throw_node = THROWABLE.instantiate()
-		#	$ItemSlot.add_child(throw_node)
-		#	throw_node.ranged_attack(current_selected_item, facing)
-			
-			
-		if current_selected_item == 4:
-			clear_itemslot()
+			melee_node.melee_attack(hotbar[current_selected_item])
+		
+		#THROWABLE WEAPONS
+		if current_selected_item == 2:
+			print('tried to throw')
+			#if %ItemSlot.get_children() != []:
+			#	clear_itemslot()
+			#var throw_node = THROWABLE.instantiate()
+			#$ItemSlot.add_child(throw_node)
+			#throw_node.melee_attack(BackpackState.containers["hotbar"][current_selected_item])
+			#
 			
 func clear_itemslot():
 	for weapon in ITEM_SLOT.get_children():
