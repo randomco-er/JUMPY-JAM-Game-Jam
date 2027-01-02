@@ -64,6 +64,7 @@ func _on_selection_range_mouse_entered() -> void:
 func _on_selection_range_mouse_exited() -> void:
 	hovering = false
 
+# add transparent pixels around the edges of image to support clean borders from shader
 func add_transparent_padding(source: Texture2D, padding: int = 2) -> ImageTexture:
 	var original: Image = source.get_image()
 	var padded_image = Image.create_empty(
