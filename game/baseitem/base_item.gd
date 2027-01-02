@@ -42,7 +42,6 @@ func _process(_delta: float) -> void:
 		icon.material = null
 
 func _input(event: InputEvent) -> void:
-	
 	if event is InputEventMouseButton \
 	and event.button_index == MOUSE_BUTTON_LEFT \
 	and event.pressed:
@@ -54,15 +53,24 @@ func _input(event: InputEvent) -> void:
 			queue_free()
 
 func within_range(point_a: Vector2, point_b: Vector2):
-	return hovering and (point_a.distance_to(point_b) <= INTERACTION_RADIUS)
-
+	return hovering and is_on_top() and (point_a.distance_to(point_b) <= INTERACTION_RADIUS)
 
 func _on_selection_range_mouse_entered() -> void:
 	hovering = true
 
-
 func _on_selection_range_mouse_exited() -> void:
 	hovering = false
+
+func is_on_top() -> bool:
+	var siblings = get_parent().get_children()
+	var order_index = get_index()
+	
+	for i in range(order_index + 1, siblings.size()):
+		var sibling = siblings[i]
+		if sibling is RigidBody2D and sibling.hovering:
+			return false
+			
+	return true
 
 # add transparent pixels around the edges of image to support clean borders from shader
 func add_transparent_padding(source: Texture2D, padding: int = 2) -> ImageTexture:
