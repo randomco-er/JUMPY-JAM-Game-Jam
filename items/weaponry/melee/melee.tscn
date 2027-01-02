@@ -16,7 +16,7 @@ one_shot = true
 collision_mask = 9
 
 [node name="Collider" type="CollisionShape2D" parent="Area2D" unique_id=886476653]
-position = Vector2(15, 0)
+position = Vector2(50, 0)
 shape = SubResource("RectangleShape2D_j8nso")
 
 [node name="TextureRect" type="TextureRect" parent="Area2D" unique_id=1983860502]
@@ -24,4 +24,5 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("2_52sdm")
 
+[connection signal="timeout" from="MeleeWeaponCooldown" to="." method="_on_melee_weapon_cooldown_timeout"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

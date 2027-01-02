@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://4trofuj06153" path="res://art/player/idle.png" id="2_jr8aq"]
 [ext_resource type="Texture2D" uid="uid://dkdqjo1tds27r" path="res://art/player/idlegun.png" id="4_awrgq"]
 [ext_resource type="Texture2D" uid="uid://cquin76udjnuv" path="res://art/player/jump.png" id="4_xoccb"]
-[ext_resource type="PackedScene" uid="uid://pbv807eay2hx" path="res://items/weaponry/melee/melee.tscn" id="6_awrgq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mv25b"]
 atlas = ExtResource("2_ibj0t")
@@ -237,5 +236,3 @@ wait_time = 0.1
 one_shot = true
 
 [node name="ItemSlot" type="Node2D" parent="." unique_id=1530874434]
-
-[node name="Melee" parent="ItemSlot" unique_id=1554697529 instance=ExtResource("6_awrgq")]

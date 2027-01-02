@@ -43,6 +43,7 @@ func _physics_process(delta: float) -> void:
 			facing = 1.0
 			$Sprite.flip_h = false
 			$ItemSlot.scale.x = 1			
+			
 		if velocity.x == 0:
 			if PlayerState.equipped_item != null:
 				if PlayerState.equipped_item.resource_path.get_file() == "gun.tres":
@@ -120,7 +121,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			var melee_node = MELEE.instantiate()
 			$ItemSlot.add_child(melee_node)
 			melee_node.melee_attack(current_selected_item, facing)
-			print(position, " player")
 			
 		
 		if current_selected_item is Throwable:
