@@ -116,11 +116,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		var current_selected_item: ItemData = PlayerState.equipped_item
 		if current_selected_item == null:
 			return
-			
 		if current_selected_item is MeleeWeapon:
 			var melee_node = MELEE.instantiate()
 			$ItemSlot.add_child(melee_node)
-			melee_node.melee_attack(current_selected_item, facing)
+			melee_node.melee_attack(current_selected_item)
+			print('holding melee')
 			
 		
 		if current_selected_item is Throwable:
