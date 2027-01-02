@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dawwmj1ocxd5i"]
+
+[ext_resource type="Script" uid="uid://d07w7d07hjipe" path="res://items/weaponry/throwable/throwable.gd" id="1_rw804"]
+[ext_resource type="PackedScene" uid="uid://dpmxgl71g1bhn" path="res://game/combat/hurtbox.tscn" id="2_au4s6"]
+
+[node name="Throwable" type="Node2D" unique_id=509854559]
+script = ExtResource("1_rw804")
+
+[node name="Hurtbox" parent="." unique_id=121933104 instance=ExtResource("2_au4s6")]

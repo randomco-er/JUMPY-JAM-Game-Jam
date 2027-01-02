@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://pbv807eay2hx"]
+
+[ext_resource type="Script" uid="uid://3koac702bp46" path="res://items/weaponry/melee/melee.gd" id="1_j8nso"]
+[ext_resource type="Texture2D" uid="uid://del7clnrfqd1q" path="res://art/items/weaponry/melee/stick.png" id="2_52sdm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j8nso"]
+size = Vector2(50, 112)
+
+[node name="Melee" type="Node2D" unique_id=1554697529]
+script = ExtResource("1_j8nso")
+
+[node name="MeleeWeaponCooldown" type="Timer" parent="." unique_id=2104308891]
+one_shot = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=260023644]
+collision_mask = 9
+
+[node name="Collider" type="CollisionShape2D" parent="Area2D" unique_id=886476653]
+position = Vector2(15, 0)
+shape = SubResource("RectangleShape2D_j8nso")
+
+[node name="TextureRect" type="TextureRect" parent="Area2D" unique_id=1983860502]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_52sdm")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

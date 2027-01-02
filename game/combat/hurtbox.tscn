@@ -3,16 +3,19 @@
 [ext_resource type="Script" uid="uid://sw5ljws72n7q" path="res://game/combat/hurtbox.gd" id="1_5f3x3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b33s2"]
+size = Vector2(50, 58)
 
 [node name="Hurtbox" type="Area2D" unique_id=121933104]
-collision_layer = 4
 collision_mask = 11
 script = ExtResource("1_5f3x3")
 metadata/_edit_group_ = true
 
-[node name="Collider" type="CollisionShape2D" parent="." unique_id=1657953360]
-shape = SubResource("RectangleShape2D_b33s2")
-
 [node name="DecayTimer" type="Timer" parent="." unique_id=1605577079]
 wait_time = 0.1
 one_shot = true
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1795577545]
+position = Vector2(15, 19)
+shape = SubResource("RectangleShape2D_b33s2")
+
+[connection signal="timeout" from="DecayTimer" to="." method="_on_decay_timer_timeout"]

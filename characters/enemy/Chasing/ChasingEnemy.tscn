@@ -145,15 +145,11 @@ size = Vector2(11, 26)
 [sub_resource type="CircleShape2D" id="CircleShape2D_427j3"]
 radius = 90.02222
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1580"]
-size = Vector2(8, 6)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1580"]
 bg_color = Color(0.94, 0.018799981, 0.018799981, 1)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=780499704]
 collision_layer = 8
-collision_mask = 2
 script = ExtResource("1_e1580")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1931710924]
@@ -168,12 +164,6 @@ shape = SubResource("RectangleShape2D_kog20")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=137043304]
 shape = SubResource("CircleShape2D_427j3")
-
-[node name="Damage" type="Area2D" parent="." unique_id=690121214]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Damage" unique_id=544989434]
-position = Vector2(4, 4)
-shape = SubResource("RectangleShape2D_e1580")
 
 [node name="WallCheck" type="RayCast2D" parent="." unique_id=1768373864]
 target_position = Vector2(25, 0)
@@ -206,6 +196,4 @@ show_percentage = false
 
 [connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]
 [connection signal="body_exited" from="Detection" to="." method="_on_detection_body_exited"]
-[connection signal="body_entered" from="Damage" to="." method="_on_damage_body_entered"]
-[connection signal="body_exited" from="Damage" to="." method="_on_damage_body_exited"]
 [connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]
