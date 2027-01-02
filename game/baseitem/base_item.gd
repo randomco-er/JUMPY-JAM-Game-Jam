@@ -11,6 +11,7 @@ const INTERACTION_RADIUS = 200.0
 # variables
 @onready var icon: Sprite2D = $Icon
 @onready var selection_range: Area2D = $SelectionRange
+@onready var player: CharacterBody2D = get_tree().get_first_node_in_group("Player")
 var hovering: bool = false
 
 var item_name: StringName
@@ -27,18 +28,20 @@ func _ready() -> void:
 	
 	# outline shader
 	outline_material = ShaderMaterial.new()
-	outline_material.shader = load("res://shaders/item_highlights.gdshader")
-	outline_material.set_shader_parameter("outline_width", 15.0)
-	outline_material.set_shader_parameter("outline_color", Color.WHITE)
-
-func _input(event: InputEvent) -> void:
-	var player = get_node("/root/Main/Player")
+	outline_material.shader = preload("uid://bpixhfm1ae31e")
 	
+	# if pixel is greater than 0.5 opacity, it's solid, used by shader
+	outline_material.set_shader_parameter("alpha_threshold", 0.5)
+	outline_material.set_shader_parameter("border_width", 2)
+
+func _process(_delta: float) -> void:
 	# outline shader
 	if within_range(player.global_position, global_position):
 		icon.material = outline_material
 	else:
 		icon.material = null
+
+func _input(event: InputEvent) -> void:
 	
 	if event is InputEventMouseButton \
 	and event.button_index == MOUSE_BUTTON_LEFT \

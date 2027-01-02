@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://b1rogiwbn7btr"]
 
 [ext_resource type="Script" uid="uid://cp3mtuqv12lyq" path="res://game/baseitem/base_item.gd" id="1_1ti1l"]
+[ext_resource type="Shader" uid="uid://bpixhfm1ae31e" path="res://shaders/item_highlights.gdshader" id="1_al0if"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pt3xj"]
+shader = ExtResource("1_al0if")
+shader_parameter/alpha_threshold = 0.01
+shader_parameter/border_width = 2
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_goh83"]
 radius = 32.0
@@ -9,6 +15,7 @@ radius = 32.0
 radius = 48.0
 
 [node name="Item" type="RigidBody2D" unique_id=2001060923]
+material = SubResource("ShaderMaterial_pt3xj")
 collision_layer = 4
 collision_mask = 10
 script = ExtResource("1_1ti1l")
