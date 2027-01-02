@@ -40,8 +40,13 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		sprite.play("idle")
 
-	if velocity.x != 0:
-		sprite.flip_h = velocity.x < 1
+	if velocity.x > 0:
+		sprite.flip_h = false
+		$Damage.scale.x = 1
+	else:
+		sprite.flip_h = true
+		$Damage.scale.x = -1
+		
 
 	move_and_slide()
 	
@@ -57,9 +62,9 @@ func _physics_process(delta: float) -> void:
 	
 func _on_detection_body_entered(body: Node2D) -> void:
 		within_range = true
+		print('detected')
 func _on_detection_body_exited(body: Node2D) -> void:
 		within_range = false
-		
 
 func player_in_view(facing):
 	var forward := Vector2.RIGHT.rotated(global_rotation) * facing as Vector2
@@ -76,7 +81,6 @@ func _on_damage_body_entered(body: Node2D) -> void:
 		PlayerState.health_change(-10)
 		within_rangeDAMAGE = true
 		$DamageTimer.start()
-
 
 func _on_damage_body_exited(body: Node2D) -> void:
 	within_rangeDAMAGE = false

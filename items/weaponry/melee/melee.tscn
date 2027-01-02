@@ -4,16 +4,16 @@
 [ext_resource type="Texture2D" uid="uid://del7clnrfqd1q" path="res://art/items/weaponry/melee/stick.png" id="2_52sdm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j8nso"]
-size = Vector2(50, 112)
+size = Vector2(59, 112)
 
 [node name="Melee" type="Node2D" unique_id=1554697529]
 script = ExtResource("1_j8nso")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=260023644]
-collision_mask = 9
+collision_mask = 24
 
 [node name="Collider" type="CollisionShape2D" parent="Area2D" unique_id=886476653]
-position = Vector2(50, 0)
+position = Vector2(45.5, 0)
 shape = SubResource("RectangleShape2D_j8nso")
 
 [node name="TextureRect" type="TextureRect" parent="Area2D" unique_id=1983860502]

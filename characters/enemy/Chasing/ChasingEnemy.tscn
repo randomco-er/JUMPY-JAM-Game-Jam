@@ -153,6 +153,7 @@ bg_color = Color(0.94, 0.018799981, 0.018799981, 1)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=780499704]
 collision_layer = 8
+collision_mask = 10
 script = ExtResource("1_e1580")
 
 [node name="Detection" type="Area2D" parent="." unique_id=345423831]
@@ -161,6 +162,7 @@ script = ExtResource("1_e1580")
 shape = SubResource("CircleShape2D_427j3")
 
 [node name="Damage" type="Area2D" parent="." unique_id=1053557762]
+collision_layer = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Damage" unique_id=1622221981]
 position = Vector2(11, 0)
@@ -205,4 +207,6 @@ show_percentage = false
 
 [connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]
 [connection signal="body_exited" from="Detection" to="." method="_on_detection_body_exited"]
+[connection signal="body_entered" from="Damage" to="." method="_on_damage_body_entered"]
+[connection signal="body_exited" from="Damage" to="." method="_on_damage_body_exited"]
 [connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]

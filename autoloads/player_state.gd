@@ -34,7 +34,6 @@ func health_change(amount: float):
 		#health = 100
 	if health <0:
 		health = 0
-	print(health)
 	PlayerState.health_changed.emit(health)
 		
 

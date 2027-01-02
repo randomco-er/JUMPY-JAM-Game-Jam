@@ -326,7 +326,8 @@ joypads/ignore_joypad_on_unfocused_application=true
 2d_physics/layer_1="Player"
 2d_physics/layer_2="Terrain"
 2d_physics/layer_3="Objects"
-2d_physics/layer_4="Enemies"
+2d_physics/layer_4="Chasing"
+2d_physics/layer_5="Ranged"
 
 [physics]
 
