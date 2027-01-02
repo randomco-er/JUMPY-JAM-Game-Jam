@@ -40,12 +40,15 @@ func move_slot(start, target):
 			0:
 				if not containers[from_c][from_i] is RangedWeapon:
 					return
+				PlayerState.equipped_item = {&"container": to_c, &"index": to_i}
 			1:
 				if not containers[from_c][from_i] is MeleeWeapon:
 					return
+				PlayerState.equipped_item = {&"container": to_c, &"index": to_i}
 			2:
 				if not containers[from_c][from_i] is Throwable:
 					return
+				PlayerState.equipped_item = {&"container": to_c, &"index": to_i}
 					
 	var tmp
 	tmp = containers[from_c][from_i]

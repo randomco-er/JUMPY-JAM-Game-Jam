@@ -1,4 +1,5 @@
 extends Panel
+class_name ItemSlot
 
 @export var index: int
 @export var inv_container: StringName
@@ -19,7 +20,7 @@ func update_ui(container: StringName, id: int) -> void:
 		icon.texture = null
 		tooltip_text = ""
 		return
-
+		
 	icon.texture = item_data.icon
 	tooltip_text = item_data.name
 

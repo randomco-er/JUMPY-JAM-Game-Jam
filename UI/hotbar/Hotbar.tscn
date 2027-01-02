@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b7gsowdfuwtm1"]
 
 [ext_resource type="Script" uid="uid://bovjyxwprb4eq" path="res://UI/hotbar/equipped_item_handler.gd" id="1_0h6ua"]
-[ext_resource type="Script" uid="uid://hrplgc4ehf7f" path="res://UI/inventory/item_slot.gd" id="2_10yv4"]
+[ext_resource type="Script" uid="uid://caopa1gfj7l1x" path="res://UI/hotbar/hotbar_slot.gd" id="2_10yv4"]
 
 [node name="Hotbar" type="Control" unique_id=1020417137]
 z_index = 1
@@ -101,7 +101,7 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label2" type="Label" parent="Backpack/MarginContainer/GridContainer/MeleeWeapon" unique_id=1401905344]
+[node name="Label" type="Label" parent="Backpack/MarginContainer/GridContainer/MeleeWeapon" unique_id=1401905344]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -139,7 +139,7 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label2" type="Label" parent="Backpack/MarginContainer/GridContainer/Throwable" unique_id=1647997111]
+[node name="Label" type="Label" parent="Backpack/MarginContainer/GridContainer/Throwable" unique_id=1647997111]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
