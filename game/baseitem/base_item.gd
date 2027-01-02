@@ -2,6 +2,7 @@ extends RigidBody2D
 
 # constants
 const INTERACTION_RADIUS = 200.0
+const SHADER_BORDER_WIDTH = 2
 
 # export vars
 @export var item_data: ItemData
@@ -22,7 +23,7 @@ var outline_material: ShaderMaterial
 func _ready() -> void:
 	item_icon = item_data.icon
 	item_name = item_data.name
-	icon.texture = add_transparent_padding(item_icon, 2)
+	icon.texture = add_transparent_padding(item_icon, SHADER_BORDER_WIDTH)
 	icon.scale = Vector2.ONE * 3
 	
 	# outline shader
@@ -32,7 +33,7 @@ func _ready() -> void:
 	
 	# if pixel is greater than 0.5 opacity, it's solid, used by shader
 	outline_material.set_shader_parameter("alpha_threshold", 0.5)
-	outline_material.set_shader_parameter("border_width", 2)
+	outline_material.set_shader_parameter("border_width", SHADER_BORDER_WIDTH)
 
 func _process(_delta: float) -> void:
 	# outline shader

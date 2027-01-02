@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_pt4vl")
-feed = 35.0
+feed = 30.0
 name = &"MRE"
 icon = ExtResource("1_0gguu")
 metadata/_custom_type_script = "uid://bk276ibkmhn0x"
