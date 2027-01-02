@@ -29,8 +29,8 @@ var health_instance: Node = null
 
 const LEVELS: Array[PackedScene] = [
 	preload("uid://jijj4bcwtojs"),
-	preload("uid://dahpcoojqass1"),
-	preload("uid://tsi0nxdfhoc7"),
+	#preload("uid://dahpcoojqass1"),
+	#preload("uid://tsi0nxdfhoc7"),
 ]
 
 # godot built ins

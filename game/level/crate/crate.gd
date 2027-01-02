@@ -1,11 +1,30 @@
 extends Node2D
 
-@export var contains: Array[ItemData] = []
+@export var quantity: int
+
+enum item_class {weaponry, food, medical}
+
+@export var selected_class: item_class
 
 @onready var before_item_spew: Timer = $BeforeItemSpew
 @onready var item_delay: Timer = $ItemDelay
-const BASE_ITEM = preload("res://game/baseitem/BaseItem.tscn")
 
+var class_items: Dictionary[item_class, Array] = {
+	item_class.weaponry: [
+		preload("uid://hqllt6aq6ljm"),
+		preload("uid://83t2dcwkbkjs"),
+		preload("uid://c3ieywsjav2r5"),
+	],
+	item_class.food: [
+		preload("uid://dns78ppjyjkbe"),
+	],
+	item_class.medical: [
+		preload("uid://mjnks6ymfg6i"),
+		preload("uid://bas1wjatgkmjw"),
+	]
+}
+
+const BASE_ITEM = preload("uid://b1rogiwbn7btr")
 var opened = false
 var sprite: AnimatedSprite2D
 var within_range = false
@@ -40,11 +59,13 @@ func _on_sprite_animation_finished() -> void:
 	await before_item_spew.timeout
 	
 	item_delay.start()
-	for item in contains:
+	
+	var available_items = class_items[selected_class]
+	for item in range(quantity):
 		await item_delay.timeout
 		
 		var instance = BASE_ITEM.instantiate()
-		instance.item_data = item
+		instance.item_data = available_items.pick_random()
 		
 		instance.position = position + Vector2(0, -40)
 		instance.linear_velocity = Vector2(randf_range(-250, 250), -500)
@@ -53,7 +74,6 @@ func _on_sprite_animation_finished() -> void:
 		get_parent().add_child(instance)
 		item_delay.start()
 		
-	contains.resize(0)
 	before_item_spew.start()
 	await before_item_spew.timeout
 		

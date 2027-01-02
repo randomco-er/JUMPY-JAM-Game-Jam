@@ -3,12 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://cfsmhw4w33mjq" path="res://game/level/campfire/campfire.tscn" id="1_o4sqj"]
 [ext_resource type="Texture2D" uid="uid://cabqdvdhb71vs" path="res://art/assets/tilesets/tilemap.png" id="3_gygjc"]
 [ext_resource type="PackedScene" uid="uid://c0sxtg35ginqy" path="res://game/level/crate/Crate.tscn" id="4_efkba"]
-[ext_resource type="Script" uid="uid://depqnyukkgqhv" path="res://classes/ItemData.gd" id="5_o2m4a"]
-[ext_resource type="Resource" uid="uid://dns78ppjyjkbe" path="res://items/feed/mre.tres" id="6_al8j2"]
-[ext_resource type="Resource" uid="uid://mjnks6ymfg6i" path="res://items/heal/med_kit.tres" id="7_o4sqj"]
-[ext_resource type="Resource" uid="uid://bas1wjatgkmjw" path="res://items/heal/bandage.tres" id="8_j0e1k"]
-[ext_resource type="Resource" uid="uid://hqllt6aq6ljm" path="res://items/weaponry/melee/stick.tres" id="9_3s8n4"]
-[ext_resource type="Resource" uid="uid://c3ieywsjav2r5" path="res://items/weaponry/throwable/snow_ball.tres" id="10_6b447"]
 [ext_resource type="PackedScene" uid="uid://bkjey64tomki4" path="res://characters/enemy/Chasing/ChasingEnemy.tscn" id="10_j0e1k"]
 [ext_resource type="PackedScene" uid="uid://brm817f3p0a4m" path="res://characters/enemy/Ranged/RangedEnemy.tscn" id="11_3s8n4"]
 
@@ -110,17 +104,20 @@ tile_set = SubResource("TileSet_6mf6y")
 [node name="Crate" parent="." unique_id=1467434586 instance=ExtResource("4_efkba")]
 position = Vector2(1192, 680.00006)
 scale = Vector2(5, 5)
-contains = Array[ExtResource("5_o2m4a")]([ExtResource("6_al8j2"), ExtResource("6_al8j2"), ExtResource("7_o4sqj")])
+quantity = 3
+selected_class = 1
 
 [node name="Crate2" parent="." unique_id=627904074 instance=ExtResource("4_efkba")]
 position = Vector2(2568.0002, 600)
 scale = Vector2(5, 5)
-contains = Array[ExtResource("5_o2m4a")]([ExtResource("8_j0e1k"), ExtResource("9_3s8n4"), ExtResource("10_6b447"), ExtResource("10_6b447")])
+quantity = 2
+selected_class = 2
 
 [node name="Crate3" parent="." unique_id=868416755 instance=ExtResource("4_efkba")]
 position = Vector2(-1496, 520)
 scale = Vector2(5, 5)
-contains = Array[ExtResource("5_o2m4a")]([ExtResource("9_3s8n4"), ExtResource("6_al8j2"), ExtResource("6_al8j2"), ExtResource("8_j0e1k")])
+quantity = 3
+selected_class = 2
 
 [node name="ChasingEnemy" parent="." unique_id=780499704 instance=ExtResource("10_j0e1k")]
 position = Vector2(1575.9999, 656)
