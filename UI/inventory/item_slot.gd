@@ -5,7 +5,6 @@ class_name ItemSlot
 @export var inv_container: StringName
 @onready var icon: TextureRect = $Icon
 @onready var location = {&"container": inv_container, &"index": index}
-@onready var label := $Label
 
 func _ready() -> void:
 	BackpackState.changed.connect(update_ui)
@@ -29,13 +28,11 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 	if not data:
 		return null
 		
-	if label:
-		label.hide()
-		
 	var preview = duplicate()
+	var label = preview.get_node("Label")
 	
 	if label:
-		label.show()
+		label.queue_free()
 		
 	var c = Control.new()
 	c.z_index = 2

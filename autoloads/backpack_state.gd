@@ -32,24 +32,26 @@ func move_slot(start, target):
 	var to_c = target[&"container"]
 	var to_i = target[&"index"]
 		
-	if from_c != to_c and from_c == &"inventory":
+	if from_c != to_c:
 		# hotbar to inventory switch or vice versa
-		print(to_i)
-		print(containers[from_c][from_i] is RangedWeapon)
-		match to_i:
-			0:
-				if not containers[from_c][from_i] is RangedWeapon:
-					return
-				PlayerState.equipped_item = {&"container": to_c, &"index": to_i}
-			1:
-				if not containers[from_c][from_i] is MeleeWeapon:
-					return
-				PlayerState.equipped_item = {&"container": to_c, &"index": to_i}
-			2:
-				if not containers[from_c][from_i] is Throwable:
-					return
-				PlayerState.equipped_item = {&"container": to_c, &"index": to_i}
-					
+		if from_c == &"inventory":
+			match to_i: # if moving to hotbar, validate and equip
+				0:
+					if not containers[from_c][from_i] is RangedWeapon:
+						return
+					PlayerState.equipped_item = {&"container": to_c, &"index": to_i}
+				1:
+					if not containers[from_c][from_i] is MeleeWeapon:
+						return
+					PlayerState.equipped_item = {&"container": to_c, &"index": to_i}
+				2:
+					if not containers[from_c][from_i] is Throwable:
+						return
+					PlayerState.equipped_item = {&"container": to_c, &"index": to_i}
+		else:
+			# dequip if moving from hotbar to inventory
+			PlayerState.dequip()
+	
 	var tmp
 	tmp = containers[from_c][from_i]
 	containers[from_c][from_i] = containers[to_c][to_i]
