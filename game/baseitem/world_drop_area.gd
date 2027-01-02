@@ -16,7 +16,7 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	node.linear_velocity = Vector2(300 * dir_x, -100)
 	node.angular_velocity = 15.0 * dir_x
 
-	player.get_parent().add_child(node)
+	get_tree().get_first_node_in_group("Level").add_child(node)
 	
 	if data.from.container == &"hotbar":
 		var item_data = BackpackState.containers.hotbar[data.from.index]
