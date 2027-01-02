@@ -1,9 +1,9 @@
 extends Node
 
-signal scavenge(toggled: bool)
-signal start_game(toggled: bool)
-signal start_ui(toggled:bool)
-signal main_menu(toggled:bool)
+signal scavenge()
+signal start_game()
+signal start_ui()
+signal main_menu()
 
 var just_scavenged = false as bool
 

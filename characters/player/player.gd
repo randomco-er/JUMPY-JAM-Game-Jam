@@ -45,10 +45,10 @@ func _physics_process(delta: float) -> void:
 			$ItemSlot.scale.x = 1			
 			
 		if velocity.x == 0:
-			if PlayerState.equipped_item != null:
-				if PlayerState.equipped_item.resource_path.get_file() == "gun.tres":
-					$Sprite.play("idlegun")
-			else:
+			#if PlayerState.equipped_item != null:
+			#	if PlayerState.equipped_item.resource_path.get_file() == "gun.tres":
+			#		$Sprite.play("idlegun")
+			#else:
 				$Sprite.play("idle")
 		else:
 				$Sprite.play("huss")
@@ -99,8 +99,6 @@ func _physics_process(delta: float) -> void:
 			
 		# horizontal movement
 		velocity.x = current_speed * direction
-		
-		
 		move_and_slide()	 
 			
 		if was_on_floor and not is_on_floor():

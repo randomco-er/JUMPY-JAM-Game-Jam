@@ -1,28 +1,38 @@
 [gd_scene format=3 uid="uid://b1rogiwbn7btr"]
 
 [ext_resource type="Script" uid="uid://cp3mtuqv12lyq" path="res://game/baseitem/base_item.gd" id="1_1ti1l"]
-[ext_resource type="Script" uid="uid://jkqtuobymogm" path="res://game/baseitem/icon.gd" id="2_hn25r"]
+[ext_resource type="Shader" uid="uid://bpixhfm1ae31e" path="res://shaders/item_highlights.gdshader" id="1_al0if"]
+[ext_resource type="Texture2D" uid="uid://b3os6t75jotg2" path="res://art/items/weaponry/throwable/snow_ball.png" id="3_pt3xj"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_goh83"]
-radius = 32.0
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pt3xj"]
+shader = ExtResource("1_al0if")
+shader_parameter/alpha_threshold = 0.01
+shader_parameter/border_width = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pt3xj"]
+radius = 25.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_al0if"]
-radius = 40.792156
+radius = 48.0
 
 [node name="Item" type="RigidBody2D" unique_id=2001060923]
+material = SubResource("ShaderMaterial_pt3xj")
 collision_layer = 4
 collision_mask = 10
 script = ExtResource("1_1ti1l")
 
 [node name="Collider" type="CollisionShape2D" parent="." unique_id=247104211]
-shape = SubResource("CircleShape2D_goh83")
+shape = SubResource("CircleShape2D_pt3xj")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1951554093]
-script = ExtResource("2_hn25r")
+texture = ExtResource("3_pt3xj")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=734741051]
+[node name="SelectionRange" type="Area2D" parent="." unique_id=734741051]
 collision_layer = 4
 collision_mask = 11
 
-[node name="Collider" type="CollisionShape2D" parent="Area2D" unique_id=779689644]
+[node name="Collider" type="CollisionShape2D" parent="SelectionRange" unique_id=779689644]
 shape = SubResource("CircleShape2D_al0if")
+
+[connection signal="mouse_entered" from="SelectionRange" to="." method="_on_selection_range_mouse_entered"]
+[connection signal="mouse_exited" from="SelectionRange" to="." method="_on_selection_range_mouse_exited"]

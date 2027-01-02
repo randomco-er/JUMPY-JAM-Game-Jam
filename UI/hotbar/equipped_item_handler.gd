@@ -1,28 +1,25 @@
 extends Control
 
 func _unhandled_input(event: InputEvent) -> void:
-	var ranged_slot = HotbarState.get_ranged_slot()
-	var melee_slot = HotbarState.get_melee_slot()
-	var throwable_slot = HotbarState.get_throwable_slot()
+	var equipped_index = PlayerState.equipped_item.index
+	var ranged_slot = {&"container": &"hotbar", &"index": 0}
+	var melee_slot = {&"container": &"hotbar", &"index": 1}
+	var throwable_slot = {&"container": &"hotbar", &"index": 2}
 	
 	if event.is_action_pressed("equip_ranged"):
-		if PlayerState.equipped_item == ranged_slot or ranged_slot == null:
+		if equipped_index == 0:
 			PlayerState.dequip()
 		else:
-			if not ranged_slot == null:
-				PlayerState.equip(HotbarState.get_ranged_slot())
-				PlayerState.render_image.emit(PlayerState.equipped_item)
+			PlayerState.equipped_item = ranged_slot
 		
 	if event.is_action_pressed("equip_melee"):
-		if PlayerState.equipped_item == melee_slot or melee_slot == null:
+		if equipped_index == 1:
 			PlayerState.dequip()
 		else:
-			if not melee_slot == null:
-				PlayerState.equip(HotbarState.get_melee_slot())
+			PlayerState.equipped_item = melee_slot
 				
 	if event.is_action_pressed("equip_throwable"):
-		if PlayerState.equipped_item == throwable_slot or throwable_slot == null:
+		if equipped_index == 2:
 			PlayerState.dequip()
 		else:
-			if not throwable_slot == null:
-				PlayerState.equip(HotbarState.get_throwable_slot())
+			PlayerState.equipped_item = throwable_slot

@@ -3,7 +3,6 @@
 [ext_resource type="Theme" uid="uid://dplqdr5r2h68w" path="res://UI/ui_themes/main_menu.tres" id="1_yc0tk"]
 [ext_resource type="Script" uid="uid://bhbs80i4oyeyn" path="res://UI/UI/main_menu/main_menu.gd" id="2_x2k4v"]
 [ext_resource type="Texture2D" uid="uid://br7eq4bsciyxc" path="res://art/assets/spritesheets/mainmenu_spritesheet.png" id="3_yc0tk"]
-[ext_resource type="Script" uid="uid://wb2mfwoj4aof" path="res://UI/UI/main_menu/background.gd" id="4_x2k4v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x2k4v"]
 atlas = ExtResource("3_yc0tk")
@@ -166,7 +165,6 @@ scale = Vector2(8, 8.006173)
 sprite_frames = SubResource("SpriteFrames_3oxae")
 animation = &"start"
 frame_progress = 0.26330218
-script = ExtResource("4_x2k4v")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1892991128]
 layout_mode = 1
@@ -247,6 +245,7 @@ text = "CONTROLs
 
 [node name="Credits" type="Control" parent="." unique_id=224301123]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

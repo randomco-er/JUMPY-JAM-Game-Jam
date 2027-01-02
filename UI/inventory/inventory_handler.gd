@@ -3,26 +3,12 @@ extends Control
 # onready vars
 @onready var inventory_home: Vector2 = position
 
-var data_bk
-
 # variables	
 var inventory_open: bool = true
 var inventory_tween: Tween
 		
 func _ready() -> void:
-	_on_inventory_change(BackpackState.inventory)
-	#print('inventory created')
-	#print(BackpackState.inventory)
 	toggle_inventory()
-	BackpackState.invChange.connect(_on_inventory_change)
-		
-func _on_inventory_change(inventory: Dictionary) -> void:
-	var slots: Array = $Backpack/MarginContainer/GridContainer.get_children()
-	print(slots)
-	for i in range(slots.size()):
-		var inventory_slot = i
-		slots[i].item = inventory.get(inventory_slot, null)
-		slots[i].update_ui()
 
 func toggle_inventory() -> void:
 	inventory_open = not inventory_open # toggle inventory_open setting
@@ -46,15 +32,6 @@ func toggle_inventory() -> void:
 		var offscreen: Vector2 = inventory_home + Vector2(position.x, size.y)
 		inventory_tween.tween_property(self, "position", offscreen, 0.25)
 		inventory_tween.tween_callback(func(): visible = false)
-		
-func _notification(what: int) -> void:
-	if what == Node.NOTIFICATION_DRAG_BEGIN:
-		data_bk = get_viewport().gui_get_drag_data()
-	if what == Node.NOTIFICATION_DRAG_END:
-		if not is_drag_successful():
-			if data_bk:
-				data_bk.icon.show()
-				data_bk = null
 		
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory_toggle"):

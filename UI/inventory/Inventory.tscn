@@ -46,6 +46,7 @@ columns = 4
 custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("2_nqiy8")
+inv_container = &"inventory"
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot" unique_id=828345724]
 layout_mode = 1
@@ -67,6 +68,7 @@ custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("2_nqiy8")
 index = 1
+inv_container = &"inventory"
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot2" unique_id=17617886]
 layout_mode = 1
@@ -88,6 +90,7 @@ custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("2_nqiy8")
 index = 2
+inv_container = &"inventory"
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot3" unique_id=22040210]
 layout_mode = 1
@@ -109,6 +112,7 @@ custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("2_nqiy8")
 index = 3
+inv_container = &"inventory"
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot4" unique_id=1876511273]
 layout_mode = 1
@@ -130,6 +134,7 @@ custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("2_nqiy8")
 index = 4
+inv_container = &"inventory"
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot5" unique_id=1101952548]
 layout_mode = 1
@@ -151,6 +156,7 @@ custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("2_nqiy8")
 index = 5
+inv_container = &"inventory"
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot6" unique_id=1930005257]
 layout_mode = 1
@@ -172,6 +178,7 @@ custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("2_nqiy8")
 index = 6
+inv_container = &"inventory"
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot7" unique_id=166342126]
 layout_mode = 1
@@ -193,6 +200,7 @@ custom_minimum_size = Vector2(135, 135)
 layout_mode = 2
 script = ExtResource("2_nqiy8")
 index = 7
+inv_container = &"inventory"
 
 [node name="Icon" type="TextureRect" parent="Backpack/MarginContainer/GridContainer/ItemSlot8" unique_id=2108270049]
 layout_mode = 1

@@ -4,21 +4,20 @@ extends Node
 @export var health: float = 100.0
 @export var hunger: float = 100.0
 @export var player_speed: int = 1 #USE WHEN THE PLAYER HAS A VEHICLE TO MOVE THE BG FASTER
-@export var equipped_item: ItemData
+@export var equipped_item: Variant = {&"container": &"hotbar", &"index": 4}: # 4th index represents no equipped item
+	set(value):
+		# update incoming and target slot (includes index 4, has no output; could be optimized?)
+		var tmp = equipped_item # remember the old value before updating it
+		equipped_item = value
+		BackpackState.changed.emit(&"hotbar", tmp.index)
+		BackpackState.changed.emit(&"hotbar", value[&"index"])
 
 signal stamina_changed(stamina: float)
 signal health_changed(health: float)
-signal equipped(item: ItemData)
 signal render_image(item: ItemData)
-
-	
-func equip(item: ItemData):
-	equipped_item = item
-	equipped.emit(item)
 	
 func dequip():
-	equipped_item = null
-	equipped.emit(null)
+	equipped_item = {&"container": &"hotbar", &"index": 4}
 	
 func is_alive():
 	return health > 0

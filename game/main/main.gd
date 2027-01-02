@@ -27,11 +27,10 @@ var player_instance: Node = null
 var stamina_instance: Node = null
 var health_instance: Node = null
 
-var scene_dir = "res://game/level/levels/"
 const LEVELS: Array[PackedScene] = [
-	preload("res://game/level/levels/Level1.tscn"),
-	preload("res://game/level/levels/Level2.tscn"),
-	preload("res://game/level/levels/Level3.tscn")
+	preload("uid://jijj4bcwtojs"),
+	preload("uid://dahpcoojqass1"),
+	preload("uid://tsi0nxdfhoc7"),
 ]
 
 # godot built ins
@@ -50,7 +49,7 @@ func _ready() -> void:
 	
 	PlayerState.health_changed.connect(DEATH.bind("YOU DIED"))
 	
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if GameState.progress >= 101:
 		DEATH(100, "YOU WIN")
 	
@@ -62,14 +61,10 @@ func DEATH(_health, text):
 					HUD_child.queue_free()
 				continue
 			child.queue_free()
-		for i in range(8):
-			BackpackState.remove_item(i)
+		BackpackState.clear()
 		PlayerState.health = 100
 		PlayerState.hunger = 100
 		PlayerState.dequip()
-		HotbarState.set_melee_slot(null)
-		HotbarState.set_ranged_slot(null)
-		HotbarState.set_throwable_slot(null)
 		GameState.progress = 0
 		GameState.just_scavenged = false
 		
@@ -88,7 +83,7 @@ func _on_player_health_changed(health:int):
 	if health_instance:
 		health_instance.get_node("Label").text = "Health: " + str(health)	
 	
-func start_main_menu(toggle: bool):
+func start_main_menu():
 	print('Main recieved the main menu command! starting main menu...')
 	if ui_instance != null:
 		ui_instance.queue_free()
@@ -96,7 +91,7 @@ func start_main_menu(toggle: bool):
 	
 	$HUD.add_child(mainmenu_instance)
 	
-func start_ui(toggle: bool):
+func start_ui():
 	print("Main recieved the start ui command! starting ui...")
 	if player_instance != null:
 		PlayerState.stamina_changed.disconnect(_on_player_stamina_changed)
@@ -116,7 +111,7 @@ func start_ui(toggle: bool):
 	$HUD.add_child(ui_instance)
 	
 	
-func start_game_scene(toggle: bool):
+func start_game_scene():
 	print("Main received the start game scene command! starting game.. ")
 	PlayerState.stamina_changed.connect(_on_player_stamina_changed)
 	PlayerState.health_changed.connect(_on_player_health_changed)

@@ -20,7 +20,6 @@ boot_splash/show_image=false
 BackpackState="*uid://cewewa5x7w6tj"
 PlayerState="*uid://dvh6cq10vjxlw"
 GameState="*uid://csiu7pesuly83"
-HotbarState="*uid://f66voxbtj0b7"
 
 [display]
 
@@ -29,6 +28,7 @@ window/stretch/mode="viewport"
 [global_group]
 
 Player=""
+Level=""
 
 [gui]
 
