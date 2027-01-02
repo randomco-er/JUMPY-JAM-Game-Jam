@@ -5,13 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://brm817f3p0a4m" path="res://characters/enemy/Ranged/RangedEnemy.tscn" id="3_n4hu3"]
 [ext_resource type="PackedScene" uid="uid://bkjey64tomki4" path="res://characters/enemy/Chasing/ChasingEnemy.tscn" id="4_4iff5"]
 [ext_resource type="PackedScene" uid="uid://c0sxtg35ginqy" path="res://game/level/crate/Crate.tscn" id="5_vta45"]
-[ext_resource type="Script" uid="uid://depqnyukkgqhv" path="res://classes/ItemData.gd" id="6_in7eb"]
-[ext_resource type="Resource" uid="uid://bas1wjatgkmjw" path="res://items/heal/bandage.tres" id="7_1n74c"]
-[ext_resource type="Resource" uid="uid://mjnks6ymfg6i" path="res://items/heal/med_kit.tres" id="8_grkhw"]
-[ext_resource type="Resource" uid="uid://c3ieywsjav2r5" path="res://items/weaponry/throwable/snow_ball.tres" id="9_8iif4"]
-[ext_resource type="Resource" uid="uid://83t2dcwkbkjs" path="res://items/weaponry/ranged/gun.tres" id="10_n0k0s"]
-[ext_resource type="Resource" uid="uid://dns78ppjyjkbe" path="res://items/feed/mre.tres" id="11_hlfqg"]
-[ext_resource type="Resource" uid="uid://hqllt6aq6ljm" path="res://items/weaponry/melee/stick.tres" id="12_uexu8"]
 [ext_resource type="Texture2D" uid="uid://dtwja3iigu0ja" path="res://art/assets/cars/jeep.png" id="13_jad2k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_co6nu"]
@@ -114,17 +107,19 @@ tile_set = SubResource("TileSet_6mf6y")
 [node name="Crate" parent="." unique_id=1467434586 instance=ExtResource("5_vta45")]
 position = Vector2(-1432, 528)
 scale = Vector2(5, 5)
-contains = Array[ExtResource("6_in7eb")]([ExtResource("9_8iif4"), ExtResource("9_8iif4"), ExtResource("12_uexu8"), ExtResource("11_hlfqg")])
+quantity = 2
+selected_class = 1
 
 [node name="Crate2" parent="." unique_id=1525074367 instance=ExtResource("5_vta45")]
 position = Vector2(-1944, 1241.0001)
 scale = Vector2(5, 5)
-contains = Array[ExtResource("6_in7eb")]([ExtResource("10_n0k0s"), ExtResource("9_8iif4"), ExtResource("9_8iif4")])
+quantity = 5
+selected_class = 1
 
 [node name="Crate3" parent="." unique_id=1647537732 instance=ExtResource("5_vta45")]
 position = Vector2(-1703.9999, 1240.9999)
 scale = Vector2(5, 5)
-contains = Array[ExtResource("6_in7eb")]([ExtResource("8_grkhw"), ExtResource("7_1n74c"), ExtResource("11_hlfqg")])
+quantity = 1
 
 [node name="Enemy" parent="." unique_id=780499704 instance=ExtResource("4_4iff5")]
 position = Vector2(-1119.9999, 1135.9999)
@@ -153,7 +148,8 @@ scale = Vector2(5, 5)
 [node name="Crate4" parent="." unique_id=443418284 instance=ExtResource("5_vta45")]
 position = Vector2(2752, 1400)
 scale = Vector2(5, 5)
-contains = Array[ExtResource("6_in7eb")]([ExtResource("11_hlfqg"), ExtResource("11_hlfqg"), ExtResource("11_hlfqg"), ExtResource("8_grkhw")])
+quantity = 1
+selected_class = 2
 
 [node name="Jeep" type="Sprite2D" parent="." unique_id=493118400]
 position = Vector2(-2598.0002, 1190.0001)
@@ -168,9 +164,10 @@ scale = Vector2(5, 5)
 [node name="Crate5" parent="." unique_id=2002169159 instance=ExtResource("5_vta45")]
 position = Vector2(6992, 2440.0002)
 scale = Vector2(5, 5)
-contains = Array[ExtResource("6_in7eb")]([ExtResource("11_hlfqg"), ExtResource("11_hlfqg"), ExtResource("11_hlfqg"), ExtResource("8_grkhw")])
+quantity = 3
+selected_class = 1
 
 [node name="Crate6" parent="." unique_id=1491593528 instance=ExtResource("5_vta45")]
 position = Vector2(7786, 1640)
 scale = Vector2(5, 5)
-contains = Array[ExtResource("6_in7eb")]([ExtResource("8_grkhw"), ExtResource("12_uexu8"), ExtResource("8_grkhw"), ExtResource("9_8iif4")])
+quantity = 1
