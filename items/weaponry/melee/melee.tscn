@@ -9,9 +9,6 @@ size = Vector2(50, 112)
 [node name="Melee" type="Node2D" unique_id=1554697529]
 script = ExtResource("1_j8nso")
 
-[node name="MeleeWeaponCooldown" type="Timer" parent="." unique_id=2104308891]
-one_shot = true
-
 [node name="Area2D" type="Area2D" parent="." unique_id=260023644]
 collision_mask = 9
 
@@ -24,5 +21,4 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("2_52sdm")
 
-[connection signal="timeout" from="MeleeWeaponCooldown" to="." method="_on_melee_weapon_cooldown_timeout"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

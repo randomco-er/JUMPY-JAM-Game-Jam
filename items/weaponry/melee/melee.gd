@@ -13,8 +13,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 	
-func melee_attack(current_selected_item: ItemData):
-	damage = current_selected_item.damage
+func melee_attack(item_data: ItemData):
+	damage = item_data.damage
 	
 
 
@@ -26,5 +26,4 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		body.health -= damage
 		if "alerted" in body:
 			body.alerted = true
-	melee_weapon_cooldown.start()
-	print('started timer')
+	queue_free()

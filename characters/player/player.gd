@@ -18,7 +18,8 @@ var current_speed: float = 400.0
 var display_stamina: float = 100.0
 	
 
-@onready var ITEM_SLOT: Node2D = %ItemSlot
+@onready var item_slot: Node2D = %ItemSlot
+@onready var weapon_timer: Timer = %WeaponTimer
 
 
 func _ready():
@@ -114,22 +115,25 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var current_selected_item : int = PlayerState.equipped_item['index']
 		var hotbar : Dictionary = BackpackState.containers["hotbar"]
+		var item_data : ItemData = hotbar[current_selected_item]
+		weapon_timer.wait_time = item_data.attack_speed
 		
 		#RANGED WEAPONS
-		if current_selected_item == 0 and hotbar[current_selected_item] != null:
+		if current_selected_item == 0 and hotbar[current_selected_item] != null :
 			if %ItemSlot.get_children() != []:
 				clear_itemslot()
 			var ranged_node = RANGED.instantiate()
 			$ItemSlot.add_child(ranged_node)
-			ranged_node.ranged_attack(hotbar[current_selected_item], facing)
+			ranged_node.ranged_attack(item_data, facing)
 			
 		#MELEE WEAPONS
-		if current_selected_item == 1 and hotbar[current_selected_item] != null:
+		if current_selected_item == 1 and hotbar[current_selected_item] != null and weapon_timer.is_stopped():
 			if %ItemSlot.get_children() != []:
 				clear_itemslot()
+			weapon_timer.start()
 			var melee_node = MELEE.instantiate()
 			$ItemSlot.add_child(melee_node)
-			melee_node.melee_attack(hotbar[current_selected_item])
+			melee_node.melee_attack(item_data)
 		
 		#THROWABLE WEAPONS
 		if current_selected_item == 2:
@@ -142,5 +146,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			#
 			
 func clear_itemslot():
-	for weapon in ITEM_SLOT.get_children():
+	for weapon in item_slot.get_children():
 		weapon.queue_free()
+	
