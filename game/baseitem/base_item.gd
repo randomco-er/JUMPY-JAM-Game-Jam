@@ -52,7 +52,7 @@ func _input(event: InputEvent) -> void:
 			queue_free()
 
 func within_range(point_a: Vector2, point_b: Vector2):
-	return hovering and is_on_top() and (point_a.distance_to(point_b) <= INTERACTION_RADIUS)
+	return hovering and not BackpackState.inventory_full and is_on_top() and (point_a.distance_to(point_b) <= INTERACTION_RADIUS)
 
 func _on_selection_range_mouse_entered() -> void:
 	hovering = true

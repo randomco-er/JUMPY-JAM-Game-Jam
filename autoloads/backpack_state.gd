@@ -21,6 +21,13 @@ var containers: Dictionary[StringName, Dictionary] = {
 	}
 }
 
+var inventory_full: bool:
+	get:
+		for item in containers.inventory.values():
+			if not item:
+				return false
+		return true
+
 func move_slot(start, target):
 	if start == null:
 		return
